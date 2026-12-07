@@ -3,7 +3,7 @@ import { ctx } from "@/lib/ctx";
 import { house } from "@/lib/house";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
-import { houseT } from "@/lib/house/te";
+import { houseText } from "@/lib/house/te";
 
 const SECTIONS = [
   { id: "stilt", title: "Ground floor: stilt parking", chip: "Ground floor", match: (r: { floor: string }) => r.floor === "Stilt (ground)" },
@@ -15,9 +15,7 @@ const SECTIONS = [
 export default async function Plan() {
   const { locale, can } = await ctx("daily.view");
   const { meta, rooms, openings, totals, assumptions, questions } = house;
-  const t = houseT(locale);
-  /** Telugu with the English after it (masons know many English site words); English alone when there is no Telugu. */
-  const both = (s: string, block = false) => t(s) === s ? s : <>{t(s)}<span className={block ? "en blk" : "en"}>{block ? s : `(${s})`}</span></>;
+  const { t, both } = houseText(locale);
   const sum = (f: (r: (typeof rooms)[number]) => boolean) => Math.round(rooms.filter(f).reduce((s, r) => s + (r.area ?? 0), 0));
   return (<>
     <AppBar title={t("House plan")} locale={locale}>{can("quotes.view") && <a className="pill" href="/api/house/excel">Excel</a>}</AppBar>
