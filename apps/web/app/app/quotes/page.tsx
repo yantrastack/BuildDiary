@@ -3,6 +3,7 @@ import { db, quotes, quoteItems, asc } from "@site/db";
 import { ctx } from "@/lib/ctx";
 import { inr, lakh, fmtDate } from "@/lib/format";
 import { AppBar } from "@/components/appbar";
+import { house, MATERIAL_IDS } from "@/lib/house";
 import { Icon } from "@/components/icons";
 
 const ST = { inc: ["Yes", "c-ok"], part: ["Partly", "c-wait"], exc: ["No", "c-bad"] } as Record<string, [string, string]>;
@@ -11,8 +12,11 @@ export default async function Quotes({ searchParams }: { searchParams: Promise<{
   const { t, can, locale } = await ctx("quotes.view");
   const { view = "all", saved } = await searchParams;
   const money = can("money");
-  const [qs, items] = await Promise.all([db.select().from(quotes).orderBy(asc(quotes.id)), db.select().from(quoteItems).orderBy(asc(quoteItems.id))]);
-  const codes = [...new Map(items.filter((i) => i.code).map((i) => [i.code!, i])).values()];
+  const [all, items] = await Promise.all([db.select().from(quotes).orderBy(asc(quotes.id)), db.select().from(quoteItems).orderBy(asc(quoteItems.id))]);
+  const isRates = (qid: number) => items.some((i) => i.quoteId === qid && i.code && MATERIAL_IDS.has(i.code));
+  const rateQs = all.filter((q) => isRates(q.id));
+  const qs = all.filter((q) => !isRates(q.id));
+  const codes = [...new Map(items.filter((i) => i.code && !MATERIAL_IDS.has(i.code)).map((i) => [i.code!, i])).values()];
   const cell = (qid: number, code: string) => items.find((i) => i.quoteId === qid && i.code === code);
   const rows = codes.filter((c) => {
     const cs = qs.map((q) => cell(q.id, c.code!));
@@ -25,9 +29,12 @@ export default async function Quotes({ searchParams }: { searchParams: Promise<{
     <AppBar title={t("Quotes")} locale={locale} />
     <main className="stack">
       {saved && <div className="okmsg">Quote saved.</div>}
-      {can("docs.upload") && <Link className="btn go wide" href="/app/add/quotes"><Icon name="camera" />Add a quote (photo or PDF)</Link>}
       <div className="grid2">
-        {qs.map((q) => {
+        <Link className="btn go" href="/app/quotes/request"><Icon name="plus" />New quote request</Link>
+        {can("docs.upload") && <Link className="btn" href="/app/add/quotes"><Icon name="camera" />Scan a quote</Link>}
+      </div>
+      <div className="grid2">
+        {all.map((q) => {
           const mine = items.filter((i) => i.quoteId === q.id);
           const n = (s: string) => mine.filter((i) => i.status === s).length;
           return (<div key={q.id} className="card stack" style={{ gap: 6 }}>
@@ -61,6 +68,20 @@ export default async function Quotes({ searchParams }: { searchParams: Promise<{
           })}</tbody>
         </table></div>
         <p className="note">Red rows: at least one quote leaves this out. Yellow: quotes differ. Ask the builder to write missing items into the agreement.</p>
+      </>}
+      {rateQs.length > 0 && <>
+        <div className="sec-h" style={{ marginTop: 8 }} id="rates"><h2>Material rates vs our estimate</h2></div>
+        <div className="tbl-wrap"><table className="tbl" style={{ minWidth: 360 + rateQs.length * 200 }}>
+          <thead><tr><th>Item</th>{money && <th className="n">Our estimate</th>}{rateQs.map((q) => <th key={q.id}>{q.contactName ?? q.label}</th>)}</tr></thead>
+          <tbody>{house.materials.filter((m) => rateQs.some((q) => items.some((i) => i.quoteId === q.id && i.code === m.id && i.status === "inc"))).map((m) => {
+            const cs = rateQs.map((q) => items.find((i) => i.quoteId === q.id && i.code === m.id));
+            return (<tr key={m.id}>
+              <td><b>{m.item}</b><div className="note" style={{ margin: 0 }}>{m.qty.toLocaleString("en-IN")} {m.unit}</div></td>
+              {money && <td className="n">{inr(m.rate)}/{m.unit}<div className="note" style={{ margin: 0 }}>{m.brands.split(",")[0]}</div></td>}
+              {cs.map((x, i) => <td key={i}>{x?.status === "inc" ? <>{x.spec}{money && x.note && <div style={{ fontWeight: 700 }}>{x.note}</div>}</> : <span className="chip c-mute">Not quoted</span>}</td>)}
+            </tr>);
+          })}</tbody>
+        </table></div>
       </>}
     </main>
   </>);

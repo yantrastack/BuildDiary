@@ -5,5 +5,6 @@ const config: NextConfig = {
   serverExternalPackages: ["@libsql/client", "libsql"],
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
   images: { unoptimized: true },
+  outputFileTracingIncludes: { "/api/house/excel": ["./lib/house/house-estimate.xlsx"] },
 };
 export default config;

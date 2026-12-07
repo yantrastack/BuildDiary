@@ -14,6 +14,8 @@ export const NAV: NavItem[] = [
   { href: "/app/loan", label: "Home loan", icon: "loan", perm: "loan.view", group: "money" },
   { href: "/app/docs", label: "Docs", icon: "docs", perm: "docs.view", group: "papers" },
   { href: "/app/permits", label: "Permissions", icon: "permit", perm: "permits.view", group: "papers" },
+  { href: "/app/plan", label: "House plan", icon: "plan", perm: "daily.view", group: "papers" },
+  { href: "/app/estimate", label: "Materials & cost", icon: "truck", perm: "quotes.view", group: "papers" },
   { href: "/app/quotes", label: "Quotes", icon: "quote", perm: "quotes.view", group: "papers" },
   { href: "/app/inbox", label: "Inbox", icon: "inbox", perm: "review", group: "tools" },
   { href: "/app/agent", label: "AI helper", icon: "spark", perm: "agent", group: "tools" },

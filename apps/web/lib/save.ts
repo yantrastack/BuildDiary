@@ -59,7 +59,7 @@ export async function savePermit(user: User, p: PermitInput) {
 }
 
 export type QuoteInput = { label: string; contactName: string | null; date: string | null; type: string; total: number; areaSft: number; notes: string | null; documentId: number | null;
-  items: { code: string | null; category: string; item: string; spec: string; status: string }[] };
+  items: { code: string | null; category: string; item: string; spec: string; status: string; target?: string | null; note?: string | null }[] };
 
 export async function saveQuote(user: User, q: QuoteInput) {
   if (!q.label) throw new SaveError("Give the quote a name, e.g. the builder's name.");

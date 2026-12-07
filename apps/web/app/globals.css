@@ -297,3 +297,13 @@ details.card[open] summary{margin-bottom:12px}
 @media print{.tabbar,.appbar .acts,.no-print{display:none!important}.shell{margin:0!important}}
 .appbar .back svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn svg,.pill svg{stroke-linecap:round;stroke-linejoin:round}
+@media print{
+  body{background:#fff!important;color:#000}
+  .shell{padding:0!important}
+  .appbar{position:static;background:none;backdrop-filter:none}
+  .list,.card{break-inside:avoid-page;border:1px solid #ccc}
+  .row{break-inside:avoid}
+  input,select,textarea{border:1px solid #999!important;background:#fff!important}
+  .btn,button{display:none!important}
+}
+.sugs .pill{white-space:nowrap;flex:none}

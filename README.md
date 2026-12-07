@@ -70,3 +70,7 @@ Auth, the OpenRouter client, the Telegram client and translations are small file
 - **Translations:** a simple dictionary.
 
 This means fewer moving parts and no version churn. Swap any of them in later if you need more.
+
+## House plan & material estimate
+
+`scripts/house_estimate.py` holds the rooms, doors, windows and material quantities read from the architect's drawing (ground floor as stilt, first floor 2BHK + 1BHK). Running `python3 scripts/house_estimate.py` (needs `openpyxl`) writes `apps/web/lib/house/estimate.json` for the app (House plan, Materials & cost, Quote request) and `house-estimate.xlsx` (amounts are Excel formulas, so you can change rates there). Edit the script, not the JSON.
