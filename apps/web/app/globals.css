@@ -312,3 +312,10 @@ details.card[open] summary{margin-bottom:12px}
   .btn,button{display:none!important}
 }
 .sugs .pill{white-space:nowrap;flex:none}
+.en{color:var(--muted);font-weight:500;font-size:.86em}
+.en.blk{display:block;margin-top:2px}
+.en:not(.blk){margin-left:.3em}
+.chip .en{color:inherit;opacity:.75}
+/* Telugu letters carry marks above and below the line: give them room and full width. */
+html:lang(te) body{line-height:1.65}
+html:lang(te) .appbar h1,html:lang(te) .sec-h h2,html:lang(te) .hero .stage{font-stretch:100%;line-height:1.35}

@@ -25,6 +25,7 @@ const TE: Record<string, string> = {
   "Report a problem": "సమస్య తెలియజేయండి", "Open": "తెరిచి ఉంది", "Resolved": "పరిష్కరించారు",
   "Request material": "సామగ్రి కావాలి", "Phone or email": "ఫోన్ లేదా ఈమెయిల్", "Password or PIN": "పాస్‌వర్డ్ లేదా PIN",
   "You can't open this page": "మీరు ఈ పేజీ తెరవలేరు",
+  "House plan": "ఇంటి ప్లాన్", "Materials & cost": "సామగ్రి & ఖర్చు",
 };
 
 export type Locale = "en" | "te";
