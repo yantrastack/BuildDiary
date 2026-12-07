@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./icons";
+import { ThemeToggle } from "./theme-toggle";
 import { setLocale } from "@/app/app/actions";
 
 export function AppBar({ title, back, locale, children }: { title: string; back?: string; locale: string; children?: React.ReactNode }) {
@@ -9,6 +10,7 @@ export function AppBar({ title, back, locale, children }: { title: string; back?
       <h1>{title}</h1>
       <div className="acts">
         {children}
+        <ThemeToggle />
         <form action={setLocale}>
           <input type="hidden" name="locale" value={locale === "te" ? "en" : "te"} />
           <button className="pill" aria-label="Switch language">{locale === "te" ? "EN" : "తెలుగు"}</button>

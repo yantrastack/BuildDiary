@@ -27,7 +27,7 @@ export default async function Plan() {
         </div>
       </section>
       <p className="note" style={{ margin: 0 }}>{meta.compass}</p>
-      <nav className="sugs" aria-label="Floors">{SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`} className="pill">{s.title.split(":")[0] === "First floor" ? s.title.split(": ")[1] : s.title.split(":")[0]}</a>)}<a href="#openings" className="pill">Doors & windows</a></nav>
+      <nav className="sugs" aria-label="Floors">{SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`} className="pill">{s.title.split(":")[0] === "First floor" ? s.title.split(": ")[1] : s.title.split(":")[0]}</a>)}<a href="#openings" className="pill">Doors & windows</a><Link href="/app/docs/plans" className="pill">Drawing (PDF)</Link></nav>
 
       {SECTIONS.map((s) => {
         const list = rooms.filter(s.match);

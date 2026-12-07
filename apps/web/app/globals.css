@@ -297,6 +297,11 @@ details.card[open] summary{margin-bottom:12px}
 @media print{.tabbar,.appbar .acts,.no-print{display:none!important}.shell{margin:0!important}}
 .appbar .back svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn svg,.pill svg{stroke-linecap:round;stroke-linejoin:round}
+.pill.icon{width:36px;padding:0;justify-content:center}
+.pill.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.theme-sun{display:none}
+:root[data-theme="dark"] .theme-sun{display:block}:root[data-theme="dark"] .theme-moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) .theme-sun{display:block}:root:not([data-theme]) .theme-moon{display:none}}
 @media print{
   body{background:#fff!important;color:#000}
   .shell{padding:0!important}
