@@ -1,0 +1,102 @@
+"use server";
+import crypto from "node:crypto";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { db, users, sessions, eq, and, ne } from "@site/db";
+import { requireUser, hashPassword, normalisePhone } from "@/lib/auth";
+import { setSetting } from "@/lib/settings";
+import { isRole, ROLE_DEFAULTS } from "@/lib/permissions";
+import { str, opt } from "@/lib/ctx";
+import { isYmd } from "@/lib/format";
+import { tg } from "@/lib/telegram";
+import { audit } from "@/lib/audit";
+
+const back = (hash: string, msg?: string, err = false) => redirect(`/app/settings?${err ? "error" : "ok"}=${encodeURIComponent(msg ?? "Saved.")}#${hash}`);
+const MODEL = /^[\w.-]+\/[\w.:-]+$/;
+
+export async function saveAI(fd: FormData) {
+  const user = await requireUser("settings");
+  const key = str(fd, "openrouter_key");
+  if (key) await setSetting("openrouter_key", key);
+  if (fd.get("clear_key") === "1") await setSetting("openrouter_key", null);
+  for (const k of ["model_chat", "model_vision", "model_speech"]) {
+    const v = str(fd, k);
+    if (v && !MODEL.test(v)) back("ai", `“${v}” is not an OpenRouter model id (like anthropic/claude-haiku-5.5).`, true);
+    await setSetting(k, v || null);
+  }
+  await setSetting("web_search", fd.get("web_search") === "1" ? "1" : null);
+  await audit(user.id, "update", "settings", null, { section: "ai" });
+  back("ai");
+}
+
+export async function saveTelegram(fd: FormData) {
+  const user = await requireUser("settings");
+  const token = str(fd, "telegram_token");
+  if (!token) back("telegram", "Paste the bot token from @BotFather.", true);
+  let me: { username: string };
+  try { me = await tg<{ username: string }>("getMe", {}, token); } catch { back("telegram", "Telegram did not accept that token.", true); }
+  const h = await headers();
+  const base = process.env.APP_URL || `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
+  if (!base.startsWith("https://")) back("telegram", "Telegram needs an https address. Set APP_URL after you deploy, then connect again.", true);
+  const secret = crypto.randomBytes(24).toString("hex");
+  try {
+    await tg("setWebhook", { url: `${base}/api/telegram`, secret_token: secret, allowed_updates: ["message"], drop_pending_updates: true }, token);
+    await tg("setMyCommands", { commands: [{ command: "today", description: "Today's site status" }, { command: "dues", description: "What we owe dealers" }, { command: "help", description: "How to use the bot" }] }, token);
+  } catch (e) { back("telegram", e instanceof Error ? e.message : "Could not set the webhook.", true); }
+  await setSetting("telegram_token", token);
+  await setSetting("telegram_secret", secret);
+  await setSetting("telegram_username", me!.username);
+  await audit(user.id, "update", "settings", null, { section: "telegram" });
+  back("telegram", `Connected to @${me!.username}.`);
+}
+
+export async function saveProject(fd: FormData) {
+  await requireUser("settings");
+  const d = str(fd, "start_date");
+  await setSetting("start_date", isYmd(d) ? d : null);
+  revalidatePath("/app", "layout");
+  back("project");
+}
+
+export async function addUser(fd: FormData) {
+  const owner = await requireUser("settings");
+  const role = str(fd, "role");
+  const name = str(fd, "name");
+  const phone = normalisePhone(str(fd, "phone"));
+  const email = opt(fd, "email")?.toLowerCase() ?? null;
+  const pw = str(fd, "password");
+  if (!isRole(role) || !name) back("people", "Add a name and pick a role.", true);
+  if (!phone && !email) back("people", "Add a 10-digit phone or an email to sign in with.", true);
+  if (pw.length < 4) back("people", "PIN or password must be at least 4 characters.", true);
+  if (["owner", "family"].includes(role) && pw.length < 8) back("people", "Family and owner accounts need a password of 8+ characters.", true);
+  const dupe = await db.select({ id: users.id }).from(users).where(phone ? eq(users.phone, phone) : eq(users.email, email!)).get();
+  if (dupe) back("people", "Someone already uses that phone or email.", true);
+  const d = ROLE_DEFAULTS[role as keyof typeof ROLE_DEFAULTS];
+  const [u] = await db.insert(users).values({ name, phone, email, role, passwordHash: await hashPassword(pw), hideMoney: d.hideMoney, needsReview: d.needsReview, locale: ["mastri", "mason", "watchman"].includes(role) ? "te" : "en" }).returning();
+  await audit(owner.id, "create", "user", u.id, { role });
+  back("people", `${name} added. They sign in with ${phone ?? email} and the PIN you set.`);
+}
+
+export async function updateUser(fd: FormData) {
+  const owner = await requireUser("settings");
+  const id = Number(fd.get("id"));
+  const role = str(fd, "role");
+  if (!isRole(role)) back("people", "Pick a role.", true);
+  const active = fd.get("active") === "1";
+  if (id === owner.id && (role !== "owner" || !active)) back("people", "You can't remove your own owner access.", true);
+  if (role !== "owner" || !active) {
+    const others = await db.select({ id: users.id }).from(users).where(and(eq(users.role, "owner"), eq(users.active, true), ne(users.id, id)));
+    if (!others.length) back("people", "There must be at least one active owner.", true);
+  }
+  await db.update(users).set({ role, active, hideMoney: fd.get("hideMoney") === "1", needsReview: fd.get("needsReview") === "1" }).where(eq(users.id, id));
+  const pw = str(fd, "password");
+  if (pw) {
+    if (pw.length < 4) back("people", "PIN must be at least 4 characters.", true);
+    await db.update(users).set({ passwordHash: await hashPassword(pw), failedLogins: 0, lockedUntil: null }).where(eq(users.id, id));
+    await db.delete(sessions).where(eq(sessions.userId, id)); // sign them out everywhere
+  }
+  if (!active) await db.delete(sessions).where(eq(sessions.userId, id));
+  await audit(owner.id, "update", "user", id, { role, active });
+  back("people");
+}

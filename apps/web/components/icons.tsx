@@ -1,0 +1,39 @@
+const P = {
+  home: <><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>,
+  docs: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 12h6M9 16h6" /></>,
+  plus: <path d="M12 5v14M5 12h14" />,
+  money: <><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M7 9v6M17 9v6" /></>,
+  more: <><circle cx="5" cy="12" r="1.3" /><circle cx="12" cy="12" r="1.3" /><circle cx="19" cy="12" r="1.3" /></>,
+  permit: <><path d="M5 21h14" /><path d="M6 21V10M18 21V10M10 21V10M14 21V10" /><path d="M4 10 12 4l8 6z" /></>,
+  bill: <><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
+  quote: <><path d="M12 3v18M5 7h14" /><path d="M5 7 2.5 13a3 3 0 0 0 5 0z" /><path d="M19 7l-2.5 6a3 3 0 0 0 5 0z" /></>,
+  plan: <><rect x="3" y="3" width="18" height="18" rx="1" /><path d="M3 12h9V3M12 12v9M16 12h5" /></>,
+  design: <><path d="M3 21 12 3l9 18z" /><path d="M8 13h8" /></>,
+  loan: <><path d="M3 10 12 4l9 6" /><path d="M5 10v9h14v-9" /><path d="M12 12v5M10 13.5h3a1 1 0 0 1 0 2h-2a1 1 0 0 0 0 2h3" /></>,
+  photo: <><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="3.5" /><path d="M8 6l1.5-2h5L16 6" /></>,
+  shield: <><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z" /><path d="m9 12 2 2 4-4" /></>,
+  check: <path d="m5 12 4 4 10-10" />,
+  x: <path d="M6 6l12 12M18 6 6 18" />,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  back: <path d="M15 5l-7 7 7 7" />,
+  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  camera: <><rect x="3" y="7" width="18" height="13" rx="2" /><circle cx="12" cy="13.5" r="3.5" /><path d="M8 7l1.5-3h5L16 7" /></>,
+  file: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /></>,
+  spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
+  truck: <><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="18" r="1.8" /><circle cx="17" cy="18" r="1.8" /></>,
+  alert: <><path d="M12 4 2 20h20z" /><path d="M12 10v4M12 17v.5" /></>,
+  lock: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.5 2.8 3.5 6" /></>,
+  daily: <><rect x="4" y="4" width="16" height="17" rx="2" /><path d="M8 2v4M16 2v4M4 9h16" /><path d="m9 15 2 2 4-4" /></>,
+  cart: <><path d="M3 4h2l2.5 11h11L21 7H6.2" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></>,
+  inbox: <><path d="M3 13h5l1.5 3h5L16 13h5" /><path d="M5 5h14l2 8v6H3v-6z" /></>,
+  gear: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></>,
+  send: <path d="M4 12 20 4l-6 16-3-7z" />,
+  logout: <><path d="M9 4H5v16h4" /><path d="M14 8l4 4-4 4M18 12H9" /></>,
+} as const;
+
+export type IconName = keyof typeof P;
+export function Icon({ name, className }: { name: IconName; className?: string }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>{P[name]}</svg>;
+}

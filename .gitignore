@@ -1,0 +1,12 @@
+node_modules
+.next
+.turbo
+.data
+.env
+.env.local
+*.db
+*.db-journal
+coverage
+next-env.d.ts
+.vercel
+.claude/settings.local.json

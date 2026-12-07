@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Diary Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef; --surface:#ffffff; --surface-2:#efebe4; --ink:#1d1b18; --muted:#6b655c; --line:#e2ddd4;
+  --accent:#d9480f; --accent-soft:#fff0e6; --accent-ink:#ffffff;
+  --ok:#2b8a3e; --ok-soft:#e6f4ea; --warn:#a86a00; --warn-soft:#fff4dc; --bad:#c92a2a; --bad-soft:#fdeaea;
+  --info:#1864ab; --info-soft:#e7f0fb; --cs:#6741d9; --cs-soft:#f0ebff;
+  --side:#1f1d1a; --side-ink:#e9e4dc; --side-muted:#9a9388;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --sans:"IBM Plex Sans","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141311; --surface:#1d1b18; --surface-2:#26231f; --ink:#f1ede6; --muted:#a39c90; --line:#34302a;
+    --accent:#ff7a33; --accent-soft:#3a2416; --accent-ink:#1a0d05;
+    --ok:#5cc976; --ok-soft:#173222; --warn:#f0b343; --warn-soft:#3a2d12; --bad:#ff6b6b; --bad-soft:#3d1a1a;
+    --info:#6cb0ff; --info-soft:#162a40; --cs:#b197fc; --cs-soft:#2a2140;
+    --side:#0f0e0c; --side-ink:#e9e4dc; --side-muted:#8a8378; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141311; --surface:#1d1b18; --surface-2:#26231f; --ink:#f1ede6; --muted:#a39c90; --line:#34302a;
+  --accent:#ff7a33; --accent-soft:#3a2416; --accent-ink:#1a0d05;
+  --ok:#5cc976; --ok-soft:#173222; --warn:#f0b343; --warn-soft:#3a2d12; --bad:#ff6b6b; --bad-soft:#3d1a1a;
+  --info:#6cb0ff; --info-soft:#162a40; --cs:#b197fc; --cs-soft:#2a2140;
+  --side:#0f0e0c; --side-ink:#e9e4dc; --side-muted:#8a8378; --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+code,.mono{font-family:var(--mono);font-size:.9em}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input[type=checkbox]{width:auto;accent-color:var(--accent)}
+textarea{min-height:70px;resize:vertical}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand .mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-family:var(--mono);font-size:13px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.seg{margin-left:auto;display:flex;background:var(--surface-2);border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:7px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px}
+
+/* ===== PLAN DOC ===== */
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:28px 20px 80px}
+.toc{position:sticky;top:76px;align-self:start;font-size:14px;max-height:calc(100vh - 96px);overflow-y:auto}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
+.toc a.new::after{content:"new";font-size:10px;margin-left:6px;color:var(--accent);font-weight:600}
+.toc .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px 10px}
+.hero{padding:28px;border-radius:14px;background:var(--side);color:var(--side-ink);margin-bottom:28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:repeating-linear-gradient(45deg,var(--accent) 0 14px,transparent 14px 28px);opacity:.18;border-radius:50%}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:30px;margin:8px 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--side-muted);max-width:720px;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.fact{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px}
+.fact b{display:block;font-family:var(--mono);font-size:18px;color:#fff}
+.fact span{font-size:12px;color:var(--side-muted)}
+.changes{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:32px;font-size:14px}
+.changes b{display:block;margin-bottom:4px}
+.changes ul{margin:0;padding-left:18px;color:var(--muted)}
+section.s{padding-top:12px;margin-bottom:44px;scroll-margin-top:70px}
+section.s>h2{font-size:22px;letter-spacing:-.015em;margin-bottom:6px;display:flex;align-items:baseline;gap:10px}
+section.s>h2 .n{font-family:var(--mono);font-size:13px;color:var(--accent)}
+#view-plan main{counter-reset:sec}
+section.s{counter-increment:sec}
+section.s>h2 .n::before{content:counter(sec,decimal-leading-zero)}
+section.s>p.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card ul,.card ol{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.card li{margin:3px 0}
+.card li b{color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.t-asked{background:var(--info-soft);color:var(--info)}
+.t-sugg{background:var(--accent-soft);color:var(--accent)}
+.t-cs{background:var(--cs-soft);color:var(--cs)}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-bad{background:var(--bad-soft);color:var(--bad)}
+.t-mute{background:var(--surface-2);color:var(--muted)}
+.feat-head{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:6px}
+.feat-head h3{margin:0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+td.c,th.c{text-align:center}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--muted)}.part{color:var(--warn);font-weight:600}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.callout b{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;overflow-x:auto;font:13px/1.6 var(--mono);margin:0}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 16px}
+.flowline span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.flowline span b{display:block;font-size:11px;color:var(--accent);font-family:var(--mono)}
+.flowline i{color:var(--muted);font-style:normal}
+
+.arch{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;align-items:center}
+.arch .col{display:flex;flex-direction:column;gap:10px}
+.node{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-size:13px}
+.node b{display:block;font-size:14px}
+.node span{color:var(--muted)}
+.node.core{border:2px solid var(--accent);padding:14px}
+.node.core .inner{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.node.core .inner div{background:var(--surface-2);border-radius:7px;padding:7px 9px;font-size:12px}
+.flow{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center}
+
+.phase{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.phase:last-child{border-bottom:0}
+.phase .when{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.phase .when b{display:block;color:var(--ink);font-family:var(--sans);font-size:15px}
+.phase ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+
+/* ===== PROTOTYPE ===== */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 53px)}
+.side{background:var(--side);color:var(--side-ink);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.side .proj{padding:6px 10px 14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.side .proj b{display:block;font-size:14px}
+.side .proj span{font-size:12px;color:var(--side-muted)}
+.side .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--side-muted);padding:12px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--side-ink);text-align:left;padding:7px 10px;border-radius:7px;font-size:14px;width:100%}
+.nav:hover{background:rgba(255,255,255,.06)}
+.nav[aria-current="page"]{background:var(--accent);color:#fff}
+.nav .ic{width:18px;text-align:center;opacity:.9}
+.nav .lock{margin-left:auto;font-size:11px;opacity:.55}
+.nav.denied{opacity:.35}
+.role-box{margin-top:auto;padding:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
+.role-box label{color:var(--side-muted);margin:0 0 3px}
+.role-box select{background:#2a2723;color:#fff;border-color:#3a362f}
+.main{padding:22px 26px 60px;min-width:0}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.crumb h2{font-size:21px;letter-spacing:-.015em}
+.route{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.crumb .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:8px;font-size:14px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.sample{font-size:12px;background:var(--warn-soft);color:var(--warn);padding:6px 12px;border-radius:8px;margin-bottom:16px;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-family:var(--mono);font-size:22px;font-weight:600;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi small{font-size:12px;color:var(--muted)}
+.bar{height:7px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.ok i{background:var(--ok)}
+.row{display:flex;gap:10px;align-items:center}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li:last-child{border-bottom:0}
+.li .meta{color:var(--muted);font-size:12px}
+.li .end{margin-left:auto;display:flex;gap:6px;flex:none}
+.chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk.off{border-color:var(--bad);color:var(--bad)}
+.stage{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);margin:auto}
+.dot.done{background:var(--ok);border-color:var(--ok)}
+.dot.now{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.ph{aspect-ratio:4/3;border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:6px;font-size:11px;color:#fff;font-weight:500}
+.ph::before{content:"";position:absolute;inset:0;background:var(--g)}
+.ph span{position:relative;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.denied-card{text-align:center;padding:50px 20px}
+.denied-card .big{font-family:var(--mono);font-size:44px;color:var(--bad)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:4px 11px;border-radius:99px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quote-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;border-top:3px solid var(--q)}
+.qc .amt{font-family:var(--mono);font-size:22px;font-weight:600;margin:4px 0}
+.qc .sub{font-size:12.5px;color:var(--muted)}
+.folder{display:flex;gap:12px;align-items:center}
+.folder .fi{width:40px;height:40px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:19px;flex:none}
+.folder b{display:block;font-size:14px}
+.folder span{font-size:12px;color:var(--muted)}
+.big-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bigb{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:600;box-shadow:var(--shadow)}
+.bigb .e{font-size:32px;line-height:1}
+.bigb:hover{border-color:var(--accent)}
+.gantt-wrap{overflow-x:auto}
+.gantt{display:grid;grid-template-columns:210px minmax(0,1fr);gap:7px 12px;align-items:center;font-size:13px;min-width:640px}
+.gtrack{position:relative;height:22px;background:var(--surface-2);border-radius:6px}
+.gbar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--muted);opacity:.55}
+.gbar.crit{background:var(--accent);opacity:1}
+.gbar.done{background:var(--ok);opacity:1}
+.gtoday{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad)}
+.gmonths{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--mono)}
+.pipe{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.pipe span{font-size:12px;padding:4px 10px;background:var(--surface);border:1px solid var(--line);border-radius:99px}
+.pipe i{font-style:normal;color:var(--muted);align-self:center}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;padding:4px}
+.msg{max-width:78%;padding:10px 13px;border-radius:12px;font-size:14px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg .src{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tools .tag{font-family:var(--mono);font-weight:500}
+.chatbar{display:flex;gap:8px;margin-top:12px}
+.suggest{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.phone{width:300px;max-width:100%;margin:0 auto;border:10px solid #111;border-radius:34px;background:#cfd9c4;overflow:hidden}
+.phone .bar-t{background:#2b5278;color:#fff;padding:10px 14px;font-size:14px;font-weight:600}
+.phone .bar-t small{display:block;font-weight:400;opacity:.75;font-size:11px}
+.phone .body{padding:10px;display:flex;flex-direction:column;gap:7px;height:500px;overflow-y:auto;font-size:13px;color:#111}
+.tg{background:#fff;padding:7px 10px;border-radius:10px;max-width:85%;align-self:flex-start;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.tg.me{background:#e1fec6;align-self:flex-end}
+.tg .tph{height:90px;border-radius:7px;background:linear-gradient(135deg,#8d7b68,#c9b79c);margin-bottom:5px}
+.tg .btns{display:flex;gap:4px;margin-top:6px}
+.tg .btns span{flex:1;text-align:center;background:#eef3f8;color:#2b5278;border-radius:6px;padding:4px;font-size:12px}
+.tg .who{font-size:11px;color:#2b5278;font-weight:600;display:block}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:14px;max-width:860px;width:100%;max-height:90vh;overflow-y:auto;padding:20px}
+.modal.narrow{max-width:460px}
+.steps{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
+.steps span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.steps span.on{background:var(--accent);color:#fff}
+.login{max-width:400px;margin:30px auto}
+.login .card{padding:24px}
+.hint{font-size:12px;color:var(--muted)}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields .full{grid-column:1/-1}
+.sw{display:flex;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sw:last-child{border-bottom:0}
+.sw input{margin-top:3px}
+.sw small{display:block;color:var(--muted);font-size:12px}
+.neg{color:var(--ok)}.pos{color:var(--bad)}
+
+@media (max-width:980px){
+  .doc{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .g3,.g4,.quote-cards,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arch{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;padding:8px;gap:4px;position:sticky;top:53px;z-index:10}
+  .side .proj,.side .grp{display:none}
+  .nav{white-space:nowrap;width:auto}
+  .nav .lock{display:none}
+  .role-box{margin:0;border:0;padding:0 0 0 8px;flex-direction:row;min-width:300px}
+  .role-box label{display:none}
+  .main{padding:16px}
+  .gantt{grid-template-columns:120px minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .top{padding:10px 16px}
+  .brand small{display:none}
+  .g2,.g3,.g4,.quote-cards,.fields{grid-template-columns:1fr}
+  .kpis,.big-btns{grid-template-columns:1fr 1fr}
+  .hero{padding:20px}.hero h1{font-size:24px}
+  .phase{grid-template-columns:1fr;gap:4px}
+  .msg{max-width:92%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><div class="mark">G+1</div><div>Site Diary<small>Our home build · Warangal</small></div></div>
+  <div class="seg" role="group" aria-label="View">
+    <button id="btn-plan" aria-pressed="true">Plan</button>
+    <button id="btn-proto" aria-pressed="false">Prototype</button>
+  </div>
+  <a class="icon-btn" href="mobile-app.html" style="text-decoration:none">📱💻 App UI</a>
+  <button class="icon-btn" id="theme" title="Toggle light/dark">◐</button>
+</header>
+
+<!-- ======================= PLAN DOCUMENT ======================= -->
+<div id="view-plan" class="doc">
+  <nav class="toc" aria-label="Contents">
+    <div class="lbl">Contents</div>
+    <a href="#overview">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#responsive" class="new">Phone + computer</a>
+    <a href="#extend" class="new">Built to extend + AI</a>
+    <a href="#telugu">Telugu &amp; uploads</a>
+    <a href="#roles">Roles &amp; restrictions</a>
+    <a href="#purchases">Purchases &amp; credit</a>
+    <a href="#loan">Home loan</a>
+    <a href="#cornerstone">From Cornerstone</a>
+    <a href="#docs">Docs &amp; bill reading</a>
+    <a href="#stack">Tech stack</a>
+    <a href="#arch">Architecture</a>
+    <a href="#data">Data model</a>
+    <a href="#agent">AI agent</a>
+    <a href="#telegram">Telegram bot</a>
+    <a href="#quotes">Quotes &amp; handwriting</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#cost">Running cost</a>
+    <a href="#security">Security &amp; backups</a>
+    <a href="#folders">Project structure</a>
+    <a href="#decide">Still to decide</a>
+  </nav>
+
+  <main>
+    <div class="hero" id="overview">
+      <div class="eyebrow">Plan · v3 · 7 Dec 2026 · for review</div>
+      <h1>A private site diary for our G+1 house build</h1>
+      <p>One place for quotes, plans, material purchases, bills, credit, the home loan, photos and daily site updates, in Telugu and English. Anyone on site can send updates: family, engineer, mastri, mason, watchman. Each person only sees and does what we allow. An AI helper on the web and Telegram answers using our own data.</p>
+      <div class="facts">
+        <div class="fact"><b>7 roles</b><span>+ per-person limits set by owner</span></div>
+        <div class="fact"><b>తెలుగు + EN</b><span>each person picks a language</span></div>
+        <div class="fact"><b>46 items</b><span>spec checklist (Quote A ₹80.1L vs B ₹73L)</span></div>
+        <div class="fact"><b>12 stages</b><span>labour contract, we buy all material</span></div>
+      </div>
+    </div>
+
+    <div class="changes">
+      <b>What changed in v3</b>
+      <ul>
+        <li><b>One app for phone and computer:</b> same code and login. Bottom tabs on phone, sidebar on computer. The <a href="mobile-app.html">App UI</a> prototype now does both.</li>
+        <li><b>Built to extend:</b> each feature is its own folder, so new features and AI agents plug in without touching the rest</li>
+        <li><b>AI layer:</b> model, tool and agent registries, 10 planned agents, run log, drafts that need approval, cost caps</li>
+        <li><b>Week 1 is now the app skeleton:</b> responsive shell, module pattern, auth, Telugu, tests at both sizes</li>
+        <li>Earlier (v2): Telugu, anyone can upload, 7 roles + per-person limits, purchases, credit &amp; returns, home loan, Cornerstone ideas, docs &amp; bill reading</li>
+      </ul>
+    </div>
+
+    <section class="s" id="features">
+      <h2><span class="n"></span>Features</h2>
+      <p class="lead"><span class="tag t-asked">You asked</span> is from your messages. <span class="tag t-cs">Cornerstone</span> is an idea taken from that project. <span class="tag t-sugg">Suggested</span> is my addition. The phase shows when it is built (see Roadmap).</p>
+      <div class="filters" id="feat-filter">
+        <button class="chip" data-ff="all" aria-pressed="true">All</button>
+        <button class="chip" data-ff="asked" aria-pressed="false">You asked</button>
+        <button class="chip" data-ff="cs" aria-pressed="false">Cornerstone</button>
+        <button class="chip" data-ff="sugg" aria-pressed="false">Suggested</button>
+      </div>
+      <div class="grid g3" id="feature-grid"></div>
+    </section>
+
+    <section class="s" id="responsive">
+      <h2><span class="n"></span>One app for phone and computer</h2>
+      <p class="lead">One Next.js app, one codebase, one login. The same pages rearrange for the screen, and nothing is built twice. Try it: open <a href="mobile-app.html">📱💻 App UI</a> and make the window narrow, then wide.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Screen</th><th>Menu</th><th>Forms &amp; details</th><th>Lists</th></tr></thead>
+        <tbody>
+          <tr><td><b>Phone</b> (under 640px)</td><td>Bottom tabs + big yellow + button</td><td>Slide up from the bottom</td><td>One column of rows</td></tr>
+          <tr><td><b>Tablet</b> (640–1023px)</td><td>Bottom tabs, wider page</td><td>Slide up, centred</td><td>Two columns</td></tr>
+          <tr><td><b>Computer</b> (1024px+)</td><td>Left sidebar, + Add at the top</td><td>Side drawer, so the list stays visible</td><td>Tables with more columns, panels side by side</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid g3 mt">
+        <div class="card"><h3>How it stays one app</h3><ul>
+          <li>Each feature declares its menu entry once. It shows as a tab on phone and in the sidebar on computer.</li>
+          <li>Phone-first Tailwind: start with the phone layout, add <code>md:</code> / <code>lg:</code> changes</li>
+          <li>One <code>ResponsiveSheet</code>: bottom drawer on phone, side panel on computer</li>
+          <li>Tables turn into rows on phone</li>
+          <li>Same server actions and APIs behind both</li>
+        </ul></div>
+        <div class="card"><h3>What each screen is best for</h3><ul>
+          <li><b>Phone:</b> camera, voice notes, deliveries, attendance, quick approvals, offline upload queue, install as an app (PWA)</li>
+          <li><b>Computer:</b> comparing quotes, reviewing many bills, schedule chart, reports, bank PDF, settings and permissions</li>
+        </ul></div>
+        <div class="card"><h3>Checked on both</h3><ul>
+          <li>Automated browser tests (Playwright) run each key flow at 375px and 1280px</li>
+          <li>Tap targets at least 44px, readable in sunlight</li>
+          <li>Telugu labels checked for overflow (they run longer than English)</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="extend">
+      <h2><span class="n"></span>Built to extend: features and AI agents</h2>
+      <p class="lead">Each feature is a self-contained folder. Adding one later, like a furniture plan or a new AI agent, means adding a folder and one line in a registry. The rest of the app isn't touched.</p>
+      <div class="grid g2">
+        <div class="card"><h3>What one feature folder holds</h3><ul>
+          <li><code>schema.ts</code>: its database tables</li>
+          <li><code>actions.ts</code> / <code>queries.ts</code>: save and read, with input checks</li>
+          <li><code>permissions.ts</code>: who can view, add, edit, approve</li>
+          <li><code>nav.ts</code>: menu entry, icon, which roles see it</li>
+          <li><code>ui/</code>: its pages and components</li>
+          <li><code>ai/tools.ts</code>: what agents may read or draft here</li>
+          <li><code>events.ts</code>: what it announces, e.g. <code>bill.saved</code></li>
+          <li><code>messages/en.json</code> · <code>te.json</code>: its text in both languages</li>
+        </ul></div>
+        <div class="card"><h3>Shared core (built once)</h3><ul>
+          <li><b>Auth + permissions:</b> one <code>can(user, action, thing)</code> check used everywhere</li>
+          <li><b>Database:</b> Drizzle + SQLite/Turso, migrations</li>
+          <li><b>Files:</b> R2 storage, image compression</li>
+          <li><b>Events:</b> features announce what happened. Agents and notifications listen, so features don't call each other directly.</li>
+          <li><b>Background jobs:</b> slow AI work (a 5-page PDF, a voice note) runs in the background so the phone doesn't wait. Vercel functions have time limits.</li>
+          <li><b>AI core:</b> models, tools, agents (below)</li>
+          <li><b>Telugu/English</b>, audit log, design system</li>
+        </ul></div>
+      </div>
+      <div class="grid g3 mt">
+        <div class="card"><h3>Model registry</h3><p>Each kind of work gets a model, chosen in Settings: chat, reasoning, vision (bills), speech (Telugu voice), embeddings (search). There's a backup model if one fails, and a monthly ₹ cap.</p></div>
+        <div class="card"><h3>Tool registry</h3><p>Every feature offers tools with a fixed input shape and a role check. Read tools answer questions. Write tools only create a <b>draft</b>, which a person approves.</p></div>
+        <div class="card"><h3>Agent registry</h3><p>An agent = instructions (kept in the code) + allowed tools + model + trigger (chat, time of day, or an event). Every run is logged with the tools it used, cost and result.</p></div>
+      </div>
+      <div class="tbl-wrap mt"><table>
+        <thead><tr><th>Agent</th><th>Starts when</th><th>What it does</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Site assistant</b></td><td>You ask (web or Telegram)</td><td>Answers from our data, in Telugu or English</td><td>3</td></tr>
+          <tr><td><b>Document reader</b></td><td>A file is uploaded</td><td>Reads bills, permission papers and quotes into fields</td><td>2</td></tr>
+          <tr><td><b>Voice reporter</b></td><td>Telugu voice note</td><td>Turns it into a log, delivery or material request draft</td><td>3</td></tr>
+          <tr><td><b>Evening reporter</b></td><td>8 PM daily</td><td>Day summary with photos to the family group</td><td>3</td></tr>
+          <tr><td><b>Quote analyst</b></td><td>On request</td><td>Compares quotes, lists questions to ask the builder or mastri</td><td>3</td></tr>
+          <tr><td><b>Morning planner</b></td><td>7 AM daily</td><td>Today's tasks, weather, curing, material to order</td><td>4</td></tr>
+          <tr><td><b>Stock &amp; purchase watcher</b></td><td>Delivery, bill or log saved</td><td>Short deliveries, low stock, leftovers to return</td><td>4</td></tr>
+          <tr><td><b>Money watcher</b></td><td>Daily + bill saved</td><td>Dues, own funds left vs next loan tranche</td><td>4</td></tr>
+          <tr><td><b>Price watcher</b></td><td>Weekly</td><td>Cement, steel and sand rates from dealers + web</td><td>5</td></tr>
+          <tr><td><b>Photo inspector</b></td><td>Photo uploaded</td><td>Tags room/stage, points out possible defects (suggestion only)</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid g2 mt">
+        <div class="card"><h3>Guardrails</h3><ul>
+          <li>An agent sees only what the person asking may see. Scheduled agents use the family role.</li>
+          <li>Writes are drafts. Nothing changes money or records without a person's tap.</li>
+          <li>Cost cap and on/off switch per agent in Settings</li>
+          <li>Instructions are kept in the code with history, so changes can be reviewed</li>
+          <li>A test set of real bills with expected results runs on every change to the document reader</li>
+        </ul></div>
+        <div class="card"><h3>Room to grow</h3><ul>
+          <li><b>Multi-step agents:</b> "prepare loan tranche request" gathers photos and bills, builds the PDF, then asks you to approve</li>
+          <li><b>Connect other assistants:</b> offer our tools as an MCP server, so Claude or another assistant can use the site data with your permission</li>
+          <li><b>More channels:</b> WhatsApp next to Telegram</li>
+          <li><b>Heavier background work</b> later: switch the jobs table to a queue service (e.g. Inngest or QStash) without changing features</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="telugu">
+      <h2><span class="n"></span>Telugu &amp; anyone can upload</h2>
+      <p class="lead">The people who see the site every day (watchman, mason, mastri) should be able to report in seconds, in Telugu, without typing much. Family checks what comes in.</p>
+      <div class="grid g2">
+        <div class="card"><h3>Telugu everywhere</h3><ul>
+          <li><b>Whole app in Telugu and English.</b> Each person picks a language. Site roles start in Telugu.</li>
+          <li>Built in from day one with <code>next-intl</code> (all text in <code>en.json</code> / <code>te.json</code>). Adding it later is painful.</li>
+          <li><b>Telugu voice notes</b> → text → AI fills the form (delivery, problem, daily update).</li>
+          <li>The AI and the Telegram bot reply in the language you used.</li>
+          <li><b>Site-word glossary</b> so the AI understands how people really talk: సెంటరింగ్, రింగులు (stirrups), స్లాబ్, మేస్త్రి, బస్తా, లోడ్.</li>
+          <li>Numbers stay 0–9 with Indian commas (₹1,00,000). Font: Noto Sans Telugu.</li>
+        </ul></div>
+        <div class="card"><h3>Anyone can upload</h3><ul>
+          <li><b>Big-button screen:</b> 📷 work photo · 🎤 voice · 🚚 material arrived · ⚠ problem · ⏱ in/out · 🧾 bill.</li>
+          <li><b>Easy login for site workers:</b> phone number + 4-digit PIN set by the owner (no SMS cost), or just Telegram.</li>
+          <li><b>Works with weak network:</b> uploads wait on the phone and send when signal returns (PWA).</li>
+          <li>Every upload records <b>who</b> and <b>when</b>. Photos get room + direction tags (Kitchen · North wall).</li>
+          <li><b>Review inbox:</b> AI suggests stage, room and type (e.g. "matches order PO-014"). Family taps Accept. Trusted people can skip review.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="roles">
+      <h2><span class="n"></span>Roles &amp; restrictions</h2>
+      <p class="lead">A role is a starting template. The owner can then switch individual things on or off for each person. Everything is checked on the server, not only hidden in the menu.</p>
+      <div class="tbl-wrap"><table id="perm-table"></table></div>
+      <p class="hint mt">✓ full · 👁 view only · ½ own entries / limited · — no access. Try it in the <b>Prototype</b>: change "Viewing as" at the bottom of the sidebar.</p>
+      <div class="grid g2 mt">
+        <div class="card"><h3>Per-person switches (owner sets)</h3><ul>
+          <li><b>Hide money:</b> no ₹ amounts anywhere. On by default for engineer, mason, watchman.</li>
+          <li><b>Upload only:</b> can send, can't browse other people's entries</li>
+          <li><b>Needs review:</b> uploads wait in the inbox before everyone sees them</li>
+          <li><b>Edit window:</b> can fix own entries for 24 hours, then locked</li>
+          <li><b>No hard delete:</b> delete = request to owner. Nothing really disappears.</li>
+          <li><b>Approve purchases up to ₹X</b> (e.g. family ₹25,000; owner no limit)</li>
+          <li><b>Can mark attendance for others</b> (mastri, watchman)</li>
+          <li><b>Can confirm deliveries</b> (watchman, engineer)</li>
+          <li><b>AI / Telegram access</b> on or off, with a daily question limit</li>
+          <li><b>Disable login</b> instantly (worker leaves the job)</li>
+        </ul></div>
+        <div class="card"><h3>Routes</h3>
+          <p><b>Public:</b> <code>/</code> · <code>/login</code> · <code>/invite/[token]</code> · <code>/progress</code> (optional photo timeline for relatives, no money)</p>
+          <p class="mt"><b>Private <code>/app/*</code>:</b> dashboard · upload · schedule · quotes · docs · permits · daily · attendance · issues · purchases · materials · credit · expenses · loan · agent · reports · settings</p>
+          <p class="mt"><b>Default landing page by role:</b> owner/family → dashboard · engineer → daily updates · mastri → attendance · mason/watchman → upload</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="purchases">
+      <h2><span class="n"></span>Purchases, credit &amp; returns</h2>
+      <p class="lead">We buy all material ourselves and pay the mastri for labour, so this is the biggest money module. It follows each item from "we need it" to "paid or returned".</p>
+      <div class="flowline">
+        <span><b>1</b>Request<br><small class="hint">mastri / engineer, Telugu voice OK</small></span><i>→</i>
+        <span><b>2</b>Compare rates<br><small class="hint">last price, other dealers, market</small></span><i>→</i>
+        <span><b>3</b>Approve<br><small class="hint">auto under ₹ limit</small></span><i>→</i>
+        <span><b>4</b>Order<br><small class="hint">share order text with dealer</small></span><i>→</i>
+        <span><b>5</b>Delivered<br><small class="hint">watchman counts + lorry photo</small></span><i>→</i>
+        <span><b>6</b>Bill<br><small class="hint">photo → AI reads</small></span><i>→</i>
+        <span><b>7</b>Pay<br><small class="hint">full / part / credit</small></span><i>→</i>
+        <span><b>8</b>Return<br><small class="hint">unused items → credit note</small></span>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>Order ↔ delivery ↔ bill check</h3><p>The app compares what was <b>ordered</b>, what the watchman <b>counted</b>, and what the dealer <b>billed</b>. "100 bags ordered, 98 arrived, bill says 100" is flagged right away and a credit note is asked for.</p></div>
+        <div class="card"><h3>Credit book (ఖాతా)</h3><p>One running balance per dealer, like a khata book: credit purchases, part payments, advances, returns and credit notes. Shows what's due and when, and how long it's been unpaid (e.g. over 30 days). Telegram reminder before each due date.</p></div>
+        <div class="card"><h3>Returns</h3><p>Unused paint tins, wire coils, tiles, pipes and fittings are logged as returns. The return lowers the dealer balance and the stock. Near the end of each stage, the AI lists leftovers that can still be returned before the dealer's deadline.</p></div>
+        <div class="card"><h3>Stock register</h3><p>Received minus used = in stock, for cement, steel, sand, aggregate, bricks, then electrical, plumbing, tiles and paint. Daily logs record what was used. A warning appears when usage doesn't match the work done.</p></div>
+        <div class="card"><h3>Dealer rate history</h3><p>Every price paid is saved per dealer and brand. The AI can say: "Last cement was ₹390 at Sri Sai. Balaji quoted ₹382."</p></div>
+        <div class="card"><h3>Who pays from where</h3><p>Each payment is tagged with its funding source (own savings, home loan, family help), so the loan page always knows how much of our own share is spent.</p></div>
+      </div>
+    </section>
+
+    <section class="s" id="loan">
+      <h2><span class="n"></span>Home loan &amp; funding</h2>
+      <p class="lead">Construction loans are released in parts (tranches) as stages finish, after the bank checks progress. The app keeps everything the bank asks for ready.</p>
+      <div class="grid g2">
+        <div class="card"><h3>Loan page</h3><ul>
+          <li>Bank, sanctioned amount, interest rate, tenure. Only the last 4 digits of the account number are stored.</li>
+          <li><b>Tranches per stage:</b> amount, request date, bank engineer visit, release date</li>
+          <li><b>Checklist per tranche:</b> engineer stage certificate, stage photos, bills summary, proof of our own contribution</li>
+          <li><b>Pre-EMI</b> (interest only) during construction, then full EMI, with a payment log</li>
+          <li>Interest certificates kept for tax filing (check with your CA)</li>
+          <li><b>One-click bank PDF</b>: stage progress, photos, money spent vs estimate</li>
+        </ul></div>
+        <div class="card"><h3>Funding sources (from Cornerstone)</h3><ul>
+          <li>Budget split by source: own savings, home loan, family help, anything else</li>
+          <li>Every payment says where the money came from</li>
+          <li>Shows how much of our own share is spent. Banks usually expect our part to go in first.</li>
+          <li>Warns early: "At this rate own funds finish in Feb, before the 2nd tranche"</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="cornerstone">
+      <h2><span class="n"></span>Ideas taken from Cornerstone</h2>
+      <p class="lead">We keep our own stack (Next.js on Vercel). Cornerstone needs its own Docker server and has no Telugu, attendance or Indian loan flow. We only borrow its good ideas and don't copy its code (its AGPL license would apply to our app if we did).</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Idea</th><th>How we use it</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Schedule chart with dependencies</b></td><td>Tasks with "starts after" links. The critical path (tasks whose delay moves the finish date) is shown in orange. A delay shows its effect on the handover date.</td><td>4</td></tr>
+          <tr><td><b>Funding sources</b></td><td>Own / loan / family split, linked to every payment</td><td>4</td></tr>
+          <tr><td><b>Staged payments</b></td><td>Mastri labour payments + bank tranches tied to stages</td><td>4</td></tr>
+          <tr><td><b>Photos by room + direction</b></td><td>"Kitchen · North wall" tags, so later you can find what's inside a wall</td><td>1</td></tr>
+          <tr><td><b>Defect marking on photos</b></td><td>Draw a circle or arrow on the photo, which becomes a problem or snag item</td><td>5</td></tr>
+          <tr><td><b>Signatures on phone</b></td><td>Watchman signs delivery received, mastri signs weekly wages, handover sign-off</td><td>4</td></tr>
+          <tr><td><b>Deliveries &amp; site visits in diary</b></td><td>Engineer / bank inspector visits logged with notes and photos</td><td>4</td></tr>
+          <tr><td><b>Bank PDF report</b></td><td>For tranche requests</td><td>5</td></tr>
+          <tr><td><b>Calendar feed</b></td><td>Slab casting, deliveries and muhurtham dates appear in your phone calendar</td><td>5</td></tr>
+          <tr><td><b>Furniture &amp; appliances plan</b></td><td>Fans, chimney, geyser, wardrobes: budget + when to order, so electrical points are ready</td><td>6</td></tr>
+          <tr><td><b>Scheduled backups</b></td><td>Weekly export (already planned)</td><td>1</td></tr>
+          <tr><td class="no">Paperless-ngx link, OIDC login, German subsidies</td><td class="no">Skipped. Not needed for us.</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="s" id="docs">
+      <h2><span class="n"></span>Documents &amp; bill reading</h2>
+      <p class="lead">Mobile first: every screen is designed for a phone and simply centres on bigger screens. Try it in <a href="mobile-app.html">📱 Mobile UI</a> (Docs tab, or the yellow + button).</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Route</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/app/docs</code></td><td>Folders: Permissions, Bills, Quotes, Plans &amp; drawings, Designs, Loan papers, Site photos, Warranties. Search across all of them.</td></tr>
+          <tr><td><code>/app/docs/[folder]</code></td><td>List for one folder. Bills show amount, paid/part/credit and due. Permissions show authority, ref no and status.</td></tr>
+          <tr><td><code>/app/docs/upload?kind=bill|permit|plan|photo|other</code></td><td>Camera or file → AI reads (bills, permits) → you check → save</td></tr>
+          <tr><td><code>/app/docs/[folder]/[id]</code></td><td>Original file + what was saved from it</td></tr>
+          <tr><td><code>POST /api/upload</code></td><td>Returns a signed R2 upload URL. The phone uploads straight to storage, not through Vercel (avoids Vercel's request size limit).</td></tr>
+          <tr><td><code>POST /api/extract</code></td><td>Sends the file to your OpenRouter vision model with a fixed JSON shape. Returns fields + "sure / check" per field. Saves nothing.</td></tr>
+          <tr><td>Server action <code>saveBill</code> / <code>savePermit</code></td><td>Validates, checks the user's permissions, writes in one transaction</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid g3 mt">
+        <div class="card"><h3>Bill → database</h3><ul>
+          <li><code>documents</code>: original photo/PDF (R2 key)</li>
+          <li><code>bills</code>: dealer, bill no, date, GSTIN, total, GST, stage, source</li>
+          <li><code>bill_items</code>: item, qty, unit, rate</li>
+          <li><code>dealer_ledger</code>: credit buy and/or payment</li>
+          <li><code>stock_moves</code>: material in</li>
+        </ul></div>
+        <div class="card"><h3>Checks before saving</h3><ul>
+          <li>Dealer matched to an existing contact</li>
+          <li>Matched to purchase order and delivery count (flags 100 billed vs 98 received)</li>
+          <li>Same bill no + dealer already saved? Warn about the duplicate.</li>
+          <li>Item total = qty × rate, and the sum = bill total</li>
+        </ul></div>
+        <div class="card"><h3>Permission paper → database</h3><ul>
+          <li>AI reads authority, reference no, dates, status, fee</li>
+          <li>Updates the existing permit (e.g. temporary power: Applied → Approved), or adds a new one</li>
+          <li>Expiry date → reminder on Telegram</li>
+          <li>Watchman/mason uploads go to the review inbox, never straight in</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="stack">
+      <h2><span class="n"></span>Tech stack</h2>
+      <p class="lead">Your choices are kept: Next.js, SQLite → Turso, OpenRouter, Telegram and Vercel. The main gap: <b>Vercel cannot store uploaded files</b>, so photos and PDFs need object storage.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>App (FE + BE)</td><td><b>Next.js</b> (App Router), TypeScript</td><td>One codebase. Pages, Server Actions for forms, Route Handlers for <code>/api/telegram</code>, <code>/api/agent</code>, <code>/api/cron</code>.</td></tr>
+          <tr><td>UI</td><td><b>Tailwind CSS + shadcn/ui</b></td><td>Ready tables, dialogs and forms. Works well on phones.</td></tr>
+          <tr><td>Language</td><td><b>next-intl</b> + Noto Sans Telugu</td><td>Telugu / English per user, from day one</td></tr>
+          <tr><td>Database</td><td><b>SQLite file locally → Turso</b> via <code>@libsql/client</code></td><td>Same driver for both. Only <code>DATABASE_URL</code> changes at deploy.</td></tr>
+          <tr><td>ORM</td><td><b>Drizzle ORM</b></td><td>Light, typed, first-class Turso support, simple migrations.</td></tr>
+          <tr><td>AI search</td><td><b>libSQL vector columns</b></td><td>Embeddings stored next to the data, so no separate vector database.</td></tr>
+          <tr><td>Auth</td><td><b>Better Auth</b>: email/Google for family, phone + PIN for site workers</td><td>Users stay in our own database. Invite-only.</td></tr>
+          <tr><td>Files</td><td><b>Cloudflare R2</b> (or Vercel Blob)</td><td>Vercel's disk is temporary. R2 has 10 GB free and no download fees. Private, with expiring links.</td></tr>
+          <tr><td>Offline uploads</td><td>PWA + background upload queue</td><td>Site network is weak. Photos are compressed on the phone first.</td></tr>
+          <tr><td>AI</td><td><b>OpenRouter</b> via Vercel AI SDK</td><td>Your key and models, set in Settings. Includes vision (bills, quotes) and speech (Telugu voice).</td></tr>
+          <tr><td>Telegram</td><td><b>grammY</b> on a webhook</td><td>Text, photos, voice notes, buttons</td></tr>
+          <tr><td>Schedule chart</td><td>Simple custom chart (or <code>frappe-gantt</code>)</td><td>Tasks, dependencies, critical path</td></tr>
+          <tr><td>Signatures</td><td><code>signature_pad</code></td><td>Sign on the phone screen</td></tr>
+          <tr><td>Reports</td><td><code>@react-pdf/renderer</code>, <code>exceljs</code>, <code>.ics</code> feed</td><td>Bank PDF, Excel like our Quotes Master, calendar</td></tr>
+          <tr><td>Jobs</td><td><b>Vercel Cron</b> + a jobs table (Inngest / QStash later if needed)</td><td>Scheduled agents, reminders, slow AI work in the background</td></tr>
+          <tr><td>AI agents</td><td><b>Vercel AI SDK</b> tools + our model / tool / agent registries</td><td>Add an agent = one file. Every run logged with cost.</td></tr>
+          <tr><td>Input checks</td><td><b>zod</b></td><td>One schema used by forms, server actions and AI tool inputs</td></tr>
+          <tr><td>Tests</td><td><b>Vitest</b> + <b>Playwright</b> (phone 375px and computer 1280px)</td><td>Logic, permissions, and key flows at both screen sizes</td></tr>
+          <tr><td>Weather</td><td><b>Open-Meteo</b> (free, no key)</td><td>Rain and heat for planning concrete work</td></tr>
+          <tr><td>Hosting</td><td><b>Vercel</b></td><td>Push to GitHub → live</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="s" id="arch">
+      <h2><span class="n"></span>Architecture</h2>
+      <p class="lead">One Next.js app on Vercel. The AI agent is a route that calls OpenRouter with "tools", which are small functions that read our database.</p>
+      <div class="arch">
+        <div class="col">
+          <div class="node"><b>📱 Phones (PWA)</b><span>family, engineer, mastri, mason, watchman</span></div>
+          <div class="node"><b>✈️ Telegram</b><span>family group + personal chats</span></div>
+          <div class="node"><b>⏰ Vercel Cron</b><span>summaries · reminders</span></div>
+        </div>
+        <div class="node core">
+          <b>Next.js on Vercel</b><span>one deployment · తెలుగు / EN</span>
+          <div class="inner">
+            <div><b>Pages</b>dashboard, purchases, loan…</div>
+            <div><b>Server Actions</b>forms, uploads</div>
+            <div><b>/api/agent</b>chat + tools</div>
+            <div><b>/api/telegram</b>bot webhook</div>
+            <div><b>Permission check</b>role + per-person</div>
+            <div><b>/api/cron/*</b>reminders, backups</div>
+            <div><b>Events + jobs</b>bill.saved → agents</div>
+            <div><b>Agent runner</b>registry, run log, drafts</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="node"><b>🗄 Turso (libSQL)</b><span>all data + vectors</span></div>
+          <div class="node"><b>🪣 Cloudflare R2</b><span>photos, PDFs, voice notes</span></div>
+          <div class="node"><b>🤖 OpenRouter</b><span>chat, vision, speech, web search</span></div>
+          <div class="node"><b>🌦 Open-Meteo</b><span>weather</span></div>
+        </div>
+      </div>
+      <p class="flow mt">left → requests in · middle → our code · right → services we call</p>
+    </section>
+
+    <section class="s" id="data">
+      <h2><span class="n"></span>Data model (SQLite tables)</h2>
+      <p class="lead">Every table has <code>id</code>, <code>created_at</code>, <code>created_by</code>, <code>deleted_at</code>. Money is stored as whole rupees, never decimals. Files live in R2, and the database keeps only the key.</p>
+      <div class="grid g3" id="tables-grid"></div>
+    </section>
+
+    <section class="s" id="agent">
+      <h2><span class="n"></span>AI agent</h2>
+      <p class="lead">On each question the agent calls tools that read our database, and it sees only what the person asking may see. For market prices it combines saved dealer rates with a live web search, and shows the date and source.</p>
+      <div class="grid g2">
+        <div class="card"><h3>Tools the agent can call</h3>
+          <div class="tbl-wrap mt"><table><tbody>
+            <tr><td><code>get_today_status</code></td><td>daily log, workers, done / not done</td></tr>
+            <tr><td><code>get_plan_tomorrow</code></td><td>schedule, curing days, weather, low stock</td></tr>
+            <tr><td><code>search_quotes</code></td><td>items, brands, rates, gaps</td></tr>
+            <tr><td><code>get_spend</code> / <code>get_dues</code></td><td>budget vs spent, dealer balances, due dates</td></tr>
+            <tr><td><code>get_stock</code> / <code>find_returnables</code></td><td>stock, leftovers to return</td></tr>
+            <tr><td><code>get_loan_status</code></td><td>tranches, checklist, own share used</td></tr>
+            <tr><td><code>search_documents</code></td><td>plans, bills, notes (vector search)</td></tr>
+            <tr><td><code>get_market_rates</code></td><td>dealer rates + web search</td></tr>
+            <tr><td><code>draft_entry</code></td><td>prepares a purchase, expense, log or issue. A human taps <b>Save</b>.</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="card"><h3>Rules</h3><ul>
+          <li><b>Read-only by default.</b> Writes are drafts with Confirm / Edit.</li>
+          <li><b>Respects restrictions:</b> "hide money" users never get ₹ answers.</li>
+          <li><b>Telugu or English</b>, matching the question. Understands site words.</li>
+          <li><b>Cites sources</b> ("Quote B, page 2", "dealer rate 3 Dec").</li>
+          <li><b>Monthly spending cap</b>, with usage shown in Settings.</li>
+          <li><b>Speaks up on its own:</b> "Laxmi Steels due in 2 days", "2 wire coils can still be returned", "Own funds will run out before the next tranche".</li>
+        </ul>
+        <h3 class="mt">Models (picked in Settings)</h3><ul>
+          <li><b>Fast + cheap</b> for chat and Telegram (e.g. Claude Haiku 5.5)</li>
+          <li><b>Strong</b> for quotes, bills and handwriting (e.g. Claude Sonnet 5.5)</li>
+          <li><b>Speech-to-text</b> that handles Telugu, and <b>embeddings</b> for search</li>
+          <li>The model list is loaded live from OpenRouter</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="telegram">
+      <h2><span class="n"></span>Telegram bot</h2>
+      <p class="lead">The easiest way to report from site. A Telegram account is first linked to a user (one-time code), and that user's restrictions apply in the bot too. Unknown chats are ignored.</p>
+      <div class="grid g2">
+        <div class="card"><h3>Commands</h3>
+          <div class="tbl-wrap mt"><table><tbody>
+            <tr><td><code>/today</code> · <code>/tomorrow</code></td><td>status and plan</td></tr>
+            <tr><td><code>/need 100 bags cement</code></td><td>purchase request</td></tr>
+            <tr><td><code>/arrived</code></td><td>delivery received (count + photo)</td></tr>
+            <tr><td><code>/dues</code> · <code>/spent</code></td><td>dealer balances, budget (family only)</td></tr>
+            <tr><td><code>/in Raju 9:40</code> · <code>/out</code></td><td>attendance</td></tr>
+            <tr><td><code>/issue</code> · <code>/rate cement</code></td><td>problem · market rate</td></tr>
+            <tr><td>📷 / 🎤 (Telugu OK)</td><td>goes to the review inbox</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="card"><h3>Automatic messages</h3><ul>
+          <li><b>8 PM</b> family group: summary, photos, spend, open problems</li>
+          <li><b>7 AM</b> engineer + mastri: plan, weather, curing (in Telugu for mastri)</li>
+          <li><b>Dues:</b> "Laxmi Steels ₹37,000 due Mon"</li>
+          <li><b>Loan:</b> "Plinth done. Tranche 1 checklist is 2/4 ready."</li>
+          <li><b>Returns:</b> "Tile dealer return window ends Friday"</li>
+          <li><b>Missing log</b> at 9 PM if nobody posted today</li>
+        </ul>
+        <div class="callout"><b>Vercel note:</b> on the free plan each cron job runs at most once a day. Group the reminders into the morning and evening jobs, or use Pro.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="quotes">
+      <h2><span class="n"></span>Quotes &amp; handwritten pages</h2>
+      <p class="lead">Needed now, while builder and mastri quotes are coming in. Since we buy material, mastri quotes are for <b>labour only</b> (₹ per sft or per stage), and the 46-item checklist becomes our own buying list.</p>
+      <div class="grid g3">
+        <div class="card"><h3>1 · Upload</h3><p>Photo or PDF of the handwritten quote. The original is always kept.</p></div>
+        <div class="card"><h3>2 · AI reads it</h3><p>Rows for category, item, brand, rate, unit, qty. Unclear handwriting is marked <span class="tag t-warn">verify</span>.</p></div>
+        <div class="card"><h3>3 · You check &amp; save</h3><p>Original next to the extracted rows. Nothing is saved without a human check.</p></div>
+      </div>
+      <div class="grid g2 mt">
+        <div class="card"><h3>What a quote holds</h3><ul>
+          <li>Builder / mastri, phone, date, type (turnkey or labour-only)</li>
+          <li>Area × rate per slab, lump sum, labour payment per stage</li>
+          <li>46-item spec checklist with included / partial / missing</li>
+          <li>Allowance caps, timeline, warranty, exclusions</li>
+        </ul></div>
+        <div class="card"><h3>Compare screen</h3><ul>
+          <li>Side by side, "only differences" filter</li>
+          <li><b>Scope-adjusted total</b> (adds missing items)</li>
+          <li>Labour quote + our material estimate = true total</li>
+          <li><b>Import our existing Excel once</b></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="roadmap">
+      <h2><span class="n"></span>Roadmap</h2>
+      <p class="lead">Quotes now. Purchases, loan and site tools must be ready before work starts.</p>
+      <div class="card" id="roadmap-list"></div>
+    </section>
+
+    <section class="s" id="cost">
+      <h2><span class="n"></span>Running cost (estimate)</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Service</th><th>Plan</th><th class="num">Per month</th></tr></thead>
+        <tbody>
+          <tr><td>Vercel</td><td>Hobby (free, personal/family use)</td><td class="num">₹0</td></tr>
+          <tr><td>Turso</td><td>Free tier</td><td class="num">₹0</td></tr>
+          <tr><td>Cloudflare R2</td><td>10 GB free ≈ 20,000 compressed photos</td><td class="num">₹0</td></tr>
+          <tr><td>Telegram bot</td><td>Free</td><td class="num">₹0</td></tr>
+          <tr><td>OpenRouter</td><td>Pay per use: chat, bill/quote reading, Telugu voice</td><td class="num">~₹500–2,000</td></tr>
+          <tr><td>Domain (optional)</td><td>e.g. <code>ourhome.in</code></td><td class="num">~₹70</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint mt">Rough guide. Check current pricing before signing up. Voice notes and bill reading add a bit, since more people will be uploading.</p>
+    </section>
+
+    <section class="s" id="security">
+      <h2><span class="n"></span>Security &amp; backups</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Security</h3><ul>
+          <li>Invite-only. PIN logins are limited to upload-type actions and lock after 5 wrong tries.</li>
+          <li>Role + per-person checks on every server action and API route.</li>
+          <li>API key and bot token encrypted in the database. Only the last 4 digits of loan account numbers are stored.</li>
+          <li>Telegram webhook secret header. Only linked chats are answered.</li>
+          <li>Private file bucket with expiring links.</li>
+          <li>Audit log of who added, changed or deleted what (useful in disputes with dealers or the mastri).</li>
+        </ul></div>
+        <div class="card"><h3>Backups</h3><ul>
+          <li>Turso point-in-time restore.</li>
+          <li>Weekly Excel + JSON export to R2, also sent to the owner on Telegram.</li>
+          <li>Soft delete everywhere.</li>
+          <li>Original bills, quotes and signatures are never overwritten.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="folders">
+      <h2><span class="n"></span>Project structure</h2>
+<pre>building-plan/
+├─ app/[locale]/                   te | en · thin routes, call into features/
+│  ├─ (public)/  page · login · progress
+│  └─ app/                         private · ResponsiveShell (tabs ↔ sidebar)
+│     └─ [feature]/…               each page imports its feature's ui/
+├─ app/api/  agent · telegram · cron/[job] · upload · extract · jobs
+├─ features/                       ← add a folder = add a feature
+│  ├─ docs/        schema · actions · queries · permissions · nav · ui/ · ai/tools · events · messages/
+│  ├─ bills/       (same shape)
+│  ├─ quotes/  daily/  attendance/  purchases/  materials/
+│  ├─ credit/  expenses/  loan/  schedule/  issues/  permits/
+│  └─ index.ts                     registry: nav, permissions, tools, events
+├─ agents/                         ← add a file = add an agent
+│  ├─ site-assistant.ts            instructions · tools · model · trigger
+│  ├─ document-reader.ts · evening-reporter.ts · morning-planner.ts …
+│  └─ index.ts                     agent registry
+├─ core/
+│  ├─ db/  (Drizzle + libSQL, migrations)    auth/  permissions/ can()
+│  ├─ ai/  models · tools · runner · drafts · costs
+│  ├─ events/ · jobs/ · storage/ (R2) · i18n/ · audit/
+│  └─ ui/  ResponsiveSheet · DataList (table ↔ rows) · design tokens
+├─ telegram/bot.ts                 grammY, uses the same agents + tools
+├─ tests/  unit (Vitest) · e2e (Playwright @375px + @1280px) · bills/ (sample bills + expected JSON)
+├─ scripts/import-excel.ts         Quotes_Master.xlsx → DB
+└─ exports/                        existing Excel + PDF</pre>
+    </section>
+
+    <section class="s" id="decide">
+      <h2><span class="n"></span>Decided &amp; still to decide</h2>
+      <div class="grid g2">
+        <div class="card"><h3><span class="tag t-ok">Decided</span></h3><ul>
+          <li>We buy all material, and the mastri quote is labour-only</li>
+          <li>Home loan: yes, so there's a loan page with tranches</li>
+          <li>Telugu + English across the whole app</li>
+          <li>Anyone on site can upload, with per-person limits</li>
+        </ul></div>
+        <div class="card"><h3><span class="tag t-warn">Still open</span></h3><ul>
+          <li>Are Quote A and B two builders, or two options from one?</li>
+          <li>Purchase approval limit: who can approve, and up to how much?</li>
+          <li>Which bank, and its tranche schedule (to pre-fill the loan page)?</li>
+          <li>Does the watchman have a smartphone, or a shared site phone?</li>
+          <li>Public progress page for relatives: yes or no?</li>
+        </ul></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div id="view-proto" class="app" hidden>
+  <aside class="side" id="side"></aside>
+  <section class="main" id="main" aria-live="polite"></section>
+</div>
+
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const INR = n => (n<0?"−":"") + "₹" + Math.abs(Number(n)).toLocaleString("en-IN");
+const lakh = n => "₹" + +(n/100000).toFixed(2) + "L";
+const $ = s => document.querySelector(s);
+let LANG = "en";
+const TE = {
+  "Public":"పబ్లిక్","Overview":"అవలోకనం","Before work":"పని ముందు","On site":"సైట్‌లో","Materials & money":"సామగ్రి & డబ్బు","Assist":"సహాయం","Admin":"అడ్మిన్",
+  "Login":"లాగిన్","Public progress":"పురోగతి","Dashboard":"డ్యాష్‌బోర్డ్","Quick upload":"అప్‌లోడ్","Schedule":"షెడ్యూల్","Quotes":"కొటేషన్లు",
+  "Documents & plans":"పత్రాలు & ప్లాన్లు","Permissions":"అనుమతులు","Daily updates":"రోజువారీ పని","Workers & time":"కూలీలు & సమయం","Problems":"సమస్యలు",
+  "Purchases":"కొనుగోళ్లు","Materials stock":"సామగ్రి నిల్వ","Credit & returns":"అప్పు & రిటర్న్‌లు","Costs & bills":"ఖర్చులు & బిల్లులు","Home loan":"గృహ రుణం",
+  "AI agent":"AI సహాయకుడు","Telegram":"టెలిగ్రామ్","Settings & users":"సెట్టింగ్‌లు",
+  "Owner (admin)":"యజమాని","Family":"కుటుంబం","Site engineer":"ఇంజనీర్","Builder / Mastri":"మేస్త్రి","Mason / worker":"తాపీ పనివారు","Watchman":"వాచ్‌మెన్","Relative (viewer)":"బంధువు (చూడటం మాత్రమే)",
+  "Viewing as":"ఎవరిగా చూస్తున్నారు","Language":"భాష","view":"చూడటం","limited":"పరిమితం","public":"పబ్లిక్",
+  "view only":"చూడటం మాత్రమే","limited to own entries":"మీ ఎంట్రీలు మాత్రమే",
+  "Sample data to show the idea. Work hasn't started yet.":"ఆలోచన చూపించడానికి నమూనా డేటా. పని ఇంకా మొదలవలేదు.",
+  "can't open this page":"ఈ పేజీ తెరవలేరు",
+  "The server blocks it too, not just the menu.":"మెనూలోనే కాదు, సర్వర్ కూడా అడ్డుకుంటుంది.",
+  "What do you want to send?":"ఏమి పంపాలనుకుంటున్నారు?",
+  "Photo of work":"పని ఫోటో","Voice note":"వాయిస్ నోట్","Material arrived":"సామగ్రి వచ్చింది","Problem":"సమస్య","In / out":"వచ్చారు / వెళ్లారు","Bill / receipt":"బిల్లు / రసీదు",
+  "Works without network. Sends when signal comes back.":"నెట్‌వర్క్ లేకున్నా పనిచేస్తుంది. సిగ్నల్ వచ్చాక పంపుతుంది.",
+  "My uploads today":"ఈ రోజు నేను పంపినవి","Waiting for check":"చెక్ కోసం వేచి ఉంది","Checked":"చెక్ అయింది",
+  "Review inbox":"సమీక్ష ఇన్‌బాక్స్","Accept":"సరే","Ask":"అడగండి",
+  "Today's update · 7 Dec":"ఈ రోజు పని · 7 డిసెంబర్","Stage":"దశ","Weather (auto)":"వాతావరణం (ఆటో)",
+  "✅ Work done":"✅ చేసిన పని","❌ Not done, and why":"❌ జరగని పని, కారణం","📅 Plan for tomorrow":"📅 రేపటి ప్లాన్",
+  "Material used":"వాడిన సామగ్రి","Problems raised":"వచ్చిన సమస్యలు",
+  "📷 Add photos · tag room and direction (e.g. Kitchen · North wall)":"📷 ఫోటోలు జోడించండి · గది, దిశ ఎంచుకోండి (ఉదా: వంటగది · ఉత్తరం గోడ)",
+  "Save update":"సేవ్ చేయండి","✦ Write from voice note":"✦ వాయిస్ నుండి రాయండి","Timeline":"టైమ్‌లైన్",
+  "Material":"సామగ్రి","Ordered":"ఆర్డర్ చేసినవి","How many came?":"ఎన్ని వచ్చాయి?","Lorry / challan photo":"లారీ / చలాన్ ఫోటో",
+  "Note":"గమనిక","Save":"సేవ్","Sign here":"ఇక్కడ సంతకం చేయండి",
+  "Sign in":"లాగిన్ అవ్వండి","Family / engineer":"కుటుంబం / ఇంజనీర్","Site worker":"సైట్ పనివారు","Phone number":"ఫోన్ నంబర్","4-digit PIN":"4 అంకెల PIN",
+  "Email or phone":"ఈమెయిల్ లేదా ఫోన్","Password":"పాస్‌వర్డ్",
+};
+const t = s => LANG==="te" && TE[s] || s;
+
+/* ---------- roles & screens ---------- */
+const ROLES = {
+  owner:"Owner (admin)", family:"Family", engineer:"Site engineer", mastri:"Builder / Mastri",
+  mason:"Mason / worker", watchman:"Watchman", viewer:"Relative (viewer)"
+};
+const RK = Object.keys(ROLES);
+// perm string, one char per role in RK order: F full, V view, O own/limited, - none
+const SCREENS = [
+  ["login","🔑","Login","/login","Public","FFFFFFF",1],
+  ["progress","🌐","Public progress","/progress","Public","FFFFFFF",1],
+  ["dash","▦","Dashboard","/app","Overview","FFVV--V"],
+  ["upload","＋","Quick upload","/app/upload","Overview","FFFFFF-"],
+  ["schedule","▤","Schedule","/app/schedule","Overview","FFFV--V"],
+  ["quotes","⚖","Quotes","/app/quotes","Before work","FFVO---"],
+  ["docs","🗂","Documents & plans","/app/docs","Before work","FFOO---"],
+  ["permits","🏛","Permissions","/app/permits","Before work","FFV----"],
+  ["daily","📝","Daily updates","/app/daily","On site","FFFOOOV"],
+  ["attend","⏱","Workers & time","/app/attendance","On site","FFFOOO-"],
+  ["issues","⚠","Problems","/app/issues","On site","FFFOOO-"],
+  ["purchases","🛒","Purchases","/app/purchases","Materials & money","FFOO-O-"],
+  ["materials","🧱","Materials stock","/app/materials","Materials & money","FFFV-O-"],
+  ["credit","📒","Credit & returns","/app/credit","Materials & money","FF-----"],
+  ["expenses","₹","Costs & bills","/app/expenses","Materials & money","FF-O---"],
+  ["loan","🏦","Home loan","/app/loan","Materials & money","FV-----"],
+  ["agent","✦","AI agent","/app/agent","Assist","FFOO---"],
+  ["telegram","✈","Telegram","(Telegram app)","Assist","FFOOOO-"],
+  ["settings","⚙","Settings & users","/app/settings","Admin","F------"],
+].map(([id,ic,name,route,grp,p,pub]) => ({id,ic,name,route,grp,pub:!!pub,perm:Object.fromEntries(RK.map((r,i)=>[r,p[i]==="-"?"":p[i]]))}));
+const PERM_SYM = {F:'<span class="yes">✓</span>',V:"👁",O:'<span class="part">½</span>',"":'<span class="no">—</span>'};
+const LANDING = {owner:"dash",family:"dash",engineer:"daily",mastri:"attend",mason:"upload",watchman:"upload",viewer:"progress"};
+const MONEY_ROLES = ["owner","family"];
+
+/* ---------- plan content ---------- */
+const FEATURES = [
+  ["Login, roles & per-person limits","asked",1,"7 roles as templates, then switch things on/off per person. Phone + PIN for site workers."],
+  ["Telugu + English","asked",1,"Whole app, each person picks. Telugu voice notes, AI replies in Telugu."],
+  ["Anyone can upload + review inbox","asked",1,"Big buttons for photo, voice, delivery, problem, in/out, bill. Family checks the inbox."],
+  ["Documents vault","asked",1,"Plans, designs, bills, quotes, permits, photos. Versions of drawings (R0, R1…)."],
+  ["Quotes + handwriting reader","asked",2,"Photo of handwritten quote → AI extracts → you verify. Compare, find missing items."],
+  ["AI agent (OpenRouter)","asked",3,"Prices, quotes, today, tomorrow, dues, loan. Uses our data + web. Your key, your models."],
+  ["Telegram bot","asked",3,"Ask, post photos and Telugu voice notes, request material, get 8 PM summary."],
+  ["Market rates","asked",3,"Saved Warangal dealer rates + live web lookup, with date and source."],
+  ["Purchases","asked",4,"Request → approve → order → delivered (counted) → bill → paid. Compare dealer rates."],
+  ["Credit, part payments & returns","asked",4,"Khata per dealer: credit buys, part payments, returns of paint/wires/tiles, credit notes, due dates."],
+  ["Home loan","asked",4,"Sanction, tranches per stage, bank checklist, pre-EMI and EMI log."],
+  ["Daily updates with photos","asked",4,"Done, not done + why, tomorrow's plan, weather, photos by room and direction."],
+  ["Workers & in/out time","asked",4,"Mastri or watchman marks in/out. Hours, wages, weekly sheet signed by mastri."],
+  ["Costs & bills","asked",4,"All payments by stage and funding source. Budget vs actual."],
+  ["Problems","asked",4,"Photo with defect marking, severity, who fixes it, status."],
+  ["Permissions & permits","asked",4,"TS-bPASS / GWMC, temporary power, water, soil test, structural sign-off."],
+  ["Schedule with dependencies","cs",4,"Chart of tasks with 'starts after' links. Critical path shows what delays the handover."],
+  ["Funding sources","cs",4,"Own savings / loan / family help, linked to every payment."],
+  ["Photos by room & direction","cs",1,"'Kitchen · North wall' tags. Find pipes and wires years later."],
+  ["Defect marking on photos","cs",5,"Draw on the photo → becomes a problem or snag item."],
+  ["Signatures on phone","cs",4,"Delivery received, weekly wages, handover sign-off."],
+  ["Site visits log","cs",4,"Engineer and bank inspector visits with notes and photos."],
+  ["Bank PDF report","cs",5,"Progress, photos and spend for each tranche request."],
+  ["Calendar feed","cs",5,"Slab casting, deliveries, muhurtham in your phone calendar."],
+  ["Furniture & appliances plan","cs",6,"Fans, geyser, chimney, wardrobes: budget and order dates."],
+  ["Stages & labour milestones","sugg",4,"12 stages. Mastri paid per stage, so never ahead of work."],
+  ["Material stock register","sugg",4,"Received vs used. Catches wastage and missing material."],
+  ["Extra work / change orders","sugg",4,"Written rate + family approval before any extra work."],
+  ["Quality checklists & curing","sugg",5,"Checks before slab casting, cube tests, curing reminders."],
+  ["Hidden-work photo record","sugg",4,"Pipes and wires in walls photographed before plastering."],
+  ["Contacts & dealers","sugg",1,"Mastri, engineer, electrician, plumber, dealers, all linked to quotes and bills."],
+  ["Snag list & warranties","sugg",6,"Room-by-room defects before final payment. Warranty cards stored."],
+  ["Mobile app (PWA), offline","sugg",1,"Install from browser. Uploads queue when there's no signal."],
+  ["Audit log & backups","sugg",1,"Who changed what. Weekly export. Soft delete."],
+  ["Public progress page","sugg",6,"Optional photo timeline for relatives. No money shown."],
+];
+const TAGS = {asked:["You asked","t-asked"],cs:["Cornerstone","t-cs"],sugg:["Suggested","t-sugg"]};
+
+const TABLES = [
+  ["users / permissions","Better Auth tables + role, language, phone, PIN hash, telegram_chat_id · per-person switches"],
+  ["contacts","name, type (mastri, engineer, dealer…), phone, notes"],
+  ["stages / schedule_tasks","stage budget, status · task, start, duration, depends_on, actual dates"],
+  ["quotes / quote_items","builder, type, total · code, item, spec, status, caps, ai_confidence"],
+  ["uploads_inbox","who, kind, media, AI suggestion, status (pending / accepted / asked)"],
+  ["daily_logs / site_visits","date, stage, weather, done, not_done + why, plan · visitor, notes"],
+  ["media","r2_key, kind, room, direction, markup (defect drawing), linked record"],
+  ["workers / attendance","name, trade, wage · date, in, out, hours, marked_by, signature"],
+  ["purchase_requests / orders","item, qty, needed_by, requested_by · dealer, rate, approved_by, status"],
+  ["deliveries","order_id, qty_received, photos, signed_by, short / damaged"],
+  ["bills","dealer, bill_no, amount, GST, order + delivery match result"],
+  ["dealer_ledger","dealer, type (credit buy, payment, advance, return, credit note), amount, due_on, balance"],
+  ["returns","item, qty, value, reason, return_by date, credit_note_id"],
+  ["materials / stock_moves","name, unit · in / used / returned, qty, rate"],
+  ["expenses / funding_sources","stage, amount, mode, source · own / loan / family, planned amount"],
+  ["loan / tranches / emi","bank, sanctioned, rate · stage, amount, checklist, released_on · paid_on"],
+  ["issues / permits / changes","severity, status · authority, status, fee · extra work, rate, approval"],
+  ["documents / doc_chunks","folder, tags, version · text + vector for AI search"],
+  ["market_rates / audit_log","material, dealer, rate, date · who, what, before/after"],
+  ["events / jobs","bill.saved, delivery.received… · queued background work, status, retries"],
+  ["agent_runs / drafts","agent, trigger, tools used, tokens, ₹ cost, result · proposed change waiting for approval"],
+  ["ai_settings","model per task, caps per agent, on/off per agent (keys encrypted)"],
+];
+
+const ROADMAP = [
+  ["Week 1","App skeleton",["Next.js + Tailwind + shadcn. Responsive shell: bottom tabs on phone, sidebar on computer","Feature-folder pattern + registries (menu, permissions, tools, agents), events + jobs tables","Drizzle + SQLite file, Telugu/English from the start, design system from the App UI prototype","Better Auth: invites, 7 roles, per-person switches, phone + PIN","Playwright checks at phone and computer size, deploy preview on Vercel"]],
+  ["Week 2","Documents & bills",["Docs folders, upload to R2, review inbox, contacts & dealers","AI core: OpenRouter settings, model registry, agent run log, drafts","Document reader agent: bills + permission papers → fields → save"]],
+  ["Week 3","Quotes (urgent)",["Quote form + 46-item checklist, labour-only quotes","Import existing Quotes_Master.xlsx","Handwritten photo → AI extraction → review","Compare view + Excel export"]],
+  ["Week 4","AI + Telegram",["OpenRouter settings, model picker, spending cap","Agent tools + document search","Telegram link, commands, Telugu voice notes","Market-rate table + web lookup"]],
+  ["Before work starts","Money & site tools",["Purchases → deliveries → bills → dealer credit book → returns","Stock register, stages, schedule chart with dependencies","Home loan, tranches, funding sources","Daily updates, attendance + signatures, problems, permits, crons"]],
+  ["During build","Polish",["Defect marking on photos, quality checklists, curing reminders","Bank PDF report, calendar feed, weekly report"]],
+  ["Near handover","Finish",["Snag list, warranty vault, furniture & appliance plan","Public progress page (if wanted), final cost report"]],
+];
+
+/* ---------- plan rendering ---------- */
+function renderFeatures(f){
+  $("#feature-grid").innerHTML = FEATURES.filter(x=>f==="all"||x[1]===f).map(([n,ty,p,d]) =>
+    `<div class="card"><div class="feat-head"><h3>${n}</h3><span class="tag ${TAGS[ty][1]}">${TAGS[ty][0]}</span></div><p>${d}</p><p class="hint" style="margin-top:8px">Phase ${p}</p></div>`).join("");
+}
+renderFeatures("all");
+$("#tables-grid").innerHTML = TABLES.map(([n,d]) => `<div class="card"><h3 class="mono">${n}</h3><p>${d}</p></div>`).join("");
+$("#roadmap-list").innerHTML = ROADMAP.map(([w,ti,items],i) =>
+  `<div class="phase"><div class="when">PHASE ${i+1}<b>${w}</b></div><div><h3 style="font-size:15px">${ti}</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+$("#perm-table").innerHTML = `<thead><tr><th>Area</th>${RK.map(r=>`<th class="c">${ROLES[r]}</th>`).join("")}</tr></thead><tbody>${
+  SCREENS.filter(s=>!s.pub).map(s=>`<tr><td>${s.name}<div class="hint mono">${s.route}</div></td>${RK.map(r=>`<td class="c">${PERM_SYM[s.perm[r]]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* ---------- prototype sample data ---------- */
+const QUOTES = [
+  {name:"Quote A — All Top Brands", color:"var(--info)", total:8010000, area:3650, date:"Feb 7–9, 2026", tier:"Tier-1 brands", gap:95000},
+  {name:"Quote B — Residential B", color:"var(--ok)", total:7300000, area:3325, date:"Feb 12–14, 2026", tier:"Mid / economy brands", gap:180000},
+  {name:"Mastri C — labour only", color:"var(--muted)", total:0, area:0, date:"Awaiting quote", tier:"—", gap:0},
+];
+const QITEMS = [
+  ["1.1","Structural Steel","Steel brand & grade","Tata Tiscon","inc","Jayaraj Atoot (Jai Raj)","inc","Tier-1 vs regional, ~₹10–14/kg gap. Lock Fe 500D."],
+  ["2.1","Cement","Cement brand & grade","UltraTech / Ambuja Plus","inc","MP Birla / Maha / Ramco","inc","OPC 53 for RCC, PPC for plaster."],
+  ["3.1","Sand","Sand type","Godavari","inc","Godavari","inc","Same. Ask who pays sand permits."],
+  ["5.1","Flooring","Ground floor bedding",'4" concrete bed',"inc","40mm gravel bed","part","CRITICAL: no concrete slab in B."],
+  ["5.4","Flooring","Bathroom floor tiles","2x2 anti-skid Johnson","inc","Not specified","exc","Ask B for spec + budget."],
+  ["5.7","Flooring","Window sills","Granite","inc","None","exc","B excludes granite sills."],
+  ["6.1","Paints","Interior putty","2 or 3 coats [verify]","inc","2 or 3 coats [verify]","inc","Handwriting unclear: 2 or 3?"],
+  ["6.3","Paints","Interior topcoat","Apcolite (Asian)","inc","Ace (Asian)","part","Ace is exterior paint. Clarify."],
+  ["7.3","Electrical","Modular switches","Legrand","inc","Anchor Penta","inc","Legrand is higher tier."],
+  ["8.4","False ceiling","Balcony ceiling","PVC ₹350–400/sheet","inc","No PVC works","exc","B excludes all PVC."],
+  ["9.5","Plumbing","Overhead tank","Prince (size?)","part","Prince 2000 L","inc","Lock 2000 L+ in A."],
+  ["11.1","Teak & doors","Main door","1st class Ballarshah teak","inc","Teak, cap ₹65,000","inc","B has a ₹65k cap."],
+  ["13.3","Structure","RCC columns",'23 cols 9"×9", 4×12mm',"inc","House columns unspecified","part","Ask structural engineer."],
+  ["14.1","MS fabrication","MS gate + railing","Not mentioned","exc","Included","inc","A misses ~₹75k–1.2L."],
+  ["15.1","Exclusions","Underground sump","Not mentioned","exc","Not mentioned","exc","Usually ₹80k–1.2L extra."],
+];
+const STATUS = {inc:["Included","t-ok"],part:["Verify","t-warn"],exc:["Missing","t-bad"]};
+const STAGES = [["Approvals & legal","done"],["Site clearing & moram filling","done"],["Excavation, CRS basement & plinth","now"],["Ground floor RCC & brickwork",""],["First floor RCC & brickwork",""],["Plastering & elevation",""],["Electrical",""]];
+const WORKERS = [["Ramesh","Mastri","08:05","18:10",1200],["Venkatesh","Mason","08:20","18:00",950],["Srinu","Mason","08:30","17:45",950],["Lakshmi","Helper","08:10","17:30",650],["Saritha","Helper","08:15","17:30",650],["Raju","Helper","09:40","17:30",650],["Kumar","Bar bender","08:30","16:00",900]];
+const EXPENSES = [
+  ["02 Dec","Excavation & plinth","Sri Sai Cement","SSC-0412","OPC 53 cement, 150 bags",58500,58500,"UPI","Own"],
+  ["01 Dec","Excavation & plinth","Laxmi Steels","LS-221","TMT 12mm + 8mm, 1.8 t",117000,80000,"Bank","Own"],
+  ["29 Nov","Excavation & plinth","Ramesh (mastri)","WK-03","Week 3 labour",38400,38400,"Cash","Own"],
+  ["26 Nov","Site clearing","Godavari Sand Supply","GS-88","Sand, 3 loads",42000,42000,"UPI","Own"],
+  ["22 Nov","Approvals & legal","GWMC / TS-bPASS","BP-2026-…","Building permission fee",86500,86500,"Online","Own"],
+  ["18 Nov","Approvals & legal","Structural engineer","SE-01","Drawings + soil test",45000,45000,"Bank","Own"],
+];
+const SPENT = EXPENSES.reduce((a,e)=>a+e[6],0);
+const ISSUES = [
+  ["Water standing in footing pits after rain","High","Excavation","Ramesh","Open","Pump hired for 7 AM. Inspect soil before PCC."],
+  ["8mm stirrups delivered, drawing says 10mm","High","Purchases","Engineer","Open","Return 8mm to Laxmi Steels, PO-015 for 10mm."],
+  ["2 cement bags short in delivery PO-014","Medium","Purchases","Owner","In progress","Credit note asked from Sri Sai (₹780)."],
+  ["Plinth beam level off by 15mm, north side","Medium","Excavation","Engineer","Resolved","Corrected before shuttering. Photo with markup attached."],
+];
+const PERMITS = [["Building permission (TS-bPASS / GWMC)","GWMC","Approved","22 Nov 2026",86500],["Structural drawing sign-off","Licensed engineer","Approved","18 Nov 2026",0],["Soil test report","Lab","Done","15 Nov 2026",0],["Temporary power connection","TSNPDCL","Applied","Applied 28 Nov",0],["Water connection","GWMC","Not started","—",0],["Occupancy certificate","GWMC","Later","After completion",0]];
+const MATERIALS = [["Cement (OPC 53)","bags",248,160,0,"OK"],["TMT steel","kg",1800,1150,0,"300 kg 8mm to return"],["Sand","loads",6,4,0,"Order soon"],["20mm aggregate","loads",5,2,0,"OK"],["Bricks","nos",8000,1200,0,"OK"]];
+const PURCHASES = [
+  ["PO-016","Sand (Godavari)","3 loads","Godavari Sand Supply",14000,42000,"Requested","Ramesh (mastri) · Telugu voice","Needed by Wed"],
+  ["PO-015","TMT 10mm Fe 500D","600 kg","Laxmi Steels",66,39600,"Approved","Engineer","Replaces wrong 8mm stirrups"],
+  ["PO-014","Cement OPC 53","100 bags","Sri Sai Cement",390,39000,"Delivered","Owner","Watchman counted 98 (2 short)"],
+  ["PO-013","Red bricks","8,000 nos","Venkateshwara Bricks",9,72000,"Paid","Owner","Credit cleared 1 Dec"],
+];
+const PSTAT = {Requested:"t-mute",Approved:"t-warn",Ordered:"t-warn",Delivered:"t-ok",Billed:"t-warn",Paid:"t-ok"};
+const DEALERS = [
+  ["Laxmi Steels",117000,80000,0,37000,"15 Dec"],
+  ["Sri Sai Cement",97500,58500,780,38220,"20 Dec"],
+  ["Venkateshwara Bricks",72000,72000,0,0,"—"],
+  ["Ganesh Electricals*",64000,40000,6800,17200,"10 Jan"],
+  ["Sri Durga Paints*",48500,48500,3900,-3900,"refund"],
+];
+const LEDGER = [
+  ["12 Feb","Credit purchase","Wires 1.5 / 2.5 / 4 sqmm, switches",52000],
+  ["14 Feb","Part payment (UPI)","",-30000],
+  ["02 Mar","Credit purchase","MCBs, distribution board",12000],
+  ["10 Mar","Return","2 coils 1.5 sqmm wire, 10 switches",-6800],
+  ["15 Mar","Part payment (cash)","",-10000],
+];
+const SCHED = [ // name, startWeek, weeks, state(done/now/""), critical, after
+  ["Excavation & footings",0,3,"done",1,""],["Plinth beam & basement",3,2.5,"now",1,"footings"],
+  ["GF columns & brickwork",5.5,4,"",1,"plinth"],["GF roof slab + curing",9.5,3,"",1,"GF walls"],
+  ["FF columns & brickwork",12.5,4,"",1,"GF slab curing"],["FF roof slab + curing",16.5,3,"",1,"FF walls"],
+  ["Electrical & plumbing (in walls)",14,8,"",0,"GF slab"],["Plastering",19.5,5,"",1,"FF slab, wiring"],
+  ["Flooring & tiles",24.5,4,"",0,"plastering"],["Painting & finishing",28,4,"",1,"flooring"],
+];
+const PH = (label,a,b) => `<div class="ph" style="--g:linear-gradient(135deg,${a},${b})"><span>${label}</span></div>`;
+
+/* ---------- prototype state ---------- */
+let role = "owner", current = "dash", quoteFilter = "all";
+const canSee = s => !!s.perm[role];
+const money = () => MONEY_ROLES.includes(role);
+
+function renderSide(){
+  let grp = "", html = `<div class="proj"><b>G+1 House · Warangal</b><span>Day 18 · Stage 3 of 12</span></div>`;
+  for (const s of SCREENS){
+    if (s.grp !== grp){ grp = s.grp; html += `<div class="grp">${t(grp)}</div>`; }
+    const p = s.perm[role];
+    html += `<button class="nav ${p?"":"denied"}" data-go="${s.id}" ${s.id===current?'aria-current="page"':""}><span class="ic">${s.ic}</span>${t(s.name)}<span class="lock">${s.pub?t("public"):!p?"🔒":p==="V"?t("view"):p==="O"?t("limited"):""}</span></button>`;
+  }
+  html += `<div class="role-box">
+    <div><label for="role">${t("Viewing as")}</label><select id="role">${RK.map(k=>`<option value="${k}" ${k===role?"selected":""}>${t(ROLES[k])}</option>`).join("")}</select></div>
+    <div><label for="lang">${t("Language")}</label><select id="lang"><option value="en" ${LANG==="en"?"selected":""}>English</option><option value="te" ${LANG==="te"?"selected":""}>తెలుగు</option></select></div></div>`;
+  $("#side").innerHTML = html;
+  $("#role").onchange = e => {
+    role = e.target.value; current = LANDING[role];
+    LANG = ["mastri","mason","watchman"].includes(role) ? "te" : "en"; // site roles start in Telugu
+    renderSide(); renderMain();
+  };
+  $("#lang").onchange = e => { LANG = e.target.value; renderSide(); renderMain(); };
+}
+
+function head(s, actions=""){
+  const p = s.perm[role];
+  const badge = s.pub ? `<span class="tag t-mute">${t("public")}</span>` : p==="V" ? `<span class="tag t-mute">${t("view only")}</span>` : p==="O" ? `<span class="tag t-warn">${t("limited to own entries")}</span>` : "";
+  return `<div class="crumb"><h2>${t(s.name)}</h2><span class="route">${s.route}</span>${badge}<div class="actions">${p==="F"||p==="O"?actions:""}</div></div>`;
+}
+const SAMPLE = () => `<div class="sample">${t("Sample data to show the idea. Work hasn't started yet.")}</div>`;
+
+const VIEWS = {
+  login(){
+    return `<div class="login"><div class="card">
+      <h3 style="font-size:18px">${t("Sign in")}</h3>
+      <div class="filters mt"><button class="chip" aria-pressed="true">${t("Family / engineer")}</button><button class="chip" aria-pressed="false">${t("Site worker")}</button></div>
+      <label for="em">${t("Email or phone")}</label><input id="em" placeholder="you@example.com">
+      <label class="mt" for="pw">${t("Password")}</label><input id="pw" type="password" placeholder="••••••••">
+      <button class="btn primary mt" style="width:100%" data-go="dash">${t("Sign in")}</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <p class="hint">${t("Site worker")}: ${t("Phone number")} + ${t("4-digit PIN")}</p>
+      <div class="fields mt"><input placeholder="98xxxxxx10" aria-label="${t("Phone number")}"><input placeholder="• • • •" aria-label="${t("4-digit PIN")}"></div>
+      <button class="btn mt" style="width:100%" data-go="upload">${t("Sign in")}</button>
+      <p class="hint mt">PIN set by owner. Locks after 5 wrong tries. Lands on the upload screen.</p>
+    </div></div>`;
+  },
+  progress(){
+    return SAMPLE() + `<div class="card"><h3>Our home is taking shape 🏠</h3><p>Shared with relatives. Photos only, no costs, no documents.</p>
+      <div class="photos">${PH("Bhoomi puja · 10 Nov","#c96","#e8b")}${PH("Site cleared · 14 Nov","#8a7","#cb9")}${PH("Excavation · 25 Nov","#875","#ba8")}${PH("Plinth beams · 5 Dec","#777","#aa9")}</div></div>`;
+  },
+  dash(){
+    const budget = 7800000;
+    return SAMPLE() + `<div class="kpis">
+      ${money()?`<div class="kpi"><span>Spent so far</span><b>${lakh(SPENT)}</b><small>of ${lakh(budget)} budget</small><div class="bar"><i style="width:${(SPENT/budget*100).toFixed(1)}%"></i></div></div>`:`<div class="kpi"><span>Costs</span><b>🔒</b><small>family only</small></div>`}
+      <div class="kpi"><span>Overall progress</span><b>19%</b><small>Stage 3 of 12 · 2 days behind</small><div class="bar ok"><i style="width:19%"></i></div></div>
+      <div class="kpi"><span>Workers today</span><b>7</b><small>mastri, 2 masons, 3 helpers, bar bender</small></div>
+      <div class="kpi"><span>Waiting for review</span><b style="color:var(--accent)">3</b><small>uploads from site</small></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Today · Sun 7 Dec</h3><p class="hint">🌤 31°C · rain likely Tue</p><div class="list mt">
+        <div class="li"><span class="chk on">✓</span><div>Plinth beam shuttering, south &amp; east<div class="meta">Venkatesh, Srinu</div></div></div>
+        <div class="li"><span class="chk on">✓</span><div>Cement delivery PO-014 received<div class="meta">Watchman: 98 of 100 bags, signed</div></div></div>
+        <div class="li"><span class="chk off">✕</span><div>Column steel tying<div class="meta">Wrong stirrup size delivered</div></div></div>
+      </div></div>
+      <div class="card"><h3>Tomorrow ✦ AI suggestion</h3><div class="list mt">
+        <div class="li"><span class="chk"></span><div>Pump out footing pits at 7 AM</div></div>
+        <div class="li"><span class="chk"></span><div>Return 8mm stirrups, collect 10mm (PO-015)</div></div>
+        <div class="li"><span class="chk"></span><div>Approve sand request PO-016 (2 days stock left)</div></div>
+        <div class="li"><span class="chk"></span><div>Rain Tuesday: no plinth concrete that day</div></div>
+      </div></div>
+      <div class="card"><h3>Stages</h3>${STAGES.map(([n,st],i)=>`<div class="stage"><span class="dot ${st}"></span><span>${i+1}. ${n}</span><span class="hint">${st==="done"?"done":st==="now"?"60%":""}</span></div>`).join("")}<p class="hint">+5 more</p></div>
+    </div>
+    <div class="grid g2 mt">
+      ${money()?`<div class="card"><h3>Money due soon</h3><div class="list">
+        <div class="li"><span>📒</span><div><b>Laxmi Steels</b><div class="meta">credit balance · due 15 Dec</div></div><b class="end mono">${INR(37000)}</b></div>
+        <div class="li"><span>📒</span><div><b>Sri Sai Cement</b><div class="meta">after ₹780 credit note · due 20 Dec</div></div><b class="end mono">${INR(38220)}</b></div>
+        <div class="li"><span>👷</span><div><b>Ramesh, week 4 labour</b><div class="meta">Saturday · needs his signature</div></div><b class="end mono">${INR(39200)}</b></div>
+        <div class="li"><span>🏦</span><div><b>Loan tranche 1 checklist</b><div class="meta">2 of 4 ready</div></div><b class="end mono">${lakh(800000)}</b></div>
+      </div></div>`:""}
+      <div class="card" ${money()?"":'style="grid-column:1/-1"'}><h3>Latest photos</h3><div class="photos">${PH("Plinth · South","#7a6a55","#b8a283")}${PH("Footing curing","#5f7a83","#9fb8bd")}${PH("Wrong stirrups ⚠","#8a4a3a","#c98d76")}${PH("Cement lorry","#9b8455","#d6c08b")}</div></div>
+    </div>`;
+  },
+  upload(){
+    const reviewer = money();
+    const B = [["📷","Photo of work",""],["🎤","Voice note",""],["🚚","Material arrived","delivery"],["⚠","Problem",""],["⏱","In / out",""],["🧾","Bill / receipt",""]];
+    return `<h3 class="mb" style="font-size:18px">${t("What do you want to send?")}</h3>
+      <div class="big-btns">${B.map(([e,l,m])=>`<button class="bigb" ${m?`data-modal="${m}"`:""}><span class="e">${e}</span>${t(l)}</button>`).join("")}</div>
+      <p class="hint mt">📶 ${t("Works without network. Sends when signal comes back.")}</p>
+      ${reviewer ? `<div class="card mt"><h3>${t("Review inbox")} · 3</h3><div class="list">
+        <div class="li"><span>🚚</span><div><b>Narsimha (watchman): cement lorry</b><div class="meta">98 bags counted · 2 photos · signed · <span class="tag t-cs">AI: matches PO-014, 2 short</span></div></div><span class="end"><button class="btn sm primary">${t("Accept")}</button><button class="btn sm">${t("Ask")}</button></span></div>
+        <div class="li"><span>📷</span><div><b>Venkatesh (mason): 3 photos</b><div class="meta"><span class="tag t-cs">AI: Stage 3 · Plinth beam · South wall</span></div></div><span class="end"><button class="btn sm primary">${t("Accept")}</button></span></div>
+        <div class="li"><span>🎤</span><div><b>Ramesh (mastri): voice note, Telugu, 0:14</b><div class="meta">"బుధవారానికి 3 లోడ్ల ఇసుక కావాలి" → <span class="tag t-cs">AI: purchase request PO-016, sand × 3 loads</span></div></div><span class="end"><button class="btn sm primary">${t("Accept")}</button></span></div>
+      </div></div>`
+      : `<div class="card mt"><h3>${t("My uploads today")}</h3><div class="list">
+        <div class="li"><span>📷</span><div>3 photos · 10:42</div><span class="end tag t-ok">${t("Checked")}</span></div>
+        <div class="li"><span>🚚</span><div>${t("Material arrived")} · 98 · 14:05</div><span class="end tag t-warn">${t("Waiting for check")}</span></div>
+      </div></div>`}`;
+  },
+  schedule(){
+    const W = 32, pct = w => (w/W*100).toFixed(2)+"%", today = 4.2;
+    return SAMPLE() + `<div class="card"><div class="gantt-wrap"><div class="gantt">
+      <span></span><div class="gmonths">${["Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul"].map(m=>`<span>${m}</span>`).join("")}</div>
+      ${SCHED.map(([n,s,d,st,c,after])=>`<div><b style="font-weight:500">${n}</b>${after?`<div class="hint">after ${after}</div>`:""}</div>
+        <div class="gtrack"><div class="gbar ${st==="done"?"done":c?"crit":""}" style="left:${pct(s)};width:${pct(d)}"></div><div class="gtoday" style="left:${pct(today)}"></div></div>`).join("")}
+    </div></div>
+    <p class="hint mt"><span class="tag t-sugg">orange</span> critical path: a delay here moves the handover date · <span class="tag t-ok">green</span> done · red line = today</p></div>
+    <div class="grid g3 mt">
+      <div class="card"><h3>Expected handover</h3><p class="mono" style="font-size:20px;color:var(--ink)">mid-Jul 2027</p><p>2 days behind: stirrup swap delayed plinth.</p></div>
+      <div class="card"><h3>Key dates</h3><ul><li>GF slab casting: ~18 Jan (muhurtham to confirm)</li><li>Bank tranche 1: after plinth</li><li>FF slab: ~Mar</li></ul></div>
+      <div class="card"><h3>Calendar feed</h3><p>Subscribe once on your phone. Slab dates, deliveries and visits appear in your calendar.</p><button class="btn sm mt">📅 Copy calendar link</button></div>
+    </div>`;
+  },
+  quotes(){
+    if (role==="mastri") return `<div class="card"><h3>Your quote</h3><p>A mastri sees only their own labour quote and the checklist, never other quotes.</p><button class="btn primary mt" data-modal="upload">Upload my quote</button></div>`;
+    const rows = QITEMS.filter(r => quoteFilter==="all" || (quoteFilter==="diff" && (r[4]!==r[6]||r[3]!==r[5])) || (quoteFilter==="gap" && (r[4]!=="inc"||r[6]!=="inc")));
+    return `<div class="quote-cards">${QUOTES.map(q=>`<div class="qc" style="--q:${q.color}">
+        <div class="hint">${q.date}</div><b>${q.name}</b><div class="amt">${q.total?lakh(q.total):"—"}</div>
+        <div class="sub">${q.total?`${q.area.toLocaleString("en-IN")} sft · ${INR(Math.round(q.total/q.area))}/sft · ${q.tier}`:"Labour ₹/sft + our material estimate"}</div>
+        ${q.total?`<div class="sub" style="margin-top:8px">Scope-adjusted: <b class="mono">${lakh(q.total+q.gap)}</b> <span class="hint">(+${INR(q.gap)} missing)</span></div>`:`<button class="btn sm mt" data-modal="upload">+ Add quote</button>`}
+      </div>`).join("")}</div>
+      <div class="callout"><b>Key finding:</b> both quotes use the same ₹2,250 / ₹2,100 per sft rates. The ₹7.1L gap is 325 sft of area plus brand tier. Since we now buy material ourselves, compare <b>labour quote + our material cost</b> against these turnkey numbers.</div>
+      <div class="filters">${[["all","All items"],["diff","Only differences"],["gap","Missing / verify"]].map(([k,l])=>`<button class="chip" data-qf="${k}" aria-pressed="${quoteFilter===k}">${l}</button>`).join("")}<span class="hint" style="margin-left:auto;align-self:center">${rows.length} of 46 items shown</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Item</th><th>Quote A</th><th>Quote B</th><th>Note</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td><b>${r[2]}</b><div class="hint">${r[1]}</div></td>
+        <td>${r[3]}<br><span class="tag ${STATUS[r[4]][1]}">${STATUS[r[4]][0]}</span></td>
+        <td>${r[5]}<br><span class="tag ${STATUS[r[6]][1]}">${STATUS[r[6]][0]}</span></td><td class="hint">${r[7]}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  },
+  docs(){
+    const F = [["📐","Plans & drawings",14,"Architect R2, structural R1"],["🎨","Designs & elevation",9,"3D views, colours"],["⚖","Quotes",6,"Originals + extracted"],["🧾","Bills & receipts",37,"Linked to purchases"],["🏛","Permits & legal",8,"TS-bPASS, deed, tax"],["🏦","Loan papers",11,"Sanction, tranches, certificates"],["📷","Site photos",412,"By date, room, direction"],["🔌","Hidden work",56,"Pipes & wires before plaster"]];
+    return SAMPLE() + `<div class="drop mb">Drop files or tap to upload · photos compressed automatically<br><span class="hint">AI reads each file so the agent can answer questions about it</span></div>
+      <div class="grid g4">${F.map(([i,n,c,d])=>`<div class="card folder"><div class="fi">${i}</div><div><b>${n}</b><span>${c} files · ${d}</span></div></div>`).join("")}</div>`;
+  },
+  permits(){
+    const cls = {Approved:"t-ok",Done:"t-ok",Applied:"t-warn","Not started":"t-bad",Later:"t-mute"};
+    return SAMPLE() + `<div class="tbl-wrap"><table><thead><tr><th>Permission / approval</th><th>Authority</th><th>Status</th><th>Date</th><th class="num">Fee</th></tr></thead><tbody>
+      ${PERMITS.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td><span class="tag ${cls[p[2]]}">${p[2]}</span></td><td>${p[3]}</td><td class="num">${p[4]&&money()?INR(p[4]):"—"}</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="card mt"><h3>Extra work approvals</h3><div class="list">
+        <div class="li"><span class="tag t-warn">Pending</span><div><b>Extra 2 ft plinth height (north side)</b><div class="meta">Mastri asks ₹38,000 labour · owner approval needed before work</div></div><button class="btn sm end">Approve</button></div>
+        <div class="li"><span class="tag t-ok">Approved</span><div><b>Sump moved 4 ft east</b><div class="meta">No extra cost · Owner, 1 Dec</div></div></div>
+      </div></div>`;
+  },
+  daily(){
+    return SAMPLE() + `<div class="grid g2">
+      <div class="card"><h3>${t("Today's update · 7 Dec")}</h3>
+        <div class="fields mt">
+          <div><label>${t("Stage")}</label><select><option>3. Excavation, CRS basement &amp; plinth</option></select></div>
+          <div><label>${t("Weather (auto)")}</label><input value="🌤 31°C" readonly></div>
+          <div class="full"><label>${t("✅ Work done")}</label><textarea>Plinth beam shuttering on south and east sides. Footing curing day 5.</textarea></div>
+          <div class="full"><label>${t("❌ Not done, and why")}</label><textarea>Column steel tying: 8mm stirrups delivered, drawing says 10mm.</textarea></div>
+          <div class="full"><label>${t("📅 Plan for tomorrow")}</label><textarea>Pump out pits, PCC north footings, stirrup swap.</textarea></div>
+          <div><label>${t("Material used")}</label><input value="Cement 18 bags, sand 1 load"></div>
+          <div><label>${t("Problems raised")}</label><input value="2"></div>
+          <div class="full"><div class="drop">${t("📷 Add photos · tag room and direction (e.g. Kitchen · North wall)")}</div></div>
+        </div>
+        <button class="btn primary mt">${t("Save update")}</button> <button class="btn mt">${t("✦ Write from voice note")}</button>
+      </div>
+      <div class="card"><h3>${t("Timeline")}</h3>
+        ${[["Sat 6 Dec","Plinth beam steel placed. Site visit: engineer checked cover blocks ✍ signed.",["Steel · North","#5e5a55","#9d958a"],["Cover blocks","#6b6355","#a89b83"]],
+           ["Fri 5 Dec","Footing concrete done, 6 footings. Curing started.",["Footing pour","#716a5f","#b2a792"],["Curing","#4d6b74","#8fb0b8"]],
+           ["Thu 4 Dec","Rain stopped work at 2 PM. Half day for helpers.",["Rain","#4a5a6a","#8798a8"]]]
+          .map(([d,x,...ps])=>`<div class="li" style="display:block"><b>${d}</b><p style="margin:2px 0;color:var(--muted);font-size:14px">${x}</p><div class="photos">${ps.map(p=>PH(...p)).join("")}</div></div>`).join("")}
+      </div></div>`;
+  },
+  attend(){
+    const hrs = (a,b)=>{const[h1,m1]=a.split(":").map(Number),[h2,m2]=b.split(":").map(Number);return ((h2*60+m2)-(h1*60+m1))/60;};
+    const list = role==="mason" ? WORKERS.filter(w=>w[0]==="Venkatesh") : WORKERS;
+    const wages = !["engineer","watchman"].includes(role);
+    const total = list.reduce((s,w)=>s+w[4],0);
+    return SAMPLE() + `<div class="kpis"><div class="kpi"><span>Present</span><b>${list.length}</b><small>${role==="mason"?"you":"of 8 expected"}</small></div><div class="kpi"><span>Late (after 9:00)</span><b>${list.filter(w=>w[2]>"09:00").length}</b><small>${role==="mason"?"":"Raju"}</small></div>
+      ${wages?`<div class="kpi"><span>Wages today</span><b>${INR(total)}</b><small>paid Saturday</small></div><div class="kpi"><span>This week</span><b>${INR(total*6)}</b><small>mastri signs on phone</small></div>`:`<div class="kpi"><span>Wages</span><b>🔒</b><small>hidden for this role</small></div><div class="kpi"><span>Marked by</span><b style="font-size:16px">Watchman</b><small>at the gate</small></div>`}</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Worker</th><th>Trade</th><th>In</th><th>Out</th><th class="num">Hours</th>${wages?'<th class="num">Wage</th>':""}</tr></thead><tbody>
+      ${list.map(w=>`<tr><td><b>${w[0]}</b></td><td>${w[1]}</td><td class="mono" ${w[2]>"09:00"?'style="color:var(--bad)"':""}>${w[2]}</td><td class="mono">${w[3]}</td><td class="num">${hrs(w[2],w[3]).toFixed(1)}</td>${wages?`<td class="num">${INR(w[4])}</td>`:""}</tr>`).join("")}
+      </tbody></table></div><p class="hint mt">Telegram: <code>/in Raju 9:40</code>. Saturday: weekly wage sheet → mastri signs on the phone → becomes a labour payment.</p>`;
+  },
+  issues(){
+    const sev = {High:"t-bad",Medium:"t-warn",Low:"t-mute"}, st = {Open:"t-bad","In progress":"t-warn",Resolved:"t-ok"};
+    return SAMPLE() + `<div class="grid g2">${ISSUES.map(i=>`<div class="card"><div class="feat-head"><h3>${i[0]}</h3><span class="tag ${st[i[4]]}">${i[4]}</span></div>
+      <p><span class="tag ${sev[i[1]]}">${i[1]}</span> · ${i[2]} · ${i[3]}</p><p style="margin-top:8px">${i[5]}</p></div>`).join("")}</div>
+      <p class="hint mt">✏️ Draw a circle or arrow on the photo to show exactly where the defect is.</p>`;
+  },
+  purchases(){
+    const m = money();
+    return SAMPLE() + `<div class="pipe">${["Requested","Approved","Ordered","Delivered","Billed","Paid / credit"].map((x,i)=>`${i?"<i>→</i>":""}<span>${x}</span>`).join("")}</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Order</th><th>Item</th><th>Qty</th><th>Dealer</th>${m?'<th class="num">Rate</th><th class="num">Amount</th>':""}<th>Status</th><th>Note</th></tr></thead><tbody>
+      ${PURCHASES.map(p=>`<tr><td class="mono">${p[0]}</td><td><b>${p[1]}</b><div class="hint">by ${p[7]}</div></td><td>${p[2]}</td><td>${p[3]}</td>${m?`<td class="num">${INR(p[4])}</td><td class="num">${INR(p[5])}</td>`:""}<td><span class="tag ${PSTAT[p[6]]}">${p[6]}</span>${p[6]==="Requested"&&m?' <button class="btn sm">Approve</button>':""}</td><td class="hint">${p[8]}</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="grid g2 mt">
+        ${m?`<div class="card"><h3>Rate check · Cement OPC 53</h3><div class="list">
+          <div class="li"><div><b>Sri Sai Cement</b><div class="meta">last paid, 2 Dec</div></div><b class="end mono">₹390</b></div>
+          <div class="li"><div><b>Balaji Traders</b><div class="meta">quoted on phone, 5 Dec</div></div><b class="end mono" style="color:var(--ok)">₹382</b></div>
+          <div class="li"><div><b>Market (web)</b><div class="meta">7 Dec</div></div><b class="end mono">₹370–405</b></div>
+        </div></div>`:""}
+        <div class="card"><h3>Order ↔ delivery ↔ bill · PO-014</h3><div class="list">
+          <div class="li"><span class="chk on">✓</span><div>Ordered 100 bags</div></div>
+          <div class="li"><span class="chk off">!</span><div>Delivered 98 (counted + signed by watchman)</div></div>
+          <div class="li"><span class="chk off">!</span><div>Bill says 100${m?` × ₹390 = ${INR(39000)}`:""}</div></div>
+        </div><p class="hint mt">→ Credit note for 2 bags asked from Sri Sai automatically.</p></div>
+      </div>`;
+  },
+  materials(){
+    return SAMPLE() + `<div class="tbl-wrap"><table><thead><tr><th>Material</th><th class="num">Received</th><th class="num">Used</th><th class="num">Returned</th><th class="num">In stock</th><th>Status</th></tr></thead><tbody>
+      ${MATERIALS.map(x=>`<tr><td><b>${x[0]}</b></td><td class="num">${x[2].toLocaleString("en-IN")} ${x[1]}</td><td class="num">${x[3].toLocaleString("en-IN")}</td><td class="num">${x[4]||"—"}</td><td class="num">${(x[2]-x[3]-x[4]).toLocaleString("en-IN")}</td><td><span class="tag ${x[5]==="OK"?"t-ok":"t-warn"}">${x[5]}</span></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="callout mt"><b>Why this matters:</b> we buy everything, so stock = money on site. Using the rules of thumb from your Excel (~0.4 bags cement and ~3.4 kg steel per sft), the agent warns when usage doesn't match the work done.</div>`;
+  },
+  credit(){
+    return SAMPLE() + `<div class="kpis">
+      <div class="kpi"><span>We owe dealers</span><b style="color:var(--bad)">${INR(92420)}</b><small>3 dealers</small></div>
+      <div class="kpi"><span>Dealers owe us</span><b style="color:var(--ok)">${INR(3900)}</b><small>paint return</small></div>
+      <div class="kpi"><span>Due in 7 days</span><b>${INR(37000)}</b><small>Laxmi Steels, 15 Dec</small></div>
+      <div class="kpi"><span>Returnable leftovers</span><b>${INR(14600)}</b><small>AI found 4 items</small></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Dealer</th><th class="num">Bought</th><th class="num">Paid</th><th class="num">Returned</th><th class="num">Balance</th><th>Due</th></tr></thead><tbody>
+      ${DEALERS.map(d=>`<tr><td><b>${d[0]}</b></td><td class="num">${INR(d[1])}</td><td class="num">${INR(d[2])}</td><td class="num">${d[3]?INR(d[3]):"—"}</td><td class="num ${d[4]>0?"pos":d[4]<0?"neg":""}">${d[4]<0?"they owe "+INR(-d[4]):INR(d[4])}</td><td>${d[5]}</td></tr>`).join("")}
+      </tbody></table></div><p class="hint" style="margin-top:6px">* later-stage sample to show part payments and returns</p>
+      <div class="grid g2 mt">
+        <div class="card"><h3>Khata · Ganesh Electricals</h3><div class="tbl-wrap mt"><table><thead><tr><th>Date</th><th>Entry</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody>
+          ${(()=>{let b=0;return LEDGER.map(l=>{b+=l[3];return `<tr><td class="mono">${l[0]}</td><td>${l[1]}<div class="hint">${l[2]}</div></td><td class="num ${l[3]<0?"neg":""}">${l[3]>0?"+":""}${INR(l[3])}</td><td class="num">${INR(b)}</td></tr>`}).join("")})()}
+        </tbody></table></div></div>
+        <div class="card"><h3>✦ Leftovers you can still return</h3><div class="list">
+          <div class="li"><span>🔌</span><div><b>1 coil 4 sqmm wire (unopened)</b><div class="meta">Ganesh Electricals · return by 20 Mar</div></div><b class="end mono">${INR(5200)}</b></div>
+          <div class="li"><span>🧱</span><div><b>3 boxes wall tiles 12×18</b><div class="meta">Tile dealer · within 30 days of bill</div></div><b class="end mono">${INR(4800)}</b></div>
+          <div class="li"><span>🎨</span><div><b>10 L exterior emulsion, sealed</b><div class="meta">Sri Durga Paints · ask for credit note</div></div><b class="end mono">${INR(3900)}</b></div>
+          <div class="li"><span>🚰</span><div><b>6 CPVC elbows + 2 tees</b><div class="meta">Plumbing dealer</div></div><b class="end mono">${INR(700)}</b></div>
+        </div><button class="btn sm mt">↩ Create return</button></div>
+      </div>`;
+  },
+  expenses(){
+    if (role==="mastri") return `<div class="card"><h3>Your payments</h3><p>The mastri sees only labour payments for their team. Example: week 3 labour ${INR(38400)}, paid in cash on 29 Nov, signed.</p></div>`;
+    const billed = EXPENSES.reduce((a,e)=>a+e[5],0);
+    return SAMPLE() + `<div class="kpis"><div class="kpi"><span>Total billed</span><b>${lakh(billed)}</b></div><div class="kpi"><span>Paid</span><b>${lakh(SPENT)}</b></div><div class="kpi"><span>Due</span><b style="color:var(--bad)">${INR(billed-SPENT)}</b><small>see Credit &amp; returns</small></div><div class="kpi"><span>Paid from</span><b style="font-size:16px">Own 100%</b><small>loan not released yet</small></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Stage</th><th>Vendor</th><th>Description</th><th class="num">Billed</th><th class="num">Paid</th><th>Mode</th><th>Source</th></tr></thead><tbody>
+      ${EXPENSES.map(e=>`<tr><td class="mono">${e[0]}</td><td>${e[1]}</td><td>${e[2]}<div class="hint mono">${e[3]}</div></td><td>${e[4]}</td><td class="num">${INR(e[5])}</td><td class="num">${INR(e[6])}</td><td>${e[7]}</td><td><span class="tag t-mute">${e[8]}</span></td></tr>`).join("")}
+      </tbody></table></div>`;
+  },
+  loan(){
+    const T = [["1","Plinth complete",800000,"Docs 2/4"],["2","GF roof slab",1000000,"—"],["3","FF roof slab",1000000,"—"],["4","Brickwork & plastering",700000,"—"],["5","Flooring & finishing",500000,"—"]];
+    const S = [["Own savings",3300000,SPENT,"var(--accent)"],["Home loan",4000000,0,"var(--info)"],["Family help",500000,0,"var(--ok)"]];
+    return SAMPLE() + `<div class="kpis">
+      <div class="kpi"><span>Sanctioned</span><b>${lakh(4000000)}</b><small>8.5% floating · 20 yrs (sample)</small></div>
+      <div class="kpi"><span>Released</span><b>₹0</b><small>0 of 5 tranches</small></div>
+      <div class="kpi"><span>Next tranche</span><b>${lakh(800000)}</b><small>at plinth · ~15 Dec</small></div>
+      <div class="kpi"><span>Pre-EMI after 1st release</span><b>${INR(5667)}</b><small>per month (interest only)</small></div></div>
+      <div class="grid g2">
+        <div class="card"><h3>Where the money comes from</h3>${S.map(([n,tot,used,c])=>`<div style="margin:10px 0"><div class="row" style="justify-content:space-between;font-size:14px"><b>${n}</b><span class="mono">${lakh(used)} / ${lakh(tot)}</span></div><div class="bar"><i style="width:${(used/tot*100).toFixed(1)}%;background:${c}"></i></div></div>`).join("")}
+          <p class="hint">Budget ₹78L = own ₹33L + loan ₹40L + family ₹5L. Each payment is tagged with its source.</p></div>
+        <div class="card"><h3>Tranche 1 checklist</h3><div class="list">
+          <div class="li"><span class="chk on">✓</span><div>Engineer stage certificate</div></div>
+          <div class="li"><span class="chk on">✓</span><div>Plinth photos (12, room + direction)</div></div>
+          <div class="li"><span class="chk"></span><div>Bills summary + own contribution proof<div class="meta">generate from app</div></div></div>
+          <div class="li"><span class="chk"></span><div>Bank engineer site visit<div class="meta">book after plinth</div></div></div>
+        </div><button class="btn primary sm mt">📄 Bank PDF report</button></div>
+      </div>
+      <div class="tbl-wrap mt"><table><thead><tr><th>#</th><th>Stage</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>
+        ${T.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td class="num">${INR(r[2])}</td><td>${r[3]==="—"?'<span class="tag t-mute">later</span>':`<span class="tag t-warn">${r[3]}</span>`}</td></tr>`).join("")}
+      </tbody></table></div><p class="hint mt">Only the last 4 digits of the loan account are stored. Interest certificates are kept for tax filing.</p>`;
+  },
+  agent(){
+    const limited = !money();
+    return `<div class="grid g2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+      <div class="card"><div class="chat" id="chat">
+        <div class="msg me">రేపు ఏమి చేయాలి?</div>
+        <div class="msg ai">రేపటి పనులు:
+1. ఉదయం 7కి పునాది గుంతల్లో నీరు తోడాలి
+2. 8mm రింగులు లక్ష్మి స్టీల్స్‌కి తిరిగి ఇచ్చి 10mm తీసుకోవాలి
+3. ఇసుక 2 రోజులకే ఉంది. 3 లోడ్లు ఆర్డర్ చేయాలి
+మంగళవారం వర్షం ఉంది, ఆ రోజు కాంక్రీట్ వద్దు.<div class="tools"><span class="tag t-mute">get_plan_tomorrow</span><span class="tag t-mute">get_stock</span><span class="tag t-mute">weather</span></div><span class="src">Replied in Telugu because the question was in Telugu</span></div>
+        <div class="msg me">What do we owe dealers this week, and is anything returnable?</div>
+        <div class="msg ai">${limited?"You don't have access to money details. Ask the owner.":`Due this week: Laxmi Steels ₹37,000 (15 Dec).
+Next week: Sri Sai Cement ₹38,220 after the ₹780 credit note for 2 short bags.
+
+Returnable now: 300 kg of 8mm stirrups (wrong size) to Laxmi Steels, about ₹19,800. Return them when the 10mm comes, so both go on one bill.`}<div class="tools"><span class="tag t-mute">get_dues</span>${limited?"":'<span class="tag t-mute">find_returnables</span>'}</div>${limited?"":'<span class="src">Sources: dealer ledger · PO-014, PO-015</span>'}</div>
+      </div>
+      <div class="chatbar"><input id="ask" placeholder="Ask in Telugu or English…"><button class="btn primary" id="send">Ask</button></div>
+      <div class="suggest">${["Cement price in Warangal today?","When is the next loan tranche?","Add expense: 50 bags cement ₹19,500","సిమెంట్ ఎంత మిగిలింది?"].map(s=>`<button class="chip" data-ask="${s}">${s}</button>`).join("")}</div>
+      </div>
+      <div class="card"><h3>How it answers</h3><ul>
+        <li>Calls tools that read <b>our</b> database</li>
+        <li>Follows your restrictions${limited?" (you: no money)":""}</li>
+        <li>Telugu or English, matching the question</li>
+        <li>Writes only as a draft you confirm</li>
+      </ul><h3 class="mt">Model</h3><p>Chat: <span class="mono">claude-haiku-5.5</span><br>Analysis: <span class="mono">claude-sonnet-5.5</span></p><p class="hint mt">Usage this month: ₹212 of ₹2,000 cap.</p></div>
+    </div>`;
+  },
+  telegram(){
+    return `<div class="grid g2"><div class="phone"><div class="bar-t">🏠 Home Build: Family<small>bot · 7 members</small></div><div class="body">
+      <div class="tg"><b>📋 Daily summary · 7 Dec</b>
+👷 7 workers (Raju late 9:40)
+✅ Plinth shuttering S &amp; E
+🚚 Cement 98/100 bags (2 short)
+❌ Column steel: wrong stirrups
+💸 Spent today: ₹18,450
+📒 Due Mon: Laxmi Steels ₹37,000</div>
+      <div class="tg me"><span class="who">Narsimha (watchman)</span>🎤 0:12 voice</div>
+      <div class="tg">విన్నాను: "సిమెంట్ లారీ వచ్చింది, 98 బస్తాలు".
+ఆర్డర్ 100. 2 తక్కువ. సరేనా?<div class="btns"><span>సరే ✓</span><span>మార్చు</span></div></div>
+      <div class="tg me"><span class="who">Ramesh (mastri)</span>/need 3 loads sand by Wednesday</div>
+      <div class="tg">Request PO-016 created. Sent to family for approval.</div>
+      <div class="tg me"><span class="who">Owner</span>/dues</div>
+      <div class="tg">Laxmi Steels ₹37,000 · 15 Dec
+Sri Sai Cement ₹38,220 · 20 Dec
+Paint dealer owes us ₹3,900</div>
+    </div></div>
+    <div class="card"><h3>Telegram</h3><p>The same agent as the web. Each person's restrictions apply. The watchman can't ask about money; the mastri can request material.</p>
+      <div class="tbl-wrap mt"><table><tbody>
+        <tr><td><code>/today</code> · <code>/tomorrow</code></td><td>status, plan</td></tr><tr><td><code>/need</code></td><td>purchase request</td></tr><tr><td><code>/arrived</code></td><td>delivery count</td></tr>
+        <tr><td><code>/dues</code> · <code>/spent</code></td><td>family only</td></tr><tr><td><code>/in</code> <code>/out</code></td><td>attendance</td></tr><tr><td>📷 / 🎤</td><td>to review inbox</td></tr>
+      </tbody></table></div></div></div>`;
+  },
+  settings(){
+    const MODS = ["Daily updates","Workers & time","Purchases","Materials stock","Problems","Documents & plans"];
+    const LV = ["No access","View","Add own","Add + edit","Approve"];
+    const ram = {"Daily updates":2,"Workers & time":3,"Purchases":2,"Materials stock":1,"Problems":2,"Documents & plans":1};
+    const SW = [["Hide money (₹)","No amounts anywhere",0],["Uploads need review","Go to family inbox first",1],["Edit own entries for 24 h only","Locked after that",1],["Can mark attendance for others","His team",1],["Can confirm deliveries","Count + sign",0],["Approve purchases up to ₹","—",0],["AI agent + Telegram","20 questions / day",1]];
+    return `<div class="grid g2">
+      <div class="card"><h3>Per-person permissions · Ramesh (mastri)</h3><p>Starts from the "Builder / Mastri" template. Change anything for this person only.</p>
+        <div class="tbl-wrap mt"><table><thead><tr><th>Area</th><th>Can do</th></tr></thead><tbody>
+          ${MODS.map(m=>`<tr><td>${m}</td><td><select aria-label="${m}">${LV.map((l,i)=>`<option ${ram[m]===i?"selected":""}>${l}</option>`).join("")}</select></td></tr>`).join("")}
+        </tbody></table></div>
+        <div class="mt">${SW.map(([a,b,on])=>`<label class="sw"><input type="checkbox" ${on?"checked":""}><span><b style="color:var(--ink);font-weight:500">${a}</b><small>${b}</small></span></label>`).join("")}</div>
+        <p class="hint">Login: phone + PIN · Language: తెలుగు · <a href="#" onclick="return false">Disable login</a></p>
+      </div>
+      <div class="card"><h3>AI · OpenRouter</h3>
+        <div class="fields mt">
+          <div class="full"><label for="k">API key (stored encrypted)</label><input id="k" type="password" value="placeholder" autocomplete="off"></div>
+          <div><label>Chat model</label><select><option>anthropic/claude-haiku-5.5</option><option>(list from OpenRouter)</option></select></div>
+          <div><label>Bills, quotes, handwriting</label><select><option>anthropic/claude-sonnet-5.5</option><option>(list from OpenRouter)</option></select></div>
+          <div><label>Telugu voice → text</label><select><option>(speech model from list)</option></select></div>
+          <div><label>Monthly cap (₹)</label><input value="2000"></div>
+        </div><button class="btn primary mt">Save &amp; test</button>
+        <h3 class="mt">Telegram</h3><div class="fields mt"><div class="full"><label>Bot token (encrypted)</label><input type="password" value="placeholder" autocomplete="off"></div><div><label>Evening summary</label><input value="20:00"></div><div><label>Morning plan</label><input value="07:00"></div></div></div>
+      <div class="card" style="grid-column:1/-1"><h3>People</h3><div class="tbl-wrap mt"><table><thead><tr><th>Name</th><th>Role</th><th>Login</th><th>Language</th><th>Telegram</th><th></th></tr></thead><tbody>
+        ${[["Owner (you)","Owner (admin)","Email","English","✓"],["Family member","Family","Google","English","✓"],["Site engineer","Site engineer","Email","English","✓"],["Ramesh","Builder / Mastri","Phone + PIN","తెలుగు","✓"],["Venkatesh","Mason / worker","Phone + PIN","తెలుగు","✓"],["Narsimha","Watchman","Phone + PIN","తెలుగు","✓"],["Uncle","Relative (viewer)","Email","English","—"]].map(u=>`<tr><td>${u[0]}</td><td><span class="tag t-mute">${u[1]}</span></td><td>${u[2]}</td><td>${u[3]}</td><td>${u[4]}</td><td><button class="btn sm">Edit</button></td></tr>`).join("")}
+      </tbody></table></div><button class="btn mt">+ Invite person</button></div></div>`;
+  },
+};
+
+const UPLOAD_MODAL = () => `<div class="row" style="justify-content:space-between"><h3 id="modal-title" style="font-size:18px">Add quote from handwritten photo</h3><button class="btn sm" data-close>✕</button></div>
+  <div class="steps"><span class="on">1 Upload</span><span class="on">2 AI reads</span><span class="on">3 Review</span><span>4 Save</span></div>
+  <div class="grid g2">
+    <div class="ph" style="--g:repeating-linear-gradient(0deg,#f4efe2 0 22px,#d9d2c0 22px 23px);aspect-ratio:3/4;color:#555"><span style="background:#fff;color:#333">quote_page2.jpg</span></div>
+    <div><div class="fields">
+      <div><label>Mastri</label><input value="Mastri C"></div><div><label>Type</label><select><option>Labour only</option><option>Turnkey</option></select></div>
+      <div><label>Labour rate</label><input value="₹420 / sft"></div><div><label>Area</label><input value="3,500 sft"></div></div>
+      <div class="tbl-wrap mt"><table><thead><tr><th>Item</th><th>Read as</th><th></th></tr></thead><tbody>
+        <tr><td>Centering</td><td>Included, own material</td><td><span class="tag t-ok">96%</span></td></tr>
+        <tr><td>Curing water</td><td>Owner provides</td><td><span class="tag t-ok">93%</span></td></tr>
+        <tr><td>Plastering</td><td><input value="2 coats ext, 1 int" style="padding:3px 6px"></td><td><span class="tag t-warn">verify</span></td></tr>
+        <tr><td>Payment</td><td><input value="Weekly, by stage" style="padding:3px 6px"></td><td><span class="tag t-warn">verify</span></td></tr>
+        <tr><td>Tiles laying</td><td>not mentioned</td><td><span class="tag t-bad">missing</span></td></tr>
+      </tbody></table></div>
+      <button class="btn primary mt" data-close>Save quote</button></div>
+  </div>`;
+
+const DELIVERY_MODAL = () => `<div class="row" style="justify-content:space-between"><h3 id="modal-title" style="font-size:18px">🚚 ${t("Material arrived")}</h3><button class="btn sm" data-close>✕</button></div>
+  <div class="fields mt">
+    <div class="full"><label>${t("Material")}</label><select><option>Cement OPC 53 · PO-014 · Sri Sai</option><option>TMT 10mm · PO-015</option></select></div>
+    <div><label>${t("Ordered")}</label><input value="100 bags" readonly></div>
+    <div><label>${t("How many came?")}</label><input value="98" inputmode="numeric" style="font-size:20px;font-weight:600"></div>
+    <div class="full"><div class="drop">📷 ${t("Lorry / challan photo")}</div></div>
+    <div class="full"><label>${t("Note")}</label><input value="2 తక్కువ / 2 short"></div>
+    <div class="full"><div class="drop" style="height:80px;display:grid;place-items:center">✍ ${t("Sign here")}</div></div>
+  </div>
+  <button class="btn primary mt" style="width:100%" data-close>${t("Save")}</button>
+  <p class="hint mt">Matched to order PO-014. 2 short → shows in Purchases and the dealer's credit book.</p>`;
+
+function renderMain(){
+  const s = SCREENS.find(x=>x.id===current);
+  let html;
+  if (!canSee(s)) {
+    html = head(s) + `<div class="card denied-card"><div class="big">403</div><h3 class="mt">${t(ROLES[role])}: ${t("can't open this page")}</h3><p class="mt">${t("The server blocks it too, not just the menu.")}</p></div>`;
+  } else {
+    const actions = {quotes:`<button class="btn" data-modal="upload">📷 From handwritten photo</button><button class="btn primary">+ New quote</button>`,
+      daily:`<button class="btn primary">+ Today's update</button>`, expenses:`<button class="btn">📷 Scan bill</button><button class="btn primary">+ Expense</button>`,
+      issues:`<button class="btn primary">+ Report problem</button>`, docs:`<button class="btn primary">Upload</button>`, attend:`<button class="btn primary">Mark in/out</button>`,
+      materials:`<button class="btn primary">+ Use / return</button>`, permits:`<button class="btn primary">+ Permit</button>`,
+      purchases:`<button class="btn" data-modal="delivery">🚚 Delivery arrived</button><button class="btn primary">+ Request material</button>`,
+      credit:`<button class="btn">↩ Return</button><button class="btn">Pay</button><button class="btn primary">+ Credit purchase</button>`,
+      loan:`<button class="btn primary">+ Tranche / EMI</button>`, schedule:`<button class="btn primary">+ Task</button>`}[s.id] || "";
+    html = (s.id==="login" ? "" : head(s, actions)) + VIEWS[s.id]();
+  }
+  $("#main").innerHTML = html;
+  const ask = $("#ask");
+  if (ask){ ask.onkeydown = e => { if (e.key==="Enter") sendAsk(ask.value); }; $("#send").onclick = () => sendAsk(ask.value); }
+}
+
+function sendAsk(q){
+  q = (q||"").trim(); if (!q) return;
+  let a;
+  if (/spent|cost|expense|₹|loan|tranche|dues|owe/i.test(q) && !money()) a = "You don't have access to money details. Ask the owner.";
+  else if (/సిమెంట్/.test(q)) a = "సిమెంట్ నిల్వ: 88 బస్తాలు. రోజుకు ~15 వాడుతున్నారు, ఇంకా 6 రోజులు సరిపోతుంది.";
+  else if (/cement|price|rate/i.test(q)) a = "UltraTech OPC 53, Warangal:\n• Sri Sai, 2 Dec: ₹390/bag\n• Balaji quoted ₹382\n• Web today: ₹370–405\nBalaji is ₹8 cheaper per bag.";
+  else if (/loan|tranche/i.test(q)) a = "Tranche 1 (₹8L) after plinth, ~15 Dec. Checklist 2 of 4 ready: bills summary and the bank engineer visit are pending.";
+  else if (/add expense/i.test(q)) a = "Draft expense:\n50 bags cement · ₹19,500 · Stage 3 · Sri Sai · source: Own\n[Confirm] [Edit]\nNothing is saved until you confirm.";
+  else a = "In the real app this goes to your OpenRouter model, which reads the database through tools and replies with sources.";
+  const chat = $("#chat");
+  for (const [cls,txt] of [["me",q],["ai",a]]){ const d = document.createElement("div"); d.className = "msg "+cls; d.textContent = txt; chat.append(d); }
+  chat.scrollTop = chat.scrollHeight;
+  $("#ask").value = "";
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if (go){ current = go.dataset.go; renderSide(); renderMain(); window.scrollTo(0,0); return; }
+  const qf = e.target.closest("[data-qf]");
+  if (qf){ quoteFilter = qf.dataset.qf; renderMain(); return; }
+  const ff = e.target.closest("[data-ff]");
+  if (ff){ document.querySelectorAll("[data-ff]").forEach(b=>b.setAttribute("aria-pressed", b===ff)); renderFeatures(ff.dataset.ff); return; }
+  const ask = e.target.closest("[data-ask]");
+  if (ask){ sendAsk(ask.dataset.ask); return; }
+  const m = e.target.closest("[data-modal]");
+  if (m){ const d = m.dataset.modal==="delivery"; $("#modal-body").className = "modal" + (d?" narrow":""); $("#modal-body").innerHTML = d ? DELIVERY_MODAL() : UPLOAD_MODAL(); $("#modal").classList.add("open"); return; }
+  if (e.target.closest("[data-close]") || e.target.id==="modal") $("#modal").classList.remove("open");
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape") $("#modal").classList.remove("open"); });
+
+function setView(v){
+  $("#view-plan").hidden = v!=="plan"; $("#view-proto").hidden = v!=="proto";
+  $("#btn-plan").setAttribute("aria-pressed", v==="plan"); $("#btn-proto").setAttribute("aria-pressed", v==="proto");
+  try{ localStorage.setItem("sd-view", v); }catch(_){}
+  window.scrollTo(0,0);
+}
+$("#btn-plan").onclick = () => setView("plan");
+$("#btn-proto").onclick = () => setView("proto");
+$("#theme").onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+
+renderSide(); renderMain();
+try{ if (localStorage.getItem("sd-view")==="proto") setView("proto"); }catch(_){}
+</script>
+</body>
+</html>

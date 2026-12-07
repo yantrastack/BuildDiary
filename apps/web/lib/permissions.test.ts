@@ -1,0 +1,24 @@
+import { describe, it, expect } from "vitest";
+import { can } from "./permissions";
+
+describe("can", () => {
+  it("gives the owner everything, including settings", () => {
+    expect(can({ role: "owner", hideMoney: false }, "settings")).toBe(true);
+  });
+  it("hides money from a family member when hideMoney is on", () => {
+    expect(can({ role: "family", hideMoney: false }, "money")).toBe(true);
+    expect(can({ role: "family", hideMoney: true }, "money")).toBe(false);
+    expect(can({ role: "family", hideMoney: true }, "loan.view")).toBe(false);
+  });
+  it("lets a watchman upload and mark attendance but not see money or approve", () => {
+    const w = { role: "watchman", hideMoney: true };
+    expect(can(w, "docs.upload")).toBe(true);
+    expect(can(w, "attendance.mark")).toBe(true);
+    expect(can(w, "money")).toBe(false);
+    expect(can(w, "review")).toBe(false);
+  });
+  it("denies unknown roles and no user", () => {
+    expect(can({ role: "hacker", hideMoney: false }, "docs.view")).toBe(false);
+    expect(can(null, "docs.view")).toBe(false);
+  });
+});
