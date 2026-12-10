@@ -1,0 +1,23 @@
+/* Pascal's editor is styled with Tailwind v4 and its theme tokens. Only loaded on the planner page. */
+@import "tailwindcss";
+@import "../../../../packages/planner/node_modules/@pascal-app/viewer/dist/ui/theme.css";
+@source "../../../../packages/planner/node_modules/@pascal-app/editor/src";
+@source "../../../../packages/planner/node_modules/@pascal-app/viewer/dist";
+@source "../../../../packages/planner/src";
+
+.pl-root { position: fixed; inset: 0; }
+.pl-loading { position: fixed; inset: 0; display: grid; place-items: center; font: 16px system-ui, sans-serif; background: #0b1126; color: #e8ecf6; }
+.pl-status { font-size: 13px; opacity: .8; white-space: nowrap; padding: 0 8px; }
+.pl-panel { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 12px; font-size: 14px; }
+.pl-log { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.pl-note { opacity: .7; font-size: 13px; line-height: 1.4; }
+.pl-msg { border-radius: 10px; padding: 8px 10px; background: color-mix(in oklab, currentColor 7%, transparent); }
+.pl-msg b { display: block; font-size: 12px; opacity: .7; margin-bottom: 2px; }
+.pl-msg p { white-space: pre-wrap; line-height: 1.45; }
+.pl-msg small { display: block; opacity: .6; margin-top: 4px; }
+.pl-msg button, .pl-ask button, .pl-btn { margin-top: 6px; border-radius: 8px; padding: 4px 10px; background: #3556c4; color: #fff; font-size: 13px; }
+.pl-user { background: color-mix(in oklab, #3556c4 22%, transparent); }
+.pl-error { background: color-mix(in oklab, #ff6b6b 22%, transparent); }
+.pl-ask { display: flex; flex-direction: column; gap: 6px; }
+.pl-ask textarea, .pl-input { width: 100%; border-radius: 8px; padding: 8px; background: color-mix(in oklab, currentColor 8%, transparent); border: 1px solid color-mix(in oklab, currentColor 20%, transparent); }
+.pl-ask button:disabled { opacity: .5; }

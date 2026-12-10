@@ -28,4 +28,22 @@ describe("schema", () => {
     await db.insert(schema.attendance).values({ workerId: w.id, date: "2026-12-07", inTime: "08:10" });
     await expect(db.insert(schema.attendance).values({ workerId: w.id, date: "2026-12-07" })).rejects.toThrow();
   });
+  it("keeps design history append-only: no update, no delete", async () => {
+    const db = await fresh();
+    await db.insert(schema.designVersions).values({ roomId: "bed1", version: 1, spec: "{}", author: "Om" });
+    await expect(db.insert(schema.designVersions).values({ roomId: "bed1", version: 1, spec: "{}", author: "Om" })).rejects.toThrow();
+    await expect(db.update(schema.designVersions).set({ note: "x" })).rejects.toThrow();
+    await expect(db.delete(schema.designVersions)).rejects.toThrow();
+    await db.insert(schema.designAssets).values({ kind: "paint", name: "Sage", color: "#D2DBC6", author: "Om" });
+    await expect(db.delete(schema.designAssets)).rejects.toThrow();
+    expect(await db.select().from(schema.designVersions)).toHaveLength(1);
+  });
+
+  it("keeps planner history append-only", async () => {
+    const db = await fresh();
+    await db.insert(schema.plannerVersions).values({ version: 1, scene: "{}", source: "drawing", author: "Om" });
+    await expect(db.insert(schema.plannerVersions).values({ version: 1, scene: "{}", source: "editor", author: "Om" })).rejects.toThrow();
+    await expect(db.update(schema.plannerVersions).set({ note: "x" })).rejects.toThrow();
+    await expect(db.delete(schema.plannerVersions)).rejects.toThrow();
+  });
 });

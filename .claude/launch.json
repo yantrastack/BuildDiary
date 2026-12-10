@@ -2,6 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "web", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@site/web", "dev"], "port": 3000 },
-    { "name": "web-3100", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@site/web", "dev", "--port", "3100"], "port": 3100 }
+    { "name": "web-3100", "runtimeExecutable": "/bin/bash", "runtimeArgs": ["-c", "export PATH=/Users/omprakash/.nvm/versions/node/v24.21.0/bin:$PATH; exec /Users/omprakash/.local/bin/pnpm --filter @site/web dev --port 3100"], "port": 3100 }
   ]
 }

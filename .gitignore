@@ -3,7 +3,8 @@ node_modules
 .turbo
 .data
 .env
-.env.local
+.env.*
+!.env.example
 *.db
 *.db-journal
 coverage
@@ -11,3 +12,4 @@ next-env.d.ts
 .vercel
 .claude/settings.local.json
 *.tsbuildinfo
+.DS_Store

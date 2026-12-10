@@ -12,30 +12,31 @@ export function newKey(folder: string, filename: string) {
   return `${folder.replace(/[^a-z]/g, "") || "misc"}/${new Date().toISOString().slice(0, 7)}/${crypto.randomBytes(9).toString("base64url")}${ext}`;
 }
 
-function r2() {
-  const { R2_ACCOUNT_ID: acc, R2_ACCESS_KEY_ID: id, R2_SECRET_ACCESS_KEY: secret, R2_BUCKET: bucket } = process.env;
-  if (!acc || !id || !secret || !bucket) return null;
-  return { client: new AwsClient({ accessKeyId: id, secretAccessKey: secret, service: "s3", region: "auto" }), base: `https://${acc}.r2.cloudflarestorage.com/${bucket}` };
+// Backblaze B2 over its S3 API. Needs a bucket-scoped application key: the master key is refused by S3.
+function b2() {
+  const { B2_REGION: region, B2_KEY_ID: id, B2_APP_KEY: secret, B2_BUCKET: bucket } = process.env;
+  if (!region || !id || !secret || !bucket) return null;
+  return { client: new AwsClient({ accessKeyId: id, secretAccessKey: secret, service: "s3", region }), base: `https://s3.${region}.backblazeb2.com/${bucket}` };
 }
 
 const localPath = (key: string) => path.join(dataDir(), "uploads", key);
 
 export async function putFile(key: string, bytes: Uint8Array<ArrayBuffer>, mime: string) {
   if (!validKey(key)) throw new Error("Bad file key");
-  const remote = r2();
+  const remote = b2();
   if (remote) {
     const res = await remote.client.fetch(`${remote.base}/${key}`, { method: "PUT", body: bytes, headers: { "Content-Type": mime } });
     if (!res.ok) throw new Error(`Upload failed (${res.status})`);
     return;
   }
-  if (process.env.VERCEL) throw new Error("File storage is not set up. Add the R2_* settings in Vercel.");
+  if (process.env.VERCEL) throw new Error("File storage is not set up. Add the B2_* settings in Vercel.");
   await fs.mkdir(path.dirname(localPath(key)), { recursive: true });
   await fs.writeFile(localPath(key), bytes);
 }
 
 export async function getFile(key: string): Promise<Uint8Array | null> {
   if (!validKey(key)) return null;
-  const remote = r2();
+  const remote = b2();
   if (remote) {
     const res = await remote.client.fetch(`${remote.base}/${key}`);
     return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
@@ -45,7 +46,7 @@ export async function getFile(key: string): Promise<Uint8Array | null> {
 
 export async function deleteFile(key: string) {
   if (!validKey(key)) return;
-  const remote = r2();
+  const remote = b2();
   if (remote) { await remote.client.fetch(`${remote.base}/${key}`, { method: "DELETE" }); return; }
   await fs.rm(localPath(key), { force: true });
 }

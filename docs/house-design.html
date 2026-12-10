@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House design · G+1 Vivekananda Colony, Warangal</title>
+<style>
+:root{--bg:#f5f3ef;--surface:#fff;--surface-2:#efebe4;--ink:#1d1b18;--muted:#6b655c;--line:#e2ddd4;--accent:#d9480f;--warn-soft:#fff4dc;--warn:#a86a00;
+--sans:"IBM Plex Sans","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 var(--sans);color:var(--ink);background:var(--bg)}
+header,main{max-width:1320px;margin:auto;padding:0 24px}
+header{padding-top:28px}
+h1{font-size:27px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:21px;margin:0 0 4px}
+h3{font-size:16px;margin:20px 0 6px}
+.sub{color:var(--muted);margin:0}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,243,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:14px}
+nav .in{max-width:1320px;margin:auto;padding:8px 24px;display:flex;gap:4px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--surface-2)}
+section{padding-top:34px}
+.lead{color:var(--muted);margin:0 0 10px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:19px}
+.kpi span{color:var(--muted);font-size:13px}
+.warn{background:var(--warn-soft);border:1px solid #f0d49b;border-radius:10px;padding:10px 14px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.tools .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.tools label{font-size:14px;display:inline-flex;gap:5px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer;user-select:none}
+button,select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#view3d{position:relative;height:660px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e6ebf0}
+#view3d canvas{display:block}
+#tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.88);color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;display:none;max-width:360px}
+#err3d{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--muted)}
+figure{margin:0}
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:13px;color:var(--muted);padding:4px 6px 2px}
+.fig .big{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 8px}
+.fig:fullscreen{overflow:auto;padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.side{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:600;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:640px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.18);vertical-align:-3px;margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:6px 0 10px}
+.legend i{display:inline-block;width:24px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px)!important;height:3px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.swc{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.swc div{height:58px}
+.swc p{margin:0;padding:6px 9px 8px;font-size:12.5px;line-height:1.35}
+.swc p b{display:block;font-size:13px}
+.note{color:var(--muted);font-size:13px}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin:3px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--surface-2);color:var(--muted);margin-left:6px}
+footer{max-width:1320px;margin:40px auto;padding:0 24px;color:var(--muted);font-size:13px}
+@media (max-width:980px){.grid2,.grid3,.side{grid-template-columns:1fr} #view3d{height:480px}}
+@media print{nav,.tools,#s3d,.big{display:none!important} section{break-before:page} .tbl{max-height:none;overflow:visible} body{background:#fff}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>Our house: full design, version 1</h1>
+  <p class="sub">G+1 (stilt + first floor) · Vivekananda Colony, Warangal · based on the Arcade Infracon drawing of 2 Dec 2026 · prepared 7 Dec 2026, for review</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="warn"><b>How to read this.</b> Room sizes are taken from the architect's drawing, and positions are read off that sheet (within about 6"). Heights, column sizes, furniture, finishes, wiring and pipe routes are <b>my proposal</b>, for you, the architect, the structural engineer and the electrician to check. Items marked ⚠ need a decision before work starts. Plans follow the architect's sheet: <b>north is on the left and the road (west) is at the bottom.</b></div>
+</header>
+<nav><div class="in">
+  <a href="#s3d">3D model</a><a href="#splans">Floor plans</a><a href="#sfin">Tiles, marble &amp; colours</a><a href="#selec">Electrical</a><a href="#splumb">Plumbing</a><a href="#selev">Elevations &amp; sections</a><a href="#ssched">Schedules</a><a href="#sconfirm">⚠ To confirm</a>
+</div></nav>
+<main>
+
+<section id="s3d">
+  <h2>3D model</h2>
+  <p class="lead">Drag to rotate, scroll to zoom, right-drag to move. Point at anything to see what it is. Turn on <b>Cut at 4'</b> to look into the rooms from above.</p>
+  <div class="tools">
+    <button data-cam="iso" class="on">3D</button><button data-cam="front">From road</button><button data-cam="back">From back</button><button data-cam="top">Top</button>
+    <span class="sep"></span>
+    <label><input type="checkbox" id="cut"> Cut at 4'</label>
+    <label><input type="checkbox" data-g="stilt" checked> Stilt</label>
+    <label><input type="checkbox" data-g="ff" checked> First floor</label>
+    <label><input type="checkbox" data-g="roof" checked> Roof</label>
+    <label><input type="checkbox" data-g="furn" checked> Furniture</label>
+    <label><input type="checkbox" data-g="elec"> Electrical</label>
+    <label><input type="checkbox" data-g="plumb"> Plumbing</label>
+    <span class="sep"></span>
+    <select class="scheme"><option value="A">Floors: A · vitrified tiles</option><option value="B">Floors: B · marble</option></select>
+  </div>
+  <div id="view3d"><div id="tip"></div><div id="err3d">The 3D model needs an internet connection the first time (it loads three.js from jsdelivr). Plans, elevations and schedules below work offline.</div></div>
+</section>
+
+<section id="splans">
+  <h2>Floor plans</h2>
+  <p class="lead">One drawing with layers. Pick a floor, then switch layers on or off. The ▢ button opens the drawing full screen.</p>
+  <div class="tools">
+    <button data-lv="stilt">Stilt (ground)</button><button data-lv="ff" class="on">First floor</button><button data-lv="roof">Terrace</button>
+    <span class="sep"></span>
+    <label><input type="checkbox" data-l="finish"> Floor colours</label>
+    <label><input type="checkbox" data-l="furn" checked> Furniture</label>
+    <label><input type="checkbox" data-l="elec"> Electrical</label>
+    <label><input type="checkbox" data-l="plumb"> Plumbing</label>
+    <label><input type="checkbox" data-l="sections" checked> Section lines</label>
+  </div>
+  <figure class="fig" id="planfig"></figure>
+</section>
+
+<section id="sfin">
+  <h2>Tiles, marble &amp; colours</h2>
+  <p class="lead">Two flooring options. <b>A</b> uses vitrified tiles everywhere (cheaper, quick to lay). <b>B</b> uses Italian marble in living and dining and Indian marble in bedrooms (costlier, needs polishing). Wet areas, balconies, stairs and parking are the same in both. Wall colours are suggestions only: confirm them on site against a shade card in daylight.</p>
+  <div class="tools"><select class="scheme"><option value="A">Floors: A · vitrified tiles</option><option value="B">Floors: B · marble</option></select></div>
+  <figure class="fig" id="finfig" style="max-width:820px"></figure>
+  <h3>Room finish schedule</h3>
+  <div class="tbl" id="fintbl"></div>
+  <h3>Material swatches</h3>
+  <div class="swatches" id="swatches"></div>
+</section>
+
+<section id="selec">
+  <h2>Electrical layout</h2>
+  <p class="lead">Every light, fan, socket and power point, the switch board that controls it, and the cable from each board back to its distribution board (DB). There are three meters, one each for our flat, the rented flat and the common areas. Each flat has its own DB with an RCCB. Wires run in concealed PVC conduit in the walls and slab.</p>
+  <div class="legend" id="eleclegend"></div>
+  <div class="grid2">
+    <figure class="fig" id="elecff"></figure>
+    <div>
+      <figure class="fig" id="elecstilt"></figure>
+      <h3>Circuits (proposed)</h3>
+      <div class="tbl" id="circuits"></div>
+    </div>
+  </div>
+  <h3>Point count by room</h3>
+  <div class="tbl" id="eleccount"></div>
+  <p class="note" id="elecnote"></p>
+</section>
+
+<section id="splumb">
+  <h2>Plumbing &amp; drainage</h2>
+  <p class="lead">Water comes from the bore and the municipal line into the sump. A pump lifts it to two overhead tanks on the headroom, one for us and one for the rented flat, and each tank feeds only its own flat. Each bathroom has a geyser feeding the shower and basin. Soil and waste pipes drop down stacks into an underground line with inspection chambers, then to the septic tank. Rainwater from the roof goes to a recharge pit next to the bore. On the first-floor plan, pipes are drawn at ceiling level for clarity. On site they are concealed in walls about 1' below the ceiling.</p>
+  <div class="legend" id="plumblegend"></div>
+  <div class="grid3">
+    <figure class="fig" id="plumbff"></figure>
+    <figure class="fig" id="plumbstilt"></figure>
+    <figure class="fig" id="plumbroof"></figure>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div><h3>Fixtures by wet area</h3><div class="tbl" id="fixtbl"></div></div>
+    <div><h3>Pipe specification</h3><div class="tbl" id="pipetbl"></div></div>
+  </div>
+</section>
+
+<section id="selev">
+  <h2>Elevations &amp; sections</h2>
+  <p class="lead">Drawn straight from the 3D model, so they always match it. Levels are measured from the road (±0). Section lines are marked on the first-floor plan.</p>
+  <div class="grid2" id="elevs"></div>
+</section>
+
+<section id="ssched">
+  <h2>Schedules</h2>
+  <div class="grid2">
+    <div><h3>Doors &amp; windows</h3><div class="tbl" id="dwtbl"></div></div>
+    <div><h3>Furniture &amp; fittings</h3><div class="tbl" id="furntbl"></div></div>
+  </div>
+</section>
+
+<section id="sconfirm">
+  <h2>⚠ To confirm before work starts</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">With the architect / structural engineer</h3><ul class="tight" id="confirm1"></ul></div>
+    <div class="card"><h3 style="margin-top:0">Suggestions to build in now</h3><ul class="tight" id="confirm2"></ul></div>
+  </div>
+</section>
+</main>
+<footer>Single source: the house data at the top of this file's script feeds the 3D model, plans, elevations and schedules. Room sizes come from <code>scripts/house_estimate.py</code> and the architect's drawing.</footer>
+
+<script>
+/* ================================================================ DATA (feet; plan x = N→S across the sheet, y = E→W down the sheet, z = height above road) */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const ft=v=>{let f=Math.floor(Math.abs(v)+1e-6),i=Math.round((Math.abs(v)-f)*12);if(i===12){f++;i=0}return (v<0?'-':'')+f+"'"+(i?i+'"':'')};
+const LVZ={stilt:1.5,ff:11.5,roof:21.5};                 // finished floor levels
+const WALLZ={stilt:[1.5,11],ff:[11.5,21],roof:[21.5,30.5]};
+const CEIL={stilt:10.8,ff:20.8,roof:30.2};                // where wiring runs
+const LVNAME={stilt:'Stilt (ground)',ff:'First floor',roof:'Terrace'};
+const E=.75, I=.375;                                     // 9" and 4½" walls
+const PLOT={w:40,d:55};
+
+// id, level, unit, name, Telugu, kind, [x0,y0,x1,y1], size on drawing, label position
+const ROOMS=[
+ ['parking','stilt','Common','Car parking','కార్ పార్కింగ్','parking',[.4,.4,39.6,54.6],'2 cars (tandem) + bikes',[20.6,33.5]],
+ ['stairS','stilt','Common','Staircase','మెట్లు','stair',[24.6,.6,39.2,7.5],"13'8\" × 7'"],
+ ['balE','ff','2BHK','Balcony / sit-out','బాల్కనీ','balcony',[.8,.6,24.6,7.5],"6'6\" × 25'",[13,3.4]],
+ ['corr','ff','Common','Open corridor','వరండా','balcony',[.8,7.5,5.8,47.6],"4'4\" wide · access to 1BHK"],
+ ['stair','ff','Common','Staircase','మెట్లు','stair',[24.6,.6,39.2,7.5],"13'8\" × 7'"],
+ ['liv','ff','2BHK','Living','హాల్','living',[5.8,7.5,20.2,24.6],"13'8\" × 16'4½\"",[10.5,13.6]],
+ ['din','ff','2BHK','Dining','భోజనాల గది','living',[20.2,11.3,34.6,24.6],"14' × 8'",[31.5,23.4]],
+ ['pooja','ff','2BHK','Pooja','పూజ గది','pooja',[20.2,7.5,24.6,11.3],"4' × 3'",[22.4,10.2]],
+ ['kit','ff','2BHK','Kitchen','వంటగది','kitchen',[24.6,7.5,34.6,16.2],"9'7½\" × 8'6\"",[29.6,12.4]],
+ ['uti','ff','2BHK','Utility','యుటిలిటీ','utility',[34.6,7.5,39.2,14.3],"4'4½\" × 6'4\"",[36.9,11.6]],
+ ['cbath','ff','2BHK','Common bath','స్నానాల గది','bath',[34.6,14.3,39.2,19.8],"4' × 5'1\""],
+ ['bed1','ff','2BHK','Bedroom 1','పడకగది 1','bed',[5.8,24.6,20.2,36.5],"11'3½\" × 11'6\"",[14.4,28.2]],
+ ['bath1','ff','2BHK','Bath 1','స్నానాల గది','bath',[5.8,28.4,10.3,36.5],"4' × 7'"],
+ ['bed2','ff','2BHK','Bedroom 2','పడకగది 2','bed',[20.2,24.6,39.2,36.5],"16'7½\" × 11'6\"",[28.2,27.4]],
+ ['bath2','ff','2BHK','Bath 2','స్నానాల గది','bath',[34.6,19.8,39.2,26.7],"4' × 6'9\""],
+ ['liv1','ff','1BHK','Living (rent)','హాల్','living',[5.8,36.5,20.2,47.6],"13'8\" × 10'4½\"",[10.6,41.0]],
+ ['kit1','ff','1BHK','Kitchen (rent)','వంటగది','kitchen',[20.2,36.5,34.6,42.4],"14' × 5'6\"",[27.6,38.4]],
+ ['uti1','ff','1BHK','Utility','యుటిలిటీ','utility',[34.6,36.5,39.2,42.4],"4' × 6'",[36.9,38.6]],
+ ['lob1','ff','1BHK','Lobby','','living',[20.2,42.4,24.6,45.6],''],
+ ['bath1b','ff','1BHK','Bath ⚠','స్నానాల గది','bath',[20.2,45.6,24.6,52],"4' × 6'4\" (proposed)",[22.4,47.6]],
+ ['bed1b','ff','1BHK','Bedroom (rent)','పడకగది','bed',[24.6,42.4,39.2,52],"11'3\" × 9' + wardrobe",[31.8,43.6]],
+ ['bal1','ff','1BHK','Balcony','బాల్కనీ','balcony',[.8,47.6,20.2,54],"6' × 14'",[12,51.6]],
+ ['fins','ff','Common','Front fins','','balcony',[20.2,52,39.2,54],''],
+ ['terr','roof','Common','Terrace','టెర్రస్','terrace',[.8,.6,39.55,54],'≈ 2,050 sft',[13,30]],
+ ['head','roof','Common','Headroom','','stair',[24.6,.6,39.2,7.5],'136.5 sft (stair cabin)'],
+].map(([id,lv,unit,name,te,kind,r,dims,lab])=>({id,lv,unit,name,te,kind,x0:r[0],y0:r[1],x1:r[2],y1:r[3],dims,lab}));
+const roomAt=(x,y,lv)=>{let f=null;for(const r of ROOMS)if(r.lv===lv&&x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1)f=r;return f};
+
+// [level, x1,y1, x2,y2, thickness] — centre lines
+const WALLS=[
+ ['ff',5.8,7.5,5.8,47.6,E],['ff',39.2,.6,39.2,52,E],['ff',5.8,7.5,24.6,7.5,E],['ff',24.6,.6,24.6,7.5,E],['ff',24.6,7.5,39.2,7.5,E],['ff',24.6,.6,39.2,.6,E],
+ ['ff',5.8,47.6,20.2,47.6,E],['ff',20.2,52,39.2,52,E],['ff',20.2,47.6,20.2,52,E],
+ ['ff',20.2,7.5,20.2,11.3,I],['ff',20.2,15.8,20.2,24.6,I],['ff',20.2,24.6,20.2,36.5,I],['ff',20.2,45.6,20.2,47.6,I],
+ ['ff',20.2,11.3,24.6,11.3,I],['ff',24.6,7.5,24.6,11.3,I],
+ ['ff',34.6,7.5,34.6,26.7,I],['ff',34.6,14.3,39.2,14.3,I],['ff',34.6,19.8,39.2,19.8,I],['ff',34.6,26.7,39.2,26.7,I],
+ ['ff',5.8,24.6,34.6,24.6,I],['ff',5.8,28.4,10.3,28.4,I],['ff',10.3,28.4,10.3,36.5,I],
+ ['ff',5.8,36.5,39.2,36.5,E],
+ ['ff',34.6,36.5,34.6,42.4,I],['ff',24.6,42.4,39.2,42.4,I],['ff',24.6,42.4,24.6,52,I],['ff',20.2,45.6,24.6,45.6,I],
+ ['stilt',24.6,.6,39.2,.6,E],['stilt',39.2,.6,39.2,7.5,E],
+ ['roof',24.6,.6,39.2,.6,E],['roof',39.2,.6,39.2,7.5,E],['roof',24.6,7.5,39.2,7.5,E],['roof',24.6,.6,24.6,7.5,E],
+];
+
+// [id, level, x, y (on a wall line), width, height, sill, type D/S/W/V/G/O, swing side]
+const OPENS=[
+ ['D1','ff',8.75,7.5,3.5,7,0,'D',1],['D6','ff',15.5,7.5,8,7,0,'S'],['D4','ff',22.4,11.3,2.5,6,0,'D',-1],
+ ['W4','ff',26.2,7.5,3,3,3.5,'W'],['D5','ff',34.6,12.05,2.5,7,0,'D',1],['G1','ff',39.2,10.9,3,3,3,'G'],
+ ['D3','ff',34.6,16.15,2.5,7,0,'D',1],['V1','ff',39.2,18.3,2,1.5,6,'V'],
+ ['D3','ff',36.25,26.7,2.5,7,0,'D',-1],['V1','ff',39.2,23.6,2,1.5,6,'V'],
+ ['W1','ff',5.8,11.3,5,4,3,'W'],['W1','ff',5.8,22.5,3,4,3,'W'],
+ ['D2','ff',18.2,24.6,3,7,0,'D',1],['D2','ff',23.0,24.6,3,7,0,'D',1],
+ ['W2','ff',5.8,26.5,3,4,3,'W'],['D3','ff',7.65,28.4,2.5,7,0,'D',1],['V1','ff',5.8,32.7,2,1.5,6,'V'],
+ ['W3','ff',39.2,29.0,4,4,3,'W'],
+ ['D7','ff',5.8,45.6,3.5,7,0,'D',1],['W5','ff',5.8,39.8,5,4,3,'W'],['D10','ff',12.5,47.6,6,7,0,'S'],
+ ['D5','ff',34.6,39.45,2.5,7,0,'D',1],['G1','ff',39.2,39.45,3,3,3,'G'],
+ ['D8','ff',24.6,44.0,3,7,0,'D',1],['D9','ff',22.1,45.6,2.5,7,0,'D',1],['V1','ff',22.4,52,2,1.5,6,'V'],
+ ['W6','ff',31.5,52,4,4,3,'W'],['W7','ff',39.2,50.3,2.6,4,3,'W'],
+ ['O1','ff',24.6,4.0,3,7,0,'O'],['V2','ff',31.5,.6,3,2,5,'V'],['V2','stilt',31.5,.6,3,2,5,'V'],
+ ['D11','roof',24.6,2.4,3,7,0,'D',-1],['V2','roof',31.5,.6,3,2,4,'V'],
+].map(([id,lv,x,y,w,h,sill,t,sw])=>({id,lv,x,y,w,h,sill,t,sw:sw||1}));
+
+const DW={
+ D1:["2BHK main door","Teak door + teak frame, PU polish"],D2:["Bedroom doors","Flush door, laminate both sides, sal/teak frame"],D3:["Bathroom doors","WPC door + WPC frame (waterproof)"],
+ D4:["Pooja door","Teak, carved, with bells"],D5:["Utility doors","UPVC / aluminium, half glass"],D6:["2BHK balcony sliding","UPVC 2-track sliding + mesh"],
+ D7:["1BHK main door ⚠","Steel door (e.g. Tata Pravesh) or hardwood"],D8:["1BHK bedroom door","Flush door, laminate"],D9:["1BHK bath door","WPC door + frame"],
+ D10:["1BHK balcony sliding","UPVC 2-track sliding + mesh"],D11:["Terrace door","Steel door"],
+ W1:["Living windows","UPVC 3-track (glass + mesh) + MS grill"],W2:["Bedroom 1 window","UPVC 3-track + MS grill"],W3:["Bedroom 2 window","UPVC 3-track + MS grill"],
+ W4:["Kitchen window ⚠ (opens to stair)","UPVC 2-track + MS grill"],W5:["1BHK living window","UPVC 3-track + MS grill"],W6:["1BHK bedroom window (road side)","UPVC 3-track + MS grill"],
+ W7:["1BHK bedroom side window","UPVC 2-track + MS grill"],V1:["Bathroom ventilators","UPVC louvered with exhaust cut-out"],V2:["Stair ventilators","UPVC fixed louvers"],
+ G1:["Utility grill openings","MS grill, no shutter"],O1:["Stair → balcony opening","Open, no shutter"],
+};
+const DOORC={D1:'#6B4423',D4:'#6B4423',D2:'#C8A27A',D8:'#C8A27A',D3:'#E6E1D9',D9:'#E6E1D9',D5:'#DADFE2',D7:'#4A4E52',D11:'#4A4E52'};
+
+// furniture: [level, x0,y0,x1,y1, z from floor, z to, colour, label]
+const FURN=[
+ ['ff',6.3,15.0,7.6,20.5,0,1.6,'#7A5A40','TV unit 5\'6"'],['ff',6.3,15.6,6.5,19.9,3.2,6,'#15171a','TV 65"'],
+ ['ff',14.5,14.3,17.3,21.5,0,2.7,'#8C7B6B','Sofa 3-seater 7\''],['ff',10.2,16.0,12.6,20.0,0,1.4,'#6B5040','Coffee table'],
+ ['ff',9.2,21.4,11.8,23.9,0,2.7,'#8C7B6B','Lounge chair'],['ff',12.6,8.6,16.6,12.0,0,2.5,'#9A7B5B','Breakfast table, round 4\' + 3 stools'],
+ ['ff',24.0,19.2,30.0,22.2,0,2.5,'#9A7B5B','Dining table 6-seater 6\'×3\''],['ff',28.2,15.9,34.3,17.2,0,3.5,'#6E5A4A','Crockery unit + bar counter (both sides)'],
+ ['ff',25.2,14.4,27.6,16.6,0,6,'#C9CDD1','Fridge, double door'],
+ ['ff',24.9,7.9,34.3,9.9,0,2.8,'#1F1E1D','Kitchen platform 2\' (black granite) + base cabinets'],['ff',25.2,8.1,27.2,9.7,2.8,2.9,'#B8BCC0','Sink (SS, single bowl + drain board)'],
+ ['ff',30.0,8.1,32.8,9.7,2.8,2.95,'#2f2f2f','Hob, 3-burner'],['ff',29.9,7.9,32.9,9.4,6,7.6,'#9a9a9a','Chimney 90 cm (duct via utility)'],
+ ['ff',27.9,7.9,29.8,9.1,5,7.6,'#7F9A86','Upper cabinets'],['ff',33.0,7.9,34.3,9.1,5,7.6,'#7F9A86','Upper cabinets'],
+ ['ff',36.9,7.9,38.9,9.9,0,2.9,'#E0E3E6','Washing machine'],['ff',35.0,7.9,36.8,9.5,0,2.8,'#B0B4B8','Utility wash sink'],
+ ['ff',20.6,7.9,24.2,9.2,0,5.5,'#F1EDE4','Pooja mandir (marble), deity facing west'],
+ ['ff',11.8,29.9,17.8,36.2,0,2,'#C8B49A','King bed 6\'×6\'6"'],['ff',10.4,34.6,11.7,36.2,0,2,'#8A6E55','Side table'],['ff',17.9,34.6,19.4,36.2,0,2,'#8A6E55','Side table'],
+ ['ff',10.5,24.9,16.4,26.9,0,7.5,'#8A6E55','Wardrobe 6\' (loft above)'],['ff',19.0,27.6,20.0,31.0,0,2.6,'#8A6E55','Dresser'],
+ ['ff',24.9,29.9,31.4,36.2,0,2,'#C8B49A','King bed 6\'×6\'6"'],['ff',23.3,34.6,24.8,36.2,0,2,'#8A6E55','Side table'],['ff',31.5,34.6,33.0,36.2,0,2,'#8A6E55','Side table'],
+ ['ff',20.6,28.4,22.4,36.1,0,7.5,'#8A6E55','Wardrobe 8\''],['ff',37.3,31.5,38.95,36.1,0,7.5,'#8A6E55','Wardrobe 4\'6"'],['ff',37.2,27.3,38.95,30.8,0,2.5,'#9A7B5B','Study desk at window'],
+ ['ff',1.2,1.0,24.2,1.8,0,2,'#5E8C4A','Planter boxes'],['ff',7.0,5.6,10.5,7.0,0,3,'#7A5A40','Shoe cabinet (outside main door)'],['ff',15,2.6,19.5,4.2,1.5,3.2,'#9A7B5B','Oonjal (swing)'],
+ ['ff',10.5,36.9,16.5,38.0,0,1.6,'#B9A48C','TV unit (optional, rent)'],['ff',11.0,44.0,17.0,46.8,0,2.7,'#B9A48C','Sofa (optional, rent)'],['ff',17.6,36.9,20.0,39.3,0,6,'#C9CDD1','Fridge space'],
+ ['ff',24.8,40.4,34.3,42.1,0,2.8,'#1F1E1D','Kitchen platform (black granite)'],['ff',25.3,40.6,27.3,41.9,2.8,2.9,'#B8BCC0','Sink'],['ff',30.0,40.6,32.8,41.9,2.8,2.95,'#2f2f2f','Hob'],
+ ['ff',29.9,40.7,32.9,42.1,6,7.6,'#9a9a9a','Chimney (duct via utility)'],['ff',36.9,40.2,38.9,42.1,0,2.9,'#E0E3E6','Washing machine'],
+ ['ff',29.2,45.3,34.2,51.6,0,2,'#D6C7B2','Queen bed 5\'×6\'6" (rent)'],['ff',27.6,50.0,29.1,51.6,0,2,'#B9A48C','Side table'],['ff',34.3,50.0,35.8,51.6,0,2,'#B9A48C','Side table'],
+ ['ff',37.3,42.8,38.95,48.8,0,7.5,'#B9A48C','Wardrobe 6\''],['ff',1.2,53.0,20.0,53.7,0,2,'#5E8C4A','Planter boxes'],
+ ['stilt',9.4,8.2,15.4,23.2,0,4.8,'#3D5A80','Car 1 (SUV, 6\'×15\')'],['stilt',9.4,25.4,15.4,40.4,0,4.8,'#A23B3B','Car 2 (tandem)'],
+ ['stilt',24.0,40.0,26.2,46.5,0,3.5,'#333','Bike'],['stilt',27.4,40.0,29.6,46.5,0,3.5,'#333','Bike'],
+ ['stilt',7.6,10.0,8.9,11.2,0,1.5,'#3B6EA5','Pump 1 HP (sump → overhead tanks)'],['stilt',.6,18.0,3.2,38.0,0,1.8,'#5E8C4A','Planter bed (north setback)'],
+ ['roof',3.0,12.0,20.0,32.0,2.5,2.8,'#1E3A5F','Solar PV 3–5 kW (future, conduit ready)'],
+];
+// fixtures: [level, type, x0,y0,x1,y1, z from, z to, label]
+const FIX=[
+ ['ff','WC',7.3,34.1,8.9,36.3,0,1.4,'WC (floor-mounted EWC + health faucet)'],['ff','WB',9.0,28.7,10.1,30.3,2.5,2.9,'Basin + mirror'],['ff','SH',6.2,31.5,10.1,34.0,0,.04,'Shower area (glass partition)'],
+ ['ff','WC',35.0,17.4,36.6,19.6,0,1.4,'WC'],['ff','WB',37.3,14.5,38.95,15.5,2.5,2.9,'Basin + mirror'],['ff','SH',37.0,15.9,39.0,19.25,0,.04,'Shower area'],
+ ['ff','DUCT',38.35,19.3,39.0,20.3,-.5,9.5,'Pipe shaft (soil + waste stacks)'],
+ ['ff','WC',35.2,20.0,36.8,22.2,0,1.4,'WC'],['ff','SH',37.0,20.4,39.0,23.6,0,.04,'Shower area'],['ff','WB',37.9,24.2,38.95,25.8,2.5,2.9,'Basin + mirror'],
+ ['ff','WC',21.6,50.1,23.2,51.8,0,1.4,'WC'],['ff','WB',23.5,45.9,24.4,47.4,2.5,2.9,'Basin + mirror'],['ff','SH',20.4,48.2,24.4,50.0,0,.04,'Shower area'],
+ ['stilt','SUMP',.8,8.5,7.4,15.0,0,.08,'Sump 10,000 L (underground, heavy-duty lid)'],['stilt','SEP',.8,42.0,5.8,50.0,0,.08,'Septic tank, 2 chambers (underground)'],
+ ['stilt','PIT',2.5,.8,6.5,3.8,0,.08,'Rainwater recharge pit 4\'×3\'×6\''],['stilt','BORE',1.0,4.0,2.0,5.0,0,.6,'Bore well'],
+];
+const FXC={WC:'#F7F7F5',WB:'#F7F7F5',SH:'#A9CBE0',DUCT:'#D9D4CC',SUMP:'#4E5154',SEP:'#5a4a3a',PIT:'#6B5B48',BORE:'#3B6EA5'};
+const TANKS=[[26.5,1.5,31.5,6.5,35.6,'OHT 1 · 2,000 L · our flat'],[32.5,2.0,36.5,6.0,35.1,'OHT 2 · 1,000 L · rented flat']];
+
+/* ---------------- finishes */
+const FLOOR={
+ A:{living:['Vitrified 2\'×4\' satin, light beige marble look','#E4D9C6'],bed:['Vitrified wood-look planks 8"×48"','#B58E68'],kitchen:['Vitrified 2\'×2\' matt, warm grey','#C9C1B6'],
+    utility:['Anti-skid 1\'×1\' matt grey','#8F8A84'],bath:['Anti-skid 1\'×1\' matt charcoal','#6E6B68'],pooja:['White Makrana marble','#F2EFE8'],
+    balcony:['Wood-look anti-skid 6"×36"','#9C7656'],stair:['Granite, tan brown (flamed nosing)','#5D4335'],parking:['Parking tiles 12"×12", grey','#8A8986'],terrace:['Cool-roof white tiles','#EDEDEA']},
+ B:{living:['Italian marble, Botticino','#E8DBC4'],bed:['Indian marble, Katni / Makrana white','#EEE9E0'],kitchen:['Italian marble, Botticino','#E8DBC4'],
+    bath:['Grey marble-look anti-skid (Armani grey look)','#7B7672']},
+};
+const floorOf=(kind,s)=>(FLOOR[s]&&FLOOR[s][kind])||FLOOR.A[kind];
+const EXT=['Exterior ivory','#ECE4D2'];
+const PAINT_K={living:['Warm white','#F2EDE4'],kitchen:['Off-white, washable','#F4F2EC'],utility:['Off-white, washable','#F4F2EC'],bath:['Wall tiles to 7\', ivory gloss','#EFE9DD'],
+ pooja:['Soft turmeric','#F1DC9C'],bed:['Off-white','#F3F0EA']};
+const PAINT_ID={bed1:['Pale sage','#D2DBC6'],bed2:['Mist blue-grey','#C9D4DD']};
+const OUTSIDE=['balcony','stair','terrace','parking'];
+const paintOf=r=>(!r||OUTSIDE.includes(r.kind))?EXT:(PAINT_ID[r.id]||PAINT_K[r.kind]);
+let SCHEME='A';
+
+/* ---------------- electrical points: [level, type, x, y, height above floor?, label?] */
+const PT={L:['Ceiling light','light'],WL:['Wall light','light'],F:['Ceiling fan (BLDC)','light'],EX:['Exhaust fan','light'],S6:['6 A socket','socket'],RO:['RO purifier socket','socket'],
+ TV:['TV point','socket'],BELL:['Bell / door phone','socket'],S16:['16 A power socket','power'],AC:['AC point (16 A)','power'],GY:['Geyser point','power'],CH:['Chimney point','power'],
+ EV:['EV charger','power'],MO:['Pump starter','power'],DT:['Data / LAN','data'],CC:['CCTV camera','data'],SB:['Switch board','sb'],DB:['Distribution board','db'],EP:['Earth pit','ep']};
+const CAT={light:['#E09B12','Lights & fans · 1.5 sq mm'],socket:['#2E6FD8','6 A sockets · 2.5 sq mm'],power:['#D23C3C','Power points · 4 sq mm (EV 6 sq mm)'],data:['#2E9B57','Data & CCTV · CAT6'],sb:['#222','Switch board'],db:['#000','DB / meters'],ep:['#6b4f2a','Earth pit']};
+const PZ={L:9.4,WL:6.5,F:9.0,EX:7,S6:1,RO:4,TV:4,BELL:4.5,S16:1.2,AC:7.5,GY:6,CH:6.8,EV:4,MO:4,DT:1,CC:9,SB:4,DB:5.5,EP:0};
+const PTS=[
+ ['ff','L',9,10],['ff','L',9,16.5],['ff','L',13,23],['ff','L',17.8,23],['ff','L',17.8,13],['ff','L',14.6,10.2,8.5,'Pendant over breakfast table'],['ff','F',11.5,13],['ff','F',11.5,19.5],
+ ['ff','TV',6.2,17.75],['ff','DT',6.2,16.9],['ff','S6',6.2,15.6],['ff','S6',6.2,20.0],['ff','AC',10.5,24.4],['ff','S6',20.0,18.0],['ff','S6',20.0,22.8],
+ ['ff','SB',11.0,7.8,4,'Main switch board at entry'],['ff','SB',15.6,24.4],['ff','DB',13.6,24.4,5.5,'DB-A · our flat (12-way + 40 A RCCB)'],
+ ['ff','L',25.5,20.7,8,'Pendant over dining table'],['ff','F',30.5,20.5],['ff','L',22.4,13.8],['ff','S6',34.4,22.5],['ff','S16',28.3,16.6,3.5,'Fridge socket'],['ff','SB',20.4,22.0],
+ ['ff','L',27.2,12.5],['ff','L',32.2,12.5],['ff','EX',34.4,10.0,7,'Exhaust, ducted out via utility'],['ff','CH',31.4,7.8],['ff','S16',28.2,7.8,4,'Mixer'],['ff','S16',29.4,7.8,4,'Microwave / OTG'],
+ ['ff','S16',33.8,7.8,4,'Spare (induction / air fryer)'],['ff','RO',25.0,7.8],['ff','SB',34.4,14.0],
+ ['ff','L',36.9,11.2],['ff','S16',38.0,7.8,4,'Washing machine'],['ff','S6',35.6,7.8,4],['ff','SB',34.9,13.6],
+ ['ff','L',22.4,9.6],['ff','S6',20.6,7.8,2,'Lamp socket'],['ff','SB',24.4,10.6],
+ ['ff','L',36.9,17.0],['ff','WL',38.1,14.5,6.5,'Mirror light'],['ff','EX',39.0,18.3],['ff','GY',38.85,16.0],['ff','SB',34.4,18.6],
+ ['ff','L',36.9,23.0],['ff','WL',39.0,25.0,6.5,'Mirror light'],['ff','EX',39.0,23.6],['ff','GY',38.85,21.0],['ff','SB',38.2,26.9],
+ ['ff','L',14.6,27.8],['ff','L',7.9,26.4],['ff','F',14.6,31.2],['ff','AC',20.0,32.5],['ff','S6',11.0,36.3],['ff','S6',18.4,36.3],['ff','S6',20.0,29.4],['ff','SB',19.9,25.4],['ff','SB',11.6,36.3,2.5,'Bed-head switches (2-way)'],
+ ['ff','L',8.1,32.4],['ff','WL',10.0,29.5,6.5,'Mirror light'],['ff','EX',6.0,32.7],['ff','GY',10.0,31.9],['ff','SB',10.6,28.2],
+ ['ff','L',28.2,27.6],['ff','F',28.2,31.2],['ff','AC',28.2,24.8],['ff','S6',23.4,36.3],['ff','S6',32.9,36.3],['ff','S6',39.0,28.4],['ff','DT',39.0,29.6],['ff','SB',24.9,24.9],['ff','SB',33.4,36.3,2.5,'Bed-head switches (2-way)'],
+ ['ff','L',4.5,4.0],['ff','L',12.0,4.0],['ff','L',19.5,4.0],['ff','S6',21.6,7.2,1.5,'Outdoor socket (IP55)'],['ff','BELL',6.6,7.1],['ff','CC',1.2,1.0,8.5,'CCTV · balcony and entry'],
+ ['ff','WL',5.4,14],['ff','WL',5.4,26],['ff','WL',5.4,38],['ff','SB',5.4,8.2,4,'Corridor lights (common)'],
+ ['ff','WL',38.8,4.0,8.5,'Stair light'],['ff','SB',24.9,6.8,4,'Stair lights, 2-way'],['stilt','WL',38.8,4.0,8.5,'Stair light'],['stilt','SB',25.2,.95,4,'Stair lights, 2-way'],
+ ['roof','L',31.5,4.0,8.5,'Headroom light'],['roof','WL',24.2,5.0,7,'Terrace light'],['roof','SB',24.9,6.6],
+ ['ff','L',9.5,39.5],['ff','L',16.5,39.5],['ff','L',9.5,45.0],['ff','F',13.0,42.0],['ff','TV',13.5,36.8],['ff','DT',12.6,36.8],['ff','S6',11.6,36.8],['ff','S16',18.8,36.8,1.2,'Fridge socket'],
+ ['ff','AC',17.5,47.4],['ff','S6',16.2,47.4],['ff','SB',6.2,43.0,4,'1BHK main switch board'],['ff','DB',8.2,36.8,5.5,'DB-B · rented flat (8-way + 40 A RCCB)'],['ff','BELL',5.4,43.0],
+ ['ff','L',23.5,39.4],['ff','L',30.5,39.0],['ff','EX',34.4,38.6,7,'Exhaust, ducted out via utility'],['ff','CH',31.4,42.1],['ff','S16',28.2,42.1,4,'Mixer'],['ff','S16',29.4,42.1,4,'Microwave'],['ff','RO',25.0,42.1],['ff','SB',21.0,36.8],
+ ['ff','L',36.9,39.4],['ff','S16',38.0,42.1,4,'Washing machine'],['ff','SB',34.9,37.6],
+ ['ff','L',22.4,44.0],['ff','L',22.4,48.8],['ff','WL',24.3,46.6,6.5,'Mirror light'],['ff','EX',22.4,51.8],['ff','GY',20.5,48.6],['ff','SB',23.9,45.3],
+ ['ff','L',31.8,44.6],['ff','F',31.8,47.6],['ff','AC',24.8,48.6],['ff','S6',27.9,51.8],['ff','S6',35.9,51.8],['ff','S6',24.8,50.4],['ff','SB',24.8,46.2],
+ ['ff','L',6,51],['ff','L',14,51],
+ ['stilt','L',12,12],['stilt','L',12,31],['stilt','L',12,47],['stilt','L',27,12],['stilt','L',27,31],['stilt','L',27,47],['stilt','L',37,20],['stilt','L',37,40],
+ ['stilt','EV',6.3,24.0,4,'EV charger 7 kW (32 A, 6 sq mm)'],['stilt','MO',8.3,11.6,4,'Pump starter + dry-run cut-off'],['stilt','S16',20.0,15.8,4,'Power socket (car wash, tools)'],['stilt','S6',34.2,36.8,4],
+ ['stilt','DB',38.9,50.5,5.5,'Meters (ours, rent, common) + DB-C'],['stilt','SB',38.9,49.0,4,'Stilt lights'],
+ ['stilt','WL',19.4,54.5,6,'Gate light'],['stilt','BELL',19.6,54.5,4.5,'Video door phone at gate'],['stilt','CC',39.2,54.2,9,'CCTV · road and gate'],['stilt','CC',.8,54.2,9,'CCTV · road'],['stilt','CC',.8,.8,9,'CCTV · back'],
+ ['stilt','EP',38.2,54.3,0,'Earth pit 1'],['stilt','EP',35.2,54.3,0,'Earth pit 2'],
+].map(([lv,t,x,y,z,label])=>{const room=roomAt(x,y,lv);return {lv,t,x,y,z:LVZ[lv]+(z??PZ[t]),label:label||PT[t][0],room,cat:PT[t][1]}});
+const RISER={x:37.0,y:1.0};
+
+function wiring(){
+  const sbs=PTS.filter(p=>p.t==='SB'), dbs=PTS.filter(p=>p.t==='DB');
+  const dbFor=u=>dbs.find(d=>d.label.startsWith(u==='2BHK'?'DB-A':u==='1BHK'?'DB-B':'Meters'));
+  const unitOf=p=>p.room?p.room.unit:'Common';
+  const out=[];
+  for(const p of PTS){
+    if(['SB','DB','EP'].includes(p.t))continue;
+    if(p.cat==='data'){const d=dbFor(unitOf(p));out.push({cat:'data',a:p,b:d,lv:p.lv,home:d.lv===p.lv?null:RISER});continue}
+    let best=null,bs=1e9;
+    for(const s of sbs){if(s.lv!==p.lv)continue;const sc=Math.hypot(s.x-p.x,s.y-p.y)+(s.room===p.room?0:10)+(unitOf(s)===unitOf(p)?0:60);if(sc<bs){bs=sc;best=s}}
+    p.sb=best;out.push({cat:p.cat,a:p,b:best,lv:p.lv});
+  }
+  const homes=sbs.map(s=>{const d=dbFor(unitOf(s));return {s,d,cross:d.lv!==s.lv}});
+  return {out,homes,dbs};
+}
+
+/* ---------------- plumbing */
+const PIPE={CW:['#2F7FD8','Cold water (CPVC)',.08],HW:['#D9452F','Hot water (CPVC)',.07],PM:['#1C3F7A','Pump main 1¼"',.1],SOIL:['#7A4B24','Soil (WC) 4" SWR',.2],
+ WASTE:['#8A8F95','Waste 2"–3" SWR',.14],UG:['#5B3A1E','Underground drain 4"–6" + chambers',.25],RWP:['#2E9B57','Rainwater 4" → recharge pit',.18]};
+const PIPES=[];const pipe=(t,pts,label)=>PIPES.push({t,pts,label});
+const STK={SS1:[5.2,35.2,'SOIL'],WS1a:[5.2,33.6,'WASTE'],SS2:[38.6,19.5,'SOIL'],WS2:[38.6,20.1,'WASTE'],WS1:[38.65,8.0,'WASTE'],WS3:[38.65,39.0,'WASTE'],SS3:[22.0,52.6,'SOIL'],WS4:[22.8,52.6,'WASTE']};
+(function plumbing(){
+  pipe('CW',[[1.5,4.5,.9],[3.6,4.5,.9],[3.6,8.6,.9]],'Bore → sump');
+  pipe('CW',[[8.7,55.5,.9],[8.7,15.6,.9],[5.0,15.6,.9]],'Municipal water → sump');
+  pipe('PM',[[8.2,10.6,2],[8.2,10.6,9],[8.2,8.4,9],[38.3,8.4,9],[38.3,1.3,9],[38.3,1.3,31.4],[29,1.3,31.4],[29,4,31.4],[29,4,35.6]],'Pump main 1¼" → OHT 1 (ours)');
+  pipe('PM',[[34.5,1.3,31.4],[34.5,4,31.4],[34.5,4,35.1]],'Pump main → OHT 2 (rent)');
+  // our flat: down-take from OHT 1 inside the stair, then along the south strip at ceiling level
+  pipe('CW',[[27.6,4,31.4],[27.6,6.6,31.4],[37.7,6.6,31.4],[37.7,6.6,20.4],[37.7,8.4,20.4],[37.7,26,20.4]],'Our flat: 1" cold main from OHT 1');
+  pipe('CW',[[37.7,8.4,20.4],[37.7,8.4,14]],'Washing machine tap');
+  pipe('CW',[[37.7,8.4,20.4],[35.9,8.4,20.4],[35.9,8.0,20.4],[35.9,8.0,14.5]],'Utility sink tap');
+  pipe('CW',[[35.9,8.4,20.4],[26.2,8.4,20.4],[26.2,7.95,20.4],[26.2,7.95,14.5]],'Kitchen sink + RO');
+  pipe('CW',[[37.7,24.3,20.4],[8.1,24.3,20.4],[8.1,30.0,20.4]],'Branch to bath 1');
+  // rented flat: down-take from OHT 2, along the common corridor so it never crosses our flat
+  pipe('CW',[[34.5,2.0,31.4],[36.9,2.0,31.4],[36.9,2.0,20.6],[36.9,1.1,20.6],[5.3,1.1,20.6],[5.3,40.0,20.6],[21.0,40.0,20.6],[21.0,46.5,20.6]],'Rented flat: 1" cold main from OHT 2 (via common corridor)');
+  pipe('CW',[[21.0,40.0,20.6],[26.3,40.0,20.6],[26.3,42.1,20.6],[26.3,42.1,14.5]],'Kitchen sink');
+  pipe('CW',[[26.3,40.0,20.6],[37.9,40.0,20.6],[37.9,42.1,20.6],[37.9,42.1,14]],'Washing machine tap');
+  const BATHS=[
+    {tap:[8.1,30.0],wc:[8.1,35.2],wb:[9.6,29.5],sh:[10.0,32.7],gy:[10.0,31.9],ft:[8.1,32.7],ss:'SS1',ws:'WS1a',name:'Bath 1'},
+    {tap:[37.7,16.5],wc:[35.8,19.2],wb:[38.1,15.0],sh:[38.85,17.0],gy:[38.85,16.0],ft:[38.0,17.5],ss:'SS2',ws:'WS2',name:'Common bath'},
+    {tap:[37.7,22.0],wc:[36.0,20.5],wb:[38.4,25.0],sh:[38.85,22.0],gy:[38.85,21.0],ft:[38.0,22.0],ss:'SS2',ws:'WS2',name:'Bath 2'},
+    {tap:[21.0,46.5],wc:[22.4,51.4],wb:[23.95,46.6],sh:[20.5,49.4],gy:[20.5,48.6],ft:[22.4,49.1],ss:'SS3',ws:'WS4',name:'1BHK bath',cz:20.6},
+  ];
+  for(const b of BATHS){
+    const c=b.cz||20.4,f=11.5,[tx,ty]=b.tap,d=f-.35;
+    const run=([x,y],z,l)=>pipe('CW',[[tx,ty,c],[x,ty,c],[x,y,c],[x,y,z]],b.name+': '+l);
+    run(b.gy,f+6.2,'geyser inlet');run(b.sh,f+3.6,'shower mixer');run(b.wc,f+2,'WC cistern + health faucet');run(b.wb,f+1.8,'basin');
+    const [gx,gy]=b.gy;
+    pipe('HW',[[gx,gy,f+5.6],[gx,gy,f+4.4],[b.sh[0],gy,f+4.4],[b.sh[0],b.sh[1],f+4.4],[b.sh[0],b.sh[1],f+3.6]],b.name+': hot → shower');
+    pipe('HW',[[gx,gy,f+4.4],[b.wb[0],gy,f+4.4],[b.wb[0],b.wb[1],f+4.4],[b.wb[0],b.wb[1],f+1.8]],b.name+': hot → basin');
+    const S=STK[b.ss],W=STK[b.ws];
+    pipe('SOIL',[[...b.wc,f+.1],[...b.wc,d],[S[0],b.wc[1],d],[S[0],S[1],d]],b.name+': WC → soil stack '+b.ss);
+    pipe('WASTE',[[...b.ft,f],[...b.ft,d],[W[0],b.ft[1],d],[W[0],W[1],d]],b.name+': floor trap → waste stack '+b.ws);
+    pipe('WASTE',[[...b.wb,f+1.6],[...b.wb,d],[b.ft[0],b.wb[1],d],[...b.ft,d]],b.name+': basin → floor trap');
+  }
+  pipe('WASTE',[[26.2,8.9,13.3],[26.2,8.9,11.2],[26.2,10.2,11.2],[38.65,10.2,11.2],[38.65,8.0,11.2]],'Kitchen sink → waste stack WS1');
+  pipe('WASTE',[[35.9,8.7,12.5],[35.9,8.7,11.2],[35.9,10.2,11.2]],'Utility sink → WS1');
+  pipe('WASTE',[[37.9,9.0,12],[37.9,9.0,11.2],[37.9,10.2,11.2]],'Washing machine → WS1');
+  pipe('WASTE',[[26.3,41.3,13.3],[26.3,41.3,11.2],[26.3,39.0,11.2],[38.65,39.0,11.2]],'1BHK kitchen → waste stack WS3');
+  pipe('WASTE',[[37.9,41.2,12],[37.9,41.2,11.2],[37.9,39.0,11.2]],'1BHK washing machine → WS3');
+  for(const [id,[x,y,t]] of Object.entries(STK)) pipe(t,[[x,y,24.6],[x,y,.7]],(t==='SOIL'?'Soil':'Waste')+' stack '+id+' (vent 3\' above roof)');
+  pipe('UG',[[5.2,33.6,.7],[3.3,33.6,.7],[3.3,35.2,.7]],'Drain → chamber');
+  pipe('UG',[[5.2,35.2,.7],[3.3,35.2,.7],[3.3,40.6,.7],[3.3,42.0,.7]],'North drain → septic tank');
+  pipe('UG',[[38.65,8.0,.7],[38.65,40.6,.7],[3.3,40.6,.7]],'South drain → septic tank (chambers with heavy-duty covers)');
+  pipe('UG',[[22.8,52.6,.7],[22.0,52.6,.7],[22.0,40.6,.7]],'Front drain → main line');
+  pipe('UG',[[3.3,50.0,.7],[3.3,55.6,.7]],'Septic outlet → road drain / UGD ⚠');
+  pipe('RWP',[[.6,1.0,21.6],[.6,1.0,.9],[.6,2.3,.9],[2.6,2.3,.9]],'Rainwater pipe R1 → recharge pit');
+  pipe('RWP',[[.6,27.0,21.6],[.6,27.0,.9]],'Rainwater pipe R2');
+  pipe('RWP',[[.6,53.6,21.6],[.6,53.6,.9],[.6,2.3,.9]],'Rainwater pipe R3');
+  pipe('RWP',[[24.2,.5,21.6],[24.2,.5,.9],[6.5,.5,.9],[6.5,2.3,.9]],'Rainwater pipe R4 → recharge pit');
+})();
+const CHAMBERS=[[3.3,35.2],[3.3,40.6],[38.65,8.0],[38.65,20.0],[38.65,39.0],[38.65,40.6],[22.0,40.6],[22.0,52.6],[3.3,52.8]];
+
+/* ================================================================ GEOMETRY: one list of boxes feeds 3D, plans and elevations */
+function faceColors(b,lv,hz,line,t){
+  const mid=hz?(b.x0+b.x1)/2:(b.y0+b.y1)/2,o=t/2+.25,c=r=>paintOf(r)[1];
+  if(lv!=='ff')return {px:EXT[1],nx:EXT[1],py:EXT[1],ny:EXT[1]};
+  return hz?{py:c(roomAt(mid,line+o,lv)),ny:c(roomAt(mid,line-o,lv))}:{px:c(roomAt(line+o,mid,lv)),nx:c(roomAt(line-o,mid,lv))};
+}
+function buildBoxes(scheme,opt={}){
+  const B=[],add=o=>(B.push(o),o);
+  add({k:'ground',g:'site',lv:'site',x0:-8,x1:48,y0:-8,y1:55,z0:-.4,z1:-.02,c:'#CDBE9F'});
+  add({k:'road',g:'site',lv:'site',x0:-8,x1:48,y0:55,y1:72,z0:-.4,z1:0,c:'#5B5E62',label:'Road (west side)'});
+  const pk=floorOf('parking',scheme);
+  add({k:'base',g:'stilt',lv:'stilt',x0:.42,x1:39.58,y0:.42,y1:54.58,z0:-.02,z1:1.5,c:pk[1],label:'Stilt floor +1\'6" · '+pk[0]});
+  const cw=(x0,y0,x1,y1)=>add({k:'cwall',g:'site',lv:'stilt',x0,y0,x1,y1,z0:0,z1:5.5,c:'#D3CAB9',label:'Compound wall 5" thick, 5\'6" high'});
+  cw(0,0,.42,55);cw(39.58,0,40,55);cw(0,0,40,.42);cw(0,54.58,5.3,55);cw(19,54.58,40,55);
+  add({k:'gate',g:'site',lv:'stilt',x0:5.3,x1:19,y0:54.68,y1:54.9,z0:.1,z1:5.5,c:'#2B2B2B',op:.7,label:'Main gate, MS folding, 13\'8"'});
+  const GX=[5.8,20.3,34.6],GY=[7.6,15.8,24.0,36.8,51.7];
+  GX.forEach((x,i)=>GY.forEach((y,j)=>add({k:'col',g:'stilt',lv:'stilt',x0:x-.375,x1:x+.375,y0:y-.625,y1:y+.625,z0:1.5,z1:11,c:'#6D6A66',label:`Column ${'ABC'[i]}${j+1} · 9"×15", grey granite cladding (size by structural engineer)`})));
+  GX.forEach(x=>add({k:'beam',g:'stilt',lv:'stilt',x0:x-.375,x1:x+.375,y0:GY[0]-.625,y1:GY[4]+.625,z0:9.5,z1:11,c:'#D9D3C7',label:'Beam 9"×18" (8\' clear below)'}));
+  GY.forEach(y=>add({k:'beam',g:'stilt',lv:'stilt',x0:GX[0]-.375,x1:GX[2]+.375,y0:y-.375,y1:y+.375,z0:9.5,z1:11,c:'#D9D3C7',label:'Beam 9"×18" (8\' clear below)'}));
+  const slab=(g,lv,x0,y0,x1,y1,z0,z1,label)=>add({k:'slab',g,lv,x0,y0,x1,y1,z0,z1,c:'#8B857D',label});
+  slab('ff','ff',.8,.6,26.5,54,11,11.5,'First-floor slab 6"');slab('ff','ff',26.5,7.5,39.55,54,11,11.5,'First-floor slab 6"');
+  slab('roof','roof',.8,.6,24.6,54,21,21.5,'Roof slab 6" + weathering course');slab('roof','roof',24.6,7.5,39.55,54,21,21.5,'Roof slab');slab('roof','roof',24.6,.6,26.5,7.5,21,21.5,'Terrace landing');
+  slab('roof','roof',24.2,.2,39.55,7.9,30.5,31,'Headroom roof (tanks sit here)');
+  ROOMS.forEach((r,i)=>{if(r.lv==='stilt'||r.kind==='stair')return;const z=LVZ[r.lv],f=floorOf(r.kind,scheme);
+    add({k:'floor',g:r.lv,lv:r.lv,x0:r.x0,x1:r.x1,y0:r.y0,y1:r.y1,z0:z-.04,z1:z+.01+i*.0015,c:f[1],room:r,label:`${r.unit==='Common'?'':r.unit+' · '}${r.name}${r.dims?' · '+r.dims:''} · floor: ${f[0]}`})});
+  for(const [lv,x1,y1,x2,y2,t] of WALLS){
+    const [z0,z1]=WALLZ[lv],hz=y1===y2,line=hz?y1:x1;
+    const a0=Math.min(hz?x1:y1,hz?x2:y2)-t/2,a1=Math.max(hz?x1:y1,hz?x2:y2)+t/2;
+    const ops=OPENS.filter(o=>o.lv===lv&&Math.abs((hz?o.y:o.x)-line)<.05&&(hz?o.x:o.y)>a0&&(hz?o.x:o.y)<a1).sort((p,q)=>hz?p.x-q.x:p.y-q.y);
+    const span=(s,e,w)=>hz?{x0:s,x1:e,y0:line-w/2,y1:line+w/2}:{x0:line-w/2,x1:line+w/2,y0:s,y1:e};
+    const piece=(s,e,za,zb,k)=>{if(e-s<.01||zb-za<.01)return;const b=Object.assign(span(s,e,t),{k,g:lv,lv,z0:za,z1:zb,hz,t,c:'#E5DFD3',label:(t>.5?'Wall 9" brick':'Wall 4½" brick')});b.faces=faceColors(b,lv,hz,line,t);add(b)};
+    let cur=a0;
+    for(const o of ops){
+      const c=hz?o.x:o.y,s=c-o.w/2,e=c+o.w/2,hd=z0+o.sill+o.h;
+      piece(cur,s,z0,z1,'wall');if(o.sill>0)piece(s,e,z0,z0+o.sill,'sill');piece(s,e,hd,z1,'lintel');
+      const fill={D:'door',S:'glass',W:'glass',V:'glass',G:'grill'}[o.t];
+      if(fill){const sp=DW[o.id]||['',''];add(Object.assign(span(s,e,.12),{k:fill,g:lv,lv,z0:z0+o.sill,z1:hd,c:o.t==='D'?(DOORC[o.id]||'#C8A27A'):o.t==='G'?'#333':'#9CC0D6',op:o.t==='D'?1:o.t==='G'?.55:.4,label:`${o.id} · ${sp[0]} · ${ft(o.w)} × ${ft(o.h)} · ${sp[1]}`}))}
+      cur=e;
+    }
+    piece(cur,a1,z0,z1,'wall');
+  }
+  const rail=(lv,x0,y0,x1,y1)=>{const z=LVZ[lv];add({k:'lowwall',g:lv,lv,x0,y0,x1,y1,z0:z,z1:z+1,c:EXT[1],label:'Balcony: 1\' wall + glass railing'});
+    add({k:'rail',g:lv,lv,x0,y0,x1,y1,z0:z+1,z1:z+3.2,c:'#9DB7C6',op:.35,label:'10 mm toughened glass railing'});add({k:'rail',g:lv,lv,x0,y0,x1,y1,z0:z+3.2,z1:z+3.35,c:'#2B2B2B',label:'MS handrail, black'})};
+  rail('ff',.8,.6,24.6,.9);rail('ff',.8,.6,1.1,54);rail('ff',.8,53.7,20.2,54);
+  for(let x=20.6;x<39.2;x+=1)add({k:'fin',g:'ff',lv:'ff',x0:x,x1:x+.25,y0:53.55,y1:54,z0:11.5,z1:25,c:'#8C5A33',label:'Front fins · teak-look HPL / aluminium louvers (hide the bath stacks)'});
+  const par=(x0,y0,x1,y1)=>add({k:'parapet',g:'roof',lv:'roof',x0,y0,x1,y1,z0:21.5,z1:25,c:'#E3DACA',label:'Parapet 4½", 3\'6" high'});
+  par(.8,.6,24.6,.975);par(.8,.6,1.175,54);par(.8,53.625,39.55,54);par(39.175,7.5,39.55,54);
+  const flight=(g,xa,xb,ya,yb,za,zb)=>{const n=10,r=(zb-za)/n,tr=(xb-xa)/(n-1);for(let i=0;i<n-1;i++){const top=za+(i+1)*r,p=xa+i*tr,q=p+tr;
+    add({k:'step',g,lv:g,x0:Math.min(p,q),x1:Math.max(p,q),y0:ya,y1:yb,z0:Math.max(za,top-1.2),z1:top,c:floorOf('stair',scheme)[1],label:'Stair · granite treads 10", risers 6"'})}};
+  const land=(g,z)=>add({k:'landing',g,lv:g,x0:34,x1:38.83,y0:.97,y1:7.13,z0:z-.5,z1:z,c:floorOf('stair',scheme)[1],label:'Mid landing'});
+  flight('stilt',26.5,34,.97,3.85,1.5,6.5);land('stilt',6.5);flight('stilt',34,26.5,4.25,7.13,6.5,11.5);
+  flight('ff',26.5,34,.97,3.85,11.5,16.5);land('ff',16.5);flight('ff',34,26.5,4.25,7.13,16.5,21.5);
+  for(const [lv,x0,y0,x1,y1,za,zb,c,label] of FURN)add({k:'furn',g:'furn',lv,x0,y0,x1,y1,z0:LVZ[lv]+za,z1:LVZ[lv]+zb,c,label});
+  for(const [lv,t,x0,y0,x1,y1,za,zb,label] of FIX)add({k:'fx',ft:t,g:'furn',lv,x0,y0,x1,y1,z0:LVZ[lv]+za,z1:LVZ[lv]+zb,c:FXC[t],op:t==='SH'?.55:1,label});
+  for(const [x0,y0,x1,y1,zt,label] of TANKS)add({k:'tank',g:'roof',lv:'roof',x0,y0,x1,y1,z0:31,z1:zt,c:'#2c2f33',label});
+  if(!opt.cut)return B;
+  const cz=LVZ.ff+4.2;
+  return B.filter(b=>b.g!=='roof').map(b=>(b.g==='ff'&&b.z1>cz&&!['floor','slab','step','landing'].includes(b.k))?(b.z0>=cz?null:{...b,z1:cz}):b).filter(Boolean);
+}
+
+/* ================================================================ PLANS (SVG, feet units) */
+const T=(x,y,s,txt,a='')=>`<text x="${x}" y="${y}" font-size="${s}" ${a}>${esc(txt)}</text>`;
+function symbol(p){
+  const c=CAT[p.cat][0],x=p.x,y=p.y,lab=(k,col='#fff')=>`<text x="${x}" y="${y+.17}" font-size=".42" text-anchor="middle" fill="${col}" font-weight="600">${k}</text>`;
+  switch(p.t){
+    case 'L':return `<g><circle cx="${x}" cy="${y}" r=".45" fill="#fff" stroke="${c}" stroke-width=".09"/><path d="M${x-.32} ${y-.32}L${x+.32} ${y+.32}M${x+.32} ${y-.32}L${x-.32} ${y+.32}" stroke="${c}" stroke-width=".07"/></g>`;
+    case 'WL':return `<circle cx="${x}" cy="${y}" r=".33" fill="${c}"/>`;
+    case 'F':return `<g><circle cx="${x}" cy="${y}" r=".7" fill="#fff" stroke="${c}" stroke-width=".08"/>${[0,120,240].map(a=>{const r=a*Math.PI/180;return `<path d="M${x} ${y}L${x+.62*Math.cos(r)} ${y+.62*Math.sin(r)}" stroke="${c}" stroke-width=".14"/>`}).join('')}</g>`;
+    case 'SB':return `<rect x="${x-.45}" y="${y-.25}" width=".9" height=".5" fill="#fff" stroke="#222" stroke-width=".08"/>`;
+    case 'DB':return `<g><rect x="${x-.8}" y="${y-.4}" width="1.6" height=".8" fill="#111"/>${lab('DB')}</g>`;
+    case 'EP':return `<g stroke="#6b4f2a" stroke-width=".1"><path d="M${x} ${y-.5}V${y}M${x-.45} ${y}H${x+.45}M${x-.3} ${y+.18}H${x+.3}M${x-.15} ${y+.36}H${x+.15}"/></g>`;
+    case 'S6':case 'RO':case 'TV':case 'BELL':return `<g><rect x="${x-.34}" y="${y-.25}" width=".68" height=".5" rx=".1" fill="${c}"/>${p.t==='S6'?'':lab(p.t==='RO'?'R':p.t==='TV'?'T':'B')}</g>`;
+    case 'DT':case 'CC':return `<g><path d="M${x} ${y-.45}L${x+.45} ${y+.35}L${x-.45} ${y+.35}Z" fill="${c}"/></g>`;
+    default:return `<g><rect x="${x-.5}" y="${y-.3}" width="1" height=".6" rx=".1" fill="${c}"/>${lab(p.t==='S16'?'16':p.t==='GY'?'G':p.t)}</g>`;
+  }
+}
+function pipesOn(lv){
+  const lo={stilt:-1,ff:11,roof:21}[lv],hi={stilt:11,ff:21,roof:99}[lv];let s='',marks='';
+  for(const p of PIPES){const [col,,w]=PIPE[p.t];
+    for(let i=0;i<p.pts.length-1;i++){const a=p.pts[i],b=p.pts[i+1];
+      if(Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<.01){const zl=Math.min(a[2],b[2]),zh=Math.max(a[2],b[2]);if(zh>lo+.3&&zl<hi-.3&&Math.abs(zh-zl)>1)marks+=`<circle cx="${a[0]}" cy="${a[1]}" r="${Math.max(.22,w*1.4)}" fill="${col}" stroke="#fff" stroke-width=".05"><title>${esc(p.label)}</title></circle>`;continue}
+      const z=(a[2]+b[2])/2;if(z<lo||z>=hi)continue;
+      const dash=z<1.5?' stroke-dasharray=".9 .35"':(lv==='ff'&&z>19)?' stroke-dasharray=".5 .25"':'';
+      s+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${col}" stroke-width="${Math.max(.08,w*.9)}" fill="none" stroke-linecap="round"${dash}><title>${esc(p.label)}</title></path>`}}
+  if(lv==='stilt')s+=CHAMBERS.map(([x,y])=>`<rect x="${x-.75}" y="${y-.75}" width="1.5" height="1.5" fill="#fff" stroke="#5B3A1E" stroke-width=".1"><title>Inspection chamber 1'6"×1'6"</title></rect>`).join('');
+  if(lv!=='stilt')s+=Object.entries(STK).map(([id,[x,y]])=>T(x+.45,y-.4,.5,id,'fill="#5B3A1E" font-weight="600"')).join('');
+  return s+marks;
+}
+function planSVG(lv,o={}){
+  const B=BOXES.filter(b=>b.lv===lv||(lv==='stilt'&&b.lv==='site'&&b.k!=='ground'&&b.k!=='road'));
+  const s=[];
+  s.push(`<rect x="-5" y="-5" width="54" height="66" fill="#fff"/>`);
+  s.push(`<rect x="0" y="55" width="40" height="3" fill="#e9e9e9"/>`+T(20,56.95,.9,'ROAD (WEST)','text-anchor="middle" fill="#666" letter-spacing=".2"'));
+  for(const r of ROOMS){if(r.lv!==lv)continue;const f=floorOf(r.kind,SCHEME)[1];
+    s.push(`<rect x="${r.x0}" y="${r.y0}" width="${r.x1-r.x0}" height="${r.y1-r.y0}" fill="${o.finish?f:o.tint?f:'#fff'}" fill-opacity="${o.finish?1:o.tint?.28:1}"/>`)}
+  if(lv==='stilt')s.push(`<rect x=".8" y=".6" width="38.75" height="53.4" fill="none" stroke="#999" stroke-width=".08" stroke-dasharray=".6 .3"/>`+T(1.2,-.35,.5,'grey dashes: first-floor slab above','fill="#888"'));
+  s.push(`<rect x="0" y="0" width="40" height="55" fill="none" stroke="#7a8a8a" stroke-width=".08" stroke-dasharray="1 .4"/>`);
+  const showF=o.furn!==false;
+  for(const b of B){
+    const R=`x="${b.x0}" y="${b.y0}" width="${(b.x1-b.x0).toFixed(3)}" height="${(b.y1-b.y0).toFixed(3)}"`;
+    if(b.k==='wall')s.push(`<rect ${R} fill="#262626"/>`);
+    else if(b.k==='cwall')s.push(`<rect ${R} fill="#8b8b8b"/>`);
+    else if(b.k==='parapet'||b.k==='lowwall')s.push(`<rect ${R} fill="#666"/>`);
+    else if(b.k==='col')s.push(`<rect ${R} fill="#b03a2e"/>`);
+    else if(b.k==='beam'&&o.struct)s.push(`<rect ${R} fill="none" stroke="#b03a2e" stroke-width=".05" stroke-dasharray=".4 .2"/>`);
+    else if(b.k==='fin')s.push(`<rect ${R} fill="#8C5A33"/>`);
+    else if(b.k==='gate')s.push(`<rect ${R} fill="none" stroke="#333" stroke-width=".1" stroke-dasharray=".5 .25"/>`);
+    else if(b.k==='step'||b.k==='landing')s.push(`<rect ${R} fill="#f2ede6" stroke="#8a7a6a" stroke-width=".05"/>`);
+    else if(b.k==='tank')s.push(`<ellipse cx="${(b.x0+b.x1)/2}" cy="${(b.y0+b.y1)/2}" rx="${(b.x1-b.x0)/2}" ry="${(b.y1-b.y0)/2}" fill="#2c2f33" fill-opacity=".85"/>`+T((b.x0+b.x1)/2,(b.y0+b.y1)/2+.2,.5,b.label.split(' · ').slice(0,2).join(' '),'text-anchor="middle" fill="#fff"'));
+    else if((b.k==='furn'||b.k==='fx')&&showF){
+      const op=o.elec||o.plumb?.22:.55,fade=o.elec||o.plumb,high=b.z0-LVZ[b.lv]>3;
+      if(high){s.push(`<rect ${R} fill="none" stroke="#888" stroke-width=".05" stroke-dasharray=".25 .15"><title>${esc(b.label)} (overhead)</title></rect>`);continue}
+      s.push(`<rect ${R} fill="${b.c}" fill-opacity="${b.ft==='SH'?.25:op}" stroke="${fade?'#bbb':'#555'}" stroke-width=".04" ${b.ft==='SH'?'stroke-dasharray=".3 .15"':''}><title>${esc(b.label)}</title></rect>`);
+      const w=b.x1-b.x0,h=b.y1-b.y0;
+      if((!fade||['SUMP','SEP','PIT'].includes(b.ft))&&b.ft!=='SH'&&b.ft!=='DUCT'&&b.z0-LVZ[b.lv]<.5&&Math.max(w,h)>2.2){const short=b.label.replace(/\s*\(.*?\)/g,'').split(/[,·]/)[0];const sz=Math.min(.48,Math.max(w,h)/short.length*1.6);
+        s.push(T((b.x0+b.x1)/2,(b.y0+b.y1)/2+sz*.35,sz,short,`text-anchor="middle" fill="#333" ${h>w*1.4?`transform="rotate(-90 ${(b.x0+b.x1)/2} ${(b.y0+b.y1)/2})"`:''} paint-order="stroke" stroke="#fff" stroke-width=".12"`))}}
+  }
+  // openings
+  for(const p of OPENS){if(p.lv!==lv)continue;
+    const hz=WALLS.some(w=>w[0]===lv&&w[2]===w[4]&&Math.abs(w[2]-p.y)<.05&&p.x>Math.min(w[1],w[3])&&p.x<Math.max(w[1],w[3]));
+    const t=.75,s0=(hz?p.x:p.y)-p.w/2,s1=s0+p.w,L=hz?p.y:p.x;
+    const seg=(a,b,c,d,st)=>`<path d="M${a} ${b}L${c} ${d}" ${st}/>`;
+    if(p.t==='D'){const sw=p.sw;
+      s.push(hz?seg(s0,L,s0,L+sw*p.w,'stroke="#333" stroke-width=".08"')+`<path d="M${s1} ${L}A${p.w} ${p.w} 0 0 ${sw>0?1:0} ${s0} ${L+sw*p.w}" fill="none" stroke="#777" stroke-width=".04"/>`
+               :seg(L,s0,L+sw*p.w,s0,'stroke="#333" stroke-width=".08"')+`<path d="M${L} ${s1}A${p.w} ${p.w} 0 0 ${sw>0?0:1} ${L+sw*p.w} ${s0}" fill="none" stroke="#777" stroke-width=".04"/>`)}
+    else if(p.t==='S'){const m=(s0+s1)/2;s.push(hz?seg(s0,L-.1,m+.3,L-.1,'stroke="#2a6f97" stroke-width=".09"')+seg(m-.3,L+.1,s1,L+.1,'stroke="#2a6f97" stroke-width=".09"')
+               :seg(L-.1,s0,L-.1,m+.3,'stroke="#2a6f97" stroke-width=".09"')+seg(L+.1,m-.3,L+.1,s1,'stroke="#2a6f97" stroke-width=".09"'))}
+    else if(p.t!=='O'){const col=p.t==='G'?'#333':'#2a6f97',da=p.t==='G'?'stroke-dasharray=".2 .12"':'';
+      s.push([-t/2,0,t/2].map(d=>hz?seg(s0,L+d,s1,L+d,`stroke="${col}" stroke-width=".05" ${da}`):seg(L+d,s0,L+d,s1,`stroke="${col}" stroke-width=".05" ${da}`)).join(''))}
+    if(p.t!=='O'){const tx=hz?(s0+s1)/2:L+(L>20?-1.1:1.1),ty=hz?L+(p.t==='D'?-.55:(L>27?-.55:1.05)):(s0+s1)/2;s.push(T(tx,ty,.44,p.id,'text-anchor="middle" fill="#2a6f97" font-weight="600"'))}
+  }
+  // stairs arrows + section lines
+  if(lv!=='roof'){s.push(`<path d="M27 2.4H33.2M33.2 2.4l-.5-.3M33.2 2.4l-.5.3" stroke="#555" stroke-width=".07" fill="none"/>`+T(29.6,2.0,.5,'UP','fill="#555"'))}
+  if(lv==='ff'&&o.sections){s.push(`<g stroke="#c0392b" stroke-width=".08" stroke-dasharray="1 .3 .2 .3" fill="none"><path d="M30 -2.2V57"/><path d="M-2.2 32.5H42.2"/></g>`+
+    T(30.3,-2.4,.7,'A','fill="#c0392b" font-weight="700"')+T(30.3,57.8,.7,'A','fill="#c0392b" font-weight="700"')+T(-3.2,32.8,.7,'B','fill="#c0392b" font-weight="700"')+T(42.5,32.8,.7,'B','fill="#c0392b" font-weight="700"'))}
+  // room labels
+  for(const r of ROOMS){if(r.lv!==lv||r.id==='fins')continue;const [cx,cy]=r.lab||[(r.x0+r.x1)/2,(r.y0+r.y1)/2];const w=r.x1-r.x0,k=Math.min(1,Math.max(.62,w/7));
+    s.push(T(cx,cy,.72*k,r.name,'text-anchor="middle" font-weight="700" fill="#1d1b18" paint-order="stroke" stroke="#fff" stroke-width=".16"'));
+    if(r.dims)s.push(T(cx,cy+.75*k,.5*k,r.dims,'text-anchor="middle" fill="#555" paint-order="stroke" stroke="#fff" stroke-width=".14"'));
+    if(o.finish&&!['parking','terrace'].includes(r.kind))s.push(T(cx,cy+1.4*k,.42*k,floorOf(r.kind,SCHEME)[0],'text-anchor="middle" fill="#333" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width=".14"'))}
+  if(lv==='stilt'){const GX=[5.8,20.3,34.6],GY=[7.6,15.8,24.0,36.8,51.7];
+    GX.forEach((x,i)=>s.push(`<circle cx="${x}" cy="-2.6" r=".7" fill="#fff" stroke="#b03a2e" stroke-width=".07"/>`+T(x,-2.35,.7,'ABC'[i],'text-anchor="middle" fill="#b03a2e"')));
+    GY.forEach((y,i)=>s.push(`<circle cx="-2.6" cy="${y}" r=".7" fill="#fff" stroke="#b03a2e" stroke-width=".07"/>`+T(-2.6,y+.25,.7,i+1,'text-anchor="middle" fill="#b03a2e"')))}
+  if(o.elec)s.push(elecLayer(lv));
+  if(o.plumb)s.push(pipesOn(lv));
+  // dims, compass, title
+  s.push(`<g stroke="#555" stroke-width=".05"><path d="M0 -1.2H40M0 -1.6V-.8M40 -1.6V-.8"/><path d="M-1.2 0V55M-1.6 0H-.8M-1.6 55H-.8"/></g>`+T(20,-1.45,.6,"40' plot (north ← → south)",'text-anchor="middle" fill="#444"')+`<text font-size=".6" fill="#444" text-anchor="middle" transform="translate(-1.45 27.5) rotate(-90)">55' plot (east ↑ ↓ west / road)</text>`);
+  s.push(`<g transform="translate(45 2.6)"><circle r="1.5" fill="#fff" stroke="#333" stroke-width=".06"/><path d="M-1.3 0L.5 -.55L.15 0L.5 .55Z" fill="#333"/>${T(-2.35,.25,.8,'N','font-weight="700"')}</g>`);
+  s.push(T(41,6.5,.62,LVNAME[lv],'font-weight="700"')+T(41,7.3,.45,{stilt:'Floor +1\'6"',ff:'Floor +11\'6"',roof:'Terrace +21\'6"'}[lv],'fill="#666"'));
+  return `<svg viewBox="-5 -5 54 64" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, system-ui, sans-serif">${s.join('')}</svg>`;
+}
+let WIRES=wiring();
+function elecLayer(lv){
+  let s='';
+  for(const w of WIRES.out){if(w.lv!==lv||!w.b&&!w.home)continue;const a=w.a,b=w.home||w.b;const col=CAT[w.cat][0];
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,k=Math.min(2.2,L*.18);
+    s+=`<path d="M${b.x} ${b.y}Q${mx-dy/L*k} ${my+dx/L*k} ${a.x} ${a.y}" fill="none" stroke="${col}" stroke-width=".06" stroke-opacity=".85"/>`}
+  for(const h of WIRES.homes){if(h.s.lv!==lv)continue;const d=h.cross?RISER:h.d;s+=`<path d="M${h.s.x} ${h.s.y}H${d.x}V${d.y}" fill="none" stroke="#111" stroke-width=".07" stroke-dasharray=".6 .2 .1 .2"><title>Switch board → ${h.cross?'common riser':h.d.label}</title></path>`}
+  if(lv==='stilt'){const d=WIRES.dbs.find(d=>d.lv==='stilt');s+=`<path d="M${d.x} ${d.y}H${RISER.x}V${RISER.y}" fill="none" stroke="#111" stroke-width=".1" stroke-dasharray=".6 .2 .1 .2"/>`}
+  s+=`<circle cx="${RISER.x}" cy="${RISER.y}" r=".45" fill="#fff" stroke="#111" stroke-width=".08"/>`+T(RISER.x-.2,RISER.y+1.3,.45,'common riser','fill="#111"');
+  for(const p of PTS)if(p.lv===lv)s+=`<g>${symbol(p)}<title>${esc(p.label+(p.room?' · '+p.room.name:''))}</title></g>`;
+  return s;
+}
+
+/* ================================================================ ELEVATIONS & SECTIONS */
+const VIEWS={
+  W:{t:'Front elevation · west (from the road)',w:40,h:b=>[b.x0,b.x1],key:b=>b.y1,face:'py'},
+  E:{t:'Rear elevation · east',w:40,h:b=>[40-b.x1,40-b.x0],key:b=>-b.y0,face:'ny'},
+  N:{t:'Side elevation · north',w:55,h:b=>[b.y0,b.y1],key:b=>-b.x0,face:'nx'},
+  S:{t:'Side elevation · south (2½" from the compound wall)',w:55,h:b=>[55-b.y1,55-b.y0],key:b=>b.x1,face:'px'},
+  A:{t:'Section A–A · cut 30\' from the north edge, looking north',w:55,h:b=>[55-b.y1,55-b.y0],key:b=>b.x1,face:'px',cut:b=>b.x0<30,clip:b=>({...b,x1:Math.min(b.x1,30)}),isCut:b=>b.x1>30},
+  B:{t:'Section B–B · through the bedrooms, looking east',w:40,h:b=>[b.x0,b.x1],key:b=>b.y1,face:'py',cut:b=>b.y0<32.5,clip:b=>({...b,y1:Math.min(b.y1,32.5)}),isCut:b=>b.y1>32.5},
+};
+const STRUCT=['wall','sill','lintel','slab','col','beam','parapet','lowwall','step','landing','base','cwall'];
+function elevSVG(id){
+  const V=VIEWS[id],TOP=37,s=[];
+  let list=BOXES.filter(b=>!['floor','ground','cwall','gate'].includes(b.k));
+  if(V.cut)list=list.filter(V.cut).map(b=>{const c=V.clip(b);c._cut=V.isCut(b);return c});
+  list.sort((a,b)=>V.key(a)-V.key(b));
+  s.push(`<rect x="-4" y="${-TOP-1}" width="${V.w+15}" height="${TOP+6}" fill="#fff"/>`);
+  for(const b of list){const [h0,h1]=V.h(b);if(h1<-4||h0>V.w+4)continue;
+    const cut=b._cut&&STRUCT.includes(b.k);const fill=cut?'#3a3632':(b.faces&&b.faces[V.face])||b.c;
+    s.push(`<rect x="${h0.toFixed(3)}" y="${(-b.z1).toFixed(3)}" width="${(h1-h0).toFixed(3)}" height="${(b.z1-b.z0).toFixed(3)}" fill="${fill}" fill-opacity="${b.op??1}" stroke="${cut?'#000':'#4a4a4a'}" stroke-width="${cut?.06:.025}"><title>${esc(b.label||'')}</title></rect>`)}
+  s.push(`<path d="M-4 0H${V.w+4}" stroke="#333" stroke-width=".08"/>`);
+  const LV=[[0,'Road ±0'],[1.5,'Stilt floor +1\'6"'],[11.5,'First floor +11\'6"'],[21.5,'Terrace +21\'6"'],[25,'Parapet top +25\''],[31,'Headroom roof +31\''],[35.6,'Tank top ≈ +35\'6"']];
+  for(const [z,l] of LV)s.push(`<path d="M${V.w+.6} ${-z}H${V.w+2}" stroke="#c0392b" stroke-width=".06"/><path d="M${V.w+.6} ${-z}l.35 -.35h-.7z" fill="#c0392b"/>`+T(V.w+2.3,-z+(z===0?.8:z===1.5?-.15:.2),.62,l,'fill="#333"'));
+  s.push(T(0,-TOP+.2,.95,V.t,'font-weight="700"'));
+  return `<figure class="fig"><svg viewBox="-4 ${-TOP-1} ${V.w+15} ${TOP+6}" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, system-ui, sans-serif">${s.join('')}</svg><figcaption>${esc(V.t)}</figcaption><button class="big" title="Full screen">▢</button></figure>`;
+}
+
+/* ================================================================ TABLES & RENDER */
+let BOXES=buildBoxes(SCHEME);
+const plan={lv:'ff',l:{finish:false,furn:true,elec:false,plumb:false,sections:true}};
+const fig=(svg,cap)=>`${svg}<figcaption>${esc(cap)}</figcaption><button class="big" title="Full screen">▢</button>`;
+function renderPlan(){
+  $('#planfig').innerHTML=fig(planSVG(plan.lv,{...plan.l,tint:!plan.l.finish,struct:plan.lv==='stilt'}),`${LVNAME[plan.lv]} · scale: the plot is 40' × 55'`);
+}
+function renderFinishes(){
+  $('#finfig').innerHTML=fig(planSVG('ff',{finish:true,furn:false}),'First floor, floor finishes, scheme '+SCHEME);
+  const dado={bath:"Wall tiles to 7' (ceiling above)",kitchen:"2' tiles above the platform (subway white or matt)",utility:"4' tiles"};
+  const ceil={living:'Gypsum false ceiling with cove light (9\'), white',bed:'Putty + white emulsion; cove optional',bath:'Grid / PVC false ceiling at 7\'6" (hides pipes)',kitchen:'Putty + washable white',pooja:'White, small cove',utility:'White',balcony:'Exterior white'};
+  const rows=ROOMS.filter(r=>r.lv!=='roof'&&!['fins','stairS'].includes(r.id)).map(r=>{const f=floorOf(r.kind,SCHEME),p=paintOf(r);
+    return `<tr><td><b>${esc(r.name)}</b><span class="tag">${r.unit}</span><div class="note">${esc(r.te)} ${esc(r.dims)}</div></td><td><span class="sw" style="background:${f[1]}"></span>${esc(f[0])}<div class="note">${r.kind==='bath'||r.kind==='parking'?'':'Skirting 4", same tile'}</div></td><td><span class="sw" style="background:${p[1]}"></span>${esc(p[0])}${r.id==='liv'?'<div class="note"><span class="sw" style="background:#C2714F"></span>Feature wall behind TV: terracotta</div>':''}</td><td>${esc(dado[r.kind]||'')}</td><td>${esc(ceil[r.kind]||'')}</td></tr>`}).join('');
+  $('#fintbl').innerHTML=`<table><tr><th>Room</th><th>Floor</th><th>Walls</th><th>Dado</th><th>Ceiling</th></tr>${rows}</table>`;
+  const mats=new Map();
+  for(const s of ['A','B'])for(const [k,[n,c]] of Object.entries(FLOOR[s]))if(!mats.has(n))mats.set(n,[c,`Floor · ${s==='A'?'scheme A':'scheme B'} · ${k}`]);
+  for(const [n,c] of [...Object.values(PAINT_K),...Object.values(PAINT_ID),EXT])if(!mats.has(n))mats.set(n,[c,'Wall paint']);
+  [['Terracotta feature wall','#C2714F','Living room TV wall'],['Black galaxy granite','#1F1E1D','Kitchen platforms, 18–20 mm, polished'],['Matt sage + white shutters','#7F9A86','Modular kitchen (acrylic / laminate)'],
+   ['Teak, PU polish','#6B4423','Main door, pooja door'],['Light oak laminate','#C8A27A','Bedroom doors'],['Walnut laminate','#8A6E55','Wardrobes, dresser, side tables'],['Warm grey bands','#8B857D','Slab edges, parapet coping (exterior)'],
+   ['Grey granite cladding','#6D6A66','Stilt columns (flamed, 18 mm)'],['Teak-look fins','#8C5A33','Front elevation: HPL or aluminium wood finish'],['Black MS + clear glass','#2B2B2B','Balcony railings, gate'],['UPVC white','#F4F4F2','Window and sliding-door frames']]
+   .forEach(([n,c,w])=>mats.set(n,[c,w]));
+  $('#swatches').innerHTML=[...mats].map(([n,[c,w]])=>`<div class="swc"><div style="background:${c}"></div><p><b>${esc(n)}</b>${esc(w)} · <span style="font-family:var(--mono)">${c}</span></p></div>`).join('');
+}
+function renderElectrical(){
+  $('#eleclegend').innerHTML=Object.entries(CAT).filter(([k])=>!['sb','db','ep'].includes(k)).map(([,[c,l]])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')+`<span><i class="dash" style="color:#111;background:#111"></i>Board → DB home run</span>`+
+    `<span>◯✕ light · ◯ fan · ▬ socket · 16 power · AC · G geyser · ▲ data / CCTV · ▭ switch board · ■ DB</span>`;
+  $('#elecff').innerHTML=fig(planSVG('ff',{elec:true}),'First floor, electrical layout');
+  $('#elecstilt').innerHTML=fig(planSVG('stilt',{elec:true,furn:true}),'Stilt, electrical layout (meters, DB-C, pump, EV, CCTV)');
+  const types=['L','WL','F','EX','S6','S16','AC','GY','CH','TV','DT','RO','BELL','CC','EV','MO'];
+  const by=new Map();for(const p of PTS){if(['SB','DB','EP'].includes(p.t))continue;const key=p.room?`${p.room.unit==='Common'?'Common':p.room.unit} · ${p.room.name}`:'Outside';if(!by.has(key))by.set(key,{});by.get(key)[p.t]=(by.get(key)[p.t]||0)+1}
+  const tot={};let all=0;
+  const rows=[...by].map(([k,c])=>`<tr><td>${esc(k)}</td>${types.map(t=>{tot[t]=(tot[t]||0)+(c[t]||0);all+=c[t]||0;return `<td class="n">${c[t]||''}</td>`}).join('')}<td class="n"><b>${Object.values(c).reduce((a,b)=>a+b,0)}</b></td></tr>`).join('');
+  $('#eleccount').innerHTML=`<table><tr><th>Room</th>${types.map(t=>`<th class="n" title="${PT[t][0]}">${t}</th>`).join('')}<th class="n">Total</th></tr>${rows}<tr><th>Total</th>${types.map(t=>`<th class="n">${tot[t]||''}</th>`).join('')}<th class="n">${all}</th></tr></table>`;
+  const sb=PTS.filter(p=>p.t==='SB').length;
+  $('#elecnote').innerHTML=`${all} points + ${sb} switch boards (the estimate assumed about 125 points and 41 boards). Codes: ${types.map(t=>`<b>${t}</b> ${PT[t][0].toLowerCase()}`).join(' · ')}.`;
+  const C=[['DB-A · our flat','A1','Lights: living, dining, kitchen, balcony','6 A','1.5'],['','A2','Lights: bedrooms, baths, pooja','6 A','1.5'],['','A3','Fans (on inverter)','6 A','1.5'],['','A4','Sockets: living, dining, pooja','10 A','2.5'],['','A5','Sockets: bedrooms','10 A','2.5'],
+   ['','A6','Kitchen power: mixer, microwave, RO, fridge, chimney','20 A','4'],['','A7','Utility: washing machine + common bath geyser','16 A','4'],['','A8','Geysers: bath 1, bath 2','20 A','4'],['','A9','AC living','16 A','4'],['','A10','AC bedroom 1','16 A','4'],['','A11','AC bedroom 2','16 A','4'],['','A12','Spare (solar / future)','—','—'],
+   ['DB-B · rented flat','B1','Lights','6 A','1.5'],['','B2','Fans','6 A','1.5'],['','B3','Sockets','10 A','2.5'],['','B4','Kitchen power','20 A','4'],['','B5','Geyser + washing machine','20 A','4'],['','B6','AC living (provision)','16 A','4'],['','B7','AC bedroom','16 A','4'],['','B8','Spare','—','—'],
+   ['DB-C · common','C1','Stilt, stair, corridor lights','6 A','1.5'],['','C2','Gate, terrace lights, CCTV, video door phone','6 A','1.5'],['','C3','Pump 1 HP with starter (D-curve)','16 A','2.5'],['','C4','EV charger 7 kW','32 A','6'],['','C5','Stilt sockets','16 A','2.5'],['','C6','Spare (solar inverter)','—','—']];
+  $('#circuits').innerHTML=`<table><tr><th>DB</th><th>Circuit</th><th>Feeds</th><th>MCB</th><th>Wire sq mm</th></tr>${C.map(r=>`<tr>${r.map((c,i)=>`<td${i>2?' class="n"':''}>${i===0&&c?'<b>'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('')}</table><p class="note">Each DB: 63 A isolator + 40 A 30 mA RCCB. Meter → DB in 6 sq mm (10 sq mm if three-phase). Two earth pits near the meters. Lights and fans of both flats on a separate inverter circuit.</p>`;
+}
+function renderPlumbing(){
+  $('#plumblegend').innerHTML=Object.values(PIPE).map(([c,l])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')+'<span>● vertical pipe / stack · ▢ inspection chamber · dashed = underground or at ceiling</span>';
+  $('#plumbff').innerHTML=fig(planSVG('ff',{plumb:true}),'First floor: supply at ceiling, drains in the floor');
+  $('#plumbstilt').innerHTML=fig(planSVG('stilt',{plumb:true}),'Stilt: sump, pump main, underground drains, septic, rain pit');
+  $('#plumbroof').innerHTML=fig(planSVG('roof',{plumb:true}),'Terrace: overhead tanks, down-takes, vents, rain outlets');
+  const wet=[['Bath 1 (ours)','EWC + health faucet, basin, shower mixer with overhead shower, 15 L geyser, floor trap, exhaust'],['Common bath (ours)','EWC, basin, shower mixer, 15 L geyser, floor trap, exhaust'],['Bath 2 (ours)','EWC, basin, shower mixer, 15 L geyser, floor trap, exhaust'],
+   ['Kitchen (ours)','SS sink with pull-out tap, RO purifier tap, dishwasher provision'],['Utility (ours)','Washing machine inlet + drain, wash sink, floor trap'],['1BHK bath','EWC, basin, shower mixer, 15 L geyser, floor trap, exhaust'],['1BHK kitchen + utility','Sink, RO point, washing machine inlet + drain'],
+   ['Stilt','Garden tap ×2, car-wash tap, pump with dry-run cut-off'],['Terrace','OHT 2,000 L + 1,000 L, garden tap, solar water heater provision']];
+  $('#fixtbl').innerHTML=`<table><tr><th>Area</th><th>Fixtures</th></tr>${wet.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>`;
+  const spec=[['Pump main (sump → OHTs)','1¼" HDPE / CPVC','1 HP monoblock pump, float switch in the OHT'],['Down-takes from OHTs','1" CPVC SDR 11','A separate gate valve for each flat'],['Branches','¾" CPVC','A concealed stop-cock (diverter) in each bath'],['To fixtures','½" CPVC, hot and cold','Hot water only from the geysers'],
+   ['Soil (WC)','4" (110 mm) PVC SWR','Separate soil stacks with 3" vent, 3\' above the roof'],['Waste (basin, floor trap, kitchen)','3" stack, 2" branches, PVC SWR','Floor traps with anti-cockroach covers'],['Underground','4"–6" PVC / stoneware','Chamber at every bend and junction, fall 1:60'],
+   ['Rainwater','4" PVC, 4 nos','Roof slope 1:100 to north and east outlets, khurrams with grating'],['Sunken bathroom slab ⚠','9" sunk, waterproofed, brick-bat filled','Otherwise the pipes hang below the stilt ceiling']];
+  $('#pipetbl').innerHTML=`<table><tr><th>Use</th><th>Pipe</th><th>Notes</th></tr>${spec.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table><p class="note">Brands to ask for: Astral, Ashirvad, Supreme or Finolex for pipes. Jaquar, Cera, Hindware or Parryware for fittings.</p>`;
+}
+function renderElevations(){$('#elevs').innerHTML=['W','E','N','S','A','B'].map(elevSVG).join('')}
+function renderSchedules(){
+  const agg=new Map();for(const o of OPENS){if(o.t==='O')continue;const k=o.id+'|'+o.w+'|'+o.h;const e=agg.get(k)||{o,n:0};e.n++;agg.set(k,e)}
+  $('#dwtbl').innerHTML=`<table><tr><th>Id</th><th>Where</th><th>Size</th><th class="n">Sill</th><th class="n">Nos</th><th>Material</th></tr>${[...agg.values()].map(({o,n})=>`<tr><td><b>${o.id}</b></td><td>${esc((DW[o.id]||[''])[0])}</td><td>${ft(o.w)} × ${ft(o.h)}</td><td class="n">${o.sill?ft(o.sill):'—'}</td><td class="n">${n}</td><td>${esc((DW[o.id]||['',''])[1])}</td></tr>`).join('')}</table>`;
+  const items=[...FURN.map(f=>({lv:f[0],x0:f[1],y0:f[2],x1:f[3],y1:f[4],h:f[6]-f[5],label:f[8]})),...FIX.map(f=>({lv:f[0],x0:f[2],y0:f[3],x1:f[4],y1:f[5],h:f[7]-f[6],label:f[8]}))];
+  $('#furntbl').innerHTML=`<table><tr><th>Room</th><th>Item</th><th>W × D × H</th></tr>${items.map(i=>{const r=roomAt((i.x0+i.x1)/2,(i.y0+i.y1)/2,i.lv);return `<tr><td>${esc(r?r.name+(r.unit!=='Common'?' · '+r.unit:''):LVNAME[i.lv])}</td><td>${esc(i.label)}</td><td>${ft(Math.max(i.x1-i.x0,i.y1-i.y0))} × ${ft(Math.min(i.x1-i.x0,i.y1-i.y0))} × ${i.h>.2?ft(i.h):'—'}</td></tr>`}).join('')}</table>`;
+}
+function renderConfirm(){
+  const c1=['The drawing shows <b>no bathroom for the 1BHK</b>. A 4\'×6\'4" bath is proposed between its lobby and balcony, with the stacks hidden behind the front fins.',
+   '<b>Entrances:</b> our main door opens from the east balcony (stair → balcony). The 1BHK main door opens from the 4\'4" north corridor, so tenants walk past our living-room windows. Use frosted glass or high sills on W1, or confirm another route.',
+   '<b>Our kitchen has no outside wall</b> (stair, pooja and utility around it). Window W4 opens into the stair well. The chimney and exhaust must be ducted through the utility to the south wall. The same applies to the 1BHK kitchen.',
+   '<b>Cantilevers:</b> the slab overhangs about 4\'7" on the south (utility, two baths and wardrobes sit on it), about 5\' on the north (corridor) and 6\'6" on the east (balcony). The structural engineer must design these, especially the wet areas.',
+   '<b>The south wall is only 2½" from the compound wall.</b> No pipes can run on that face, and it cannot be reached later. Plaster, waterproof and paint that face before building the compound wall there.',
+   '<b>Heights</b> assumed: stilt floor +1\'6", 10\' floor to floor, 8\' clear under the stilt beams (for SUVs), parapet 3\'6". These must match the permission drawing.',
+   '<b>Columns:</b> a 3 × 5 grid read off the sheet (15 columns, assumed 9"×15"). Sizes and footings come from the structural drawing.',
+   '<b>Bathrooms above the stilt:</b> decide on a 9" sunken slab, or accept pipe boxing under the stilt ceiling.',
+   '<b>Drainage:</b> check whether Vivekananda Colony has an underground drain (UGD). If it does, connect to it. If not, add a soak pit about 10 m from the bore.',
+   '<b>Parking is tandem:</b> car 1 cannot leave while car 2 is parked. The sump lid sits in the drive, so it needs a heavy-duty cover.',
+   '<b>Rainwater harvesting pit</b> is usually needed for building permission. Confirm its size with the architect.'];
+  const c2=['Three electricity meters (ours, rent, common). Ask TGNPDCL about a <b>three-phase supply for our flat</b>: 3 ACs, 2 geysers and an EV charger is a large load.',
+   'Lay conduits now for <b>solar PV</b> (terrace → DB), <b>EV charger</b>, <b>CCTV</b>, Wi-Fi access points and an inverter, even if the equipment comes later.',
+   'Separate overhead tanks, valves and (if possible) water meters for the two flats. The 1BHK line runs along the common corridor and never through our flat.',
+   'Fill bathroom floors with water for 48 hours (ponding test) before tiling. Use epoxy grout in wet areas.',
+   'Photograph every wall with pipes and conduits before plastering (the hidden-work photo record in the app).',
+   'Fit a pump with dry-run protection and an overhead-tank float switch, so the motor never runs dry or overflows the tank.',
+   'Granite cladding on the stilt columns facing the road, and wood-look fins on the front: low maintenance, and they hide the bath stacks.',
+   'Vastu check from the drawing: kitchen in the south-east ✓, sump and bore in the north-east ✓, septic in the north-west ✓, pooja on the east wall ✓.'];
+  $('#confirm1').innerHTML=c1.map(x=>`<li>⚠ ${x}</li>`).join('');$('#confirm2').innerHTML=c2.map(x=>`<li>${x}</li>`).join('');
+}
+function renderKpis(){
+  const pts=PTS.filter(p=>!['SB','DB','EP'].includes(p.t)).length,fx=FIX.filter(f=>['WC','WB','SH'].includes(f[1])).length;
+  $('#kpis').innerHTML=[["40' × 55'",'Plot, 2,200 sft, facing west'],['4,321.5 sft','Built-up (stilt + first + headroom)'],['2BHK + 1BHK','First floor: ours (east) + rent (west)'],['2 cars','Stilt parking (tandem) + bikes'],
+    [pts+' points','Electrical, 3 DBs, 3 meters'],[fx+' fixtures','Plumbing, 2 overhead tanks'],['Scheme '+SCHEME,'Floors: '+(SCHEME==='A'?'vitrified tiles':'marble')]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function renderAll(){BOXES=buildBoxes(SCHEME);renderKpis();renderPlan();renderFinishes();renderElectrical();renderPlumbing();renderElevations();renderSchedules();renderConfirm()}
+renderAll();
+
+$$('[data-lv]').forEach(b=>b.onclick=()=>{plan.lv=b.dataset.lv;$$('[data-lv]').forEach(x=>x.classList.toggle('on',x===b));renderPlan()});
+$$('[data-l]').forEach(c=>c.onchange=()=>{plan.l[c.dataset.l]=c.checked;renderPlan()});
+$$('.scheme').forEach(s=>s.onchange=()=>{SCHEME=s.value;$$('.scheme').forEach(x=>x.value=SCHEME);renderAll();window.dispatchEvent(new Event('scheme'))});
+document.addEventListener('click',e=>{const b=e.target.closest('.big');if(!b)return;const f=b.closest('.fig');document.fullscreenElement?document.exitFullscreen():f.requestFullscreen?.()});
+window.HOUSE={buildBoxes,PIPES,PIPE,PTS,CAT,wires:()=>WIRES,CEIL,RISER,get scheme(){return SCHEME}};
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const H=window.HOUSE,el=document.getElementById('view3d'),tip=document.getElementById('tip');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+el.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e6ebf0');
+const cam=new THREE.PerspectiveCamera(38,1,.5,900);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.target.set(20,9,28);ctl.maxPolarAngle=Math.PI*.495;
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a8c78,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(95,95,85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:1,far:320});sun.shadow.bias=-.0004;sun.target.position.set(20,0,27);scene.add(sun,sun.target);
+const V=([x,y,z])=>new THREE.Vector3(x,z,y);
+const mats=new Map();
+const mat=(c,op=1)=>{const k=c+op;if(!mats.has(k))mats.set(k,new THREE.MeshLambertMaterial({color:c,transparent:op<1,opacity:op,depthWrite:op>=.6}));return mats.get(k)};
+const UP=new THREE.Vector3(0,1,0);
+function rod(a,b,r,m,label){const A=V(a),B=V(b),d=new THREE.Vector3().subVectors(B,A),L=d.length();if(L<.01)return null;
+  const g=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,8),m);g.position.copy(A).addScaledVector(d,.5);g.quaternion.setFromUnitVectors(UP,d.normalize());g.userData.label=label;return g}
+let groups={};
+function build(){
+  if(groups.root){scene.remove(groups.root);groups.root.traverse(o=>o.geometry&&o.geometry.dispose())}
+  const root=new THREE.Group();groups={root};
+  for(const g of ['site','stilt','ff','roof','furn','elec','plumb']){groups[g]=new THREE.Group();root.add(groups[g])}
+  const cut=document.getElementById('cut').checked;
+  for(const b of H.buildBoxes(H.scheme,{cut})){
+    const w=b.x1-b.x0,d=b.y1-b.y0,h=b.z1-b.z0;if(w<=0||d<=0||h<=0)continue;
+    let m;
+    if(b.k==='tank'){m=new THREE.Mesh(new THREE.CylinderGeometry(w/2,w/2,h,28),mat(b.c));}
+    else{const geo=new THREE.BoxGeometry(w,h,d);const f=b.faces;
+      const M=f?[f.px||b.c,f.nx||b.c,b.c,b.c,f.py||b.c,f.ny||b.c].map(c=>mat(c,b.op??1)):mat(b.c,b.op??1);m=new THREE.Mesh(geo,M)}
+    m.position.set(b.x0+w/2,b.z0+h/2,b.y0+d/2);m.userData.label=b.label;
+    const solid=(b.op??1)>=.6;m.castShadow=solid&&b.k!=='ground'&&b.k!=='road';m.receiveShadow=true;
+    (groups[b.g]||groups.site).add(m);
+  }
+  const W=H.wires(),CE=H.CEIL;
+  for(const w of W.out){const a=w.a,b=w.home?{...w.home,z:CE[w.lv]}:w.b;if(!b)continue;const c=CE[w.lv],m=mat(H.CAT[w.cat][0]);
+    const path=[[a.x,a.y,a.z],[a.x,a.y,c],[b.x,b.y,c],[b.x,b.y,b.z]];for(let i=0;i<3;i++){const r=rod(path[i],path[i+1],.045,m,`${a.label} → ${w.home?'riser':'switch board'}`);r&&groups.elec.add(r)}}
+  for(const hm of W.homes){const s=hm.s,d=hm.cross?{...H.RISER,z:CE[s.lv]}:hm.d,c=CE[s.lv],m=mat('#1b1b1b');
+    const path=[[s.x,s.y,s.z],[s.x,s.y,c],[d.x,s.y,c],[d.x,d.y,c],[d.x,d.y,d.z]];for(let i=0;i<4;i++){const r=rod(path[i],path[i+1],.06,m,'Switch board → '+(hm.cross?'common riser':hm.d.label));r&&groups.elec.add(r)}}
+  {const d=W.dbs.find(x=>x.lv==='stilt'),m=mat('#1b1b1b');[[[d.x,d.y,d.z],[d.x,d.y,CE.stilt]],[[d.x,d.y,CE.stilt],[H.RISER.x,d.y,CE.stilt]],[[H.RISER.x,d.y,CE.stilt],[H.RISER.x,H.RISER.y,CE.stilt]],[[H.RISER.x,H.RISER.y,CE.stilt],[H.RISER.x,H.RISER.y,CE.roof]]].forEach(([a,b])=>{const r=rod(a,b,.09,m,'Common riser (DB-C → corridor, stair, terrace)');r&&groups.elec.add(r)})}
+  for(const p of H.PTS){const s=p.t==='DB'?new THREE.BoxGeometry(1.4,.9,.35):p.t==='SB'?new THREE.BoxGeometry(.8,.45,.25):new THREE.SphereGeometry(p.t==='F'?.45:.28,12,8);
+    const m=new THREE.Mesh(s,mat(p.t==='SB'||p.t==='DB'?'#111':H.CAT[p.cat][0]));m.position.copy(V([p.x,p.y,p.z]));m.userData.label=p.label+(p.room?' · '+p.room.name:'');groups.elec.add(m)}
+  for(const p of H.PIPES){const [c,,r]=H.PIPE[p.t],m=mat(c);for(let i=0;i<p.pts.length-1;i++){const g=rod(p.pts[i],p.pts[i+1],r,m,p.label);g&&groups.plumb.add(g)}}
+  scene.add(root);applyVis();
+}
+function applyVis(){document.querySelectorAll('[data-g]').forEach(c=>{const g=groups[c.dataset.g];if(g)g.visible=c.checked});
+  if(document.getElementById('cut').checked&&groups.roof)groups.roof.visible=false}
+const CAMS={iso:[[-38,62,96],[20,9,28]],front:[[20,20,118],[20,14,27]],back:[[20,26,-62],[20,14,27]],top:[[20.1,135,27.6],[20,0,27.5]]};
+function setCam(k){const [p,t]=CAMS[k];cam.position.set(...p);ctl.target.set(...t);ctl.update()}
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{setCam(b.dataset.cam);document.querySelectorAll('[data-cam]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-g]').forEach(c=>c.onchange=()=>{if(['elec','plumb'].includes(c.dataset.g)&&c.checked&&!document.getElementById('cut').checked){document.getElementById('cut').checked=true;build();return}applyVis()});
+document.getElementById('cut').onchange=build;
+window.addEventListener('scheme',build);
+function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(el);
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let last=0;
+renderer.domElement.addEventListener('pointermove',e=>{const now=performance.now();if(now-last<60)return;last=now;
+  const r=el.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
+  const vis=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
+  const hit=ray.intersectObjects(groups.root.children,true).find(h=>h.object.userData.label&&vis(h.object));
+  if(hit){tip.style.display='block';tip.textContent=hit.object.userData.label;tip.style.left=Math.min(e.clientX-r.left+14,r.width-370)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}else tip.style.display='none'});
+renderer.domElement.addEventListener('pointerleave',()=>tip.style.display='none');
+build();setCam('iso');resize();
+renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+</script>
+<script>setTimeout(()=>{if(!document.querySelector('#view3d canvas'))document.getElementById('err3d').style.display='flex'},6000)</script>
+</body>
+</html>

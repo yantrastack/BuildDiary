@@ -296,13 +296,13 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
     <div class="lbl">Contents</div>
     <a href="#overview">Overview</a>
     <a href="#features">Features</a>
-    <a href="#responsive" class="new">Phone + computer</a>
-    <a href="#extend" class="new">Built to extend + AI</a>
+    <a href="#responsive">Phone + computer</a>
+    <a href="#extend" class="new">How it's built + AI</a>
+    <a href="house-design.html" class="new">House design ↗</a>
     <a href="#telugu">Telugu &amp; uploads</a>
     <a href="#roles">Roles &amp; restrictions</a>
     <a href="#purchases">Purchases &amp; credit</a>
     <a href="#loan">Home loan</a>
-    <a href="#cornerstone">From Cornerstone</a>
     <a href="#docs">Docs &amp; bill reading</a>
     <a href="#stack">Tech stack</a>
     <a href="#arch">Architecture</a>
@@ -310,16 +310,17 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
     <a href="#agent">AI agent</a>
     <a href="#telegram">Telegram bot</a>
     <a href="#quotes">Quotes &amp; handwriting</a>
-    <a href="#roadmap">Roadmap</a>
+    <a href="#roadmap" class="new">Roadmap</a>
     <a href="#cost">Running cost</a>
-    <a href="#security">Security &amp; backups</a>
-    <a href="#folders">Project structure</a>
+    <a href="#security" class="new">Security &amp; backups</a>
+    <a href="#folders" class="new">Project structure</a>
     <a href="#decide">Still to decide</a>
+    <a href="#cornerstone">From Cornerstone</a>
   </nav>
 
   <main>
     <div class="hero" id="overview">
-      <div class="eyebrow">Plan · v3 · 7 Dec 2026 · for review</div>
+      <div class="eyebrow">Plan · v4 · 8 Dec 2026 · for review</div>
       <h1>A private site diary for our G+1 house build</h1>
       <p>One place for quotes, plans, material purchases, bills, credit, the home loan, photos and daily site updates, in Telugu and English. Anyone on site can send updates: family, engineer, mastri, mason, watchman. Each person only sees and does what we allow. An AI helper on the web and Telegram answers using our own data.</p>
       <div class="facts">
@@ -331,13 +332,14 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
     </div>
 
     <div class="changes">
-      <b>What changed in v3</b>
+      <b>What changed in v4</b>
       <ul>
-        <li><b>One app for phone and computer:</b> same code and login. Bottom tabs on phone, sidebar on computer. The <a href="mobile-app.html">App UI</a> prototype now does both.</li>
-        <li><b>Built to extend:</b> each feature is its own folder, so new features and AI agents plug in without touching the rest</li>
-        <li><b>AI layer:</b> model, tool and agent registries, 10 planned agents, run log, drafts that need approval, cost caps</li>
-        <li><b>Week 1 is now the app skeleton:</b> responsive shell, module pattern, auth, Telugu, tests at both sizes</li>
-        <li>Earlier (v2): Telugu, anyone can upload, 7 roles + per-person limits, purchases, credit &amp; returns, home loan, Cornerstone ideas, docs &amp; bill reading</li>
+        <li><b>The plan now matches the app.</b> <code>site-diary/</code> went simpler than v3: small files we own instead of Better Auth, next-intl, grammY, the AI SDK and registries. That is the right size for one family's house, so the plan follows the code.</li>
+        <li><b>AI cut to 3 agents</b> (assistant, document reader, evening summary), all built. Reminders and stock checks become plain database jobs: cheaper, and they never guess about money.</li>
+        <li><b>Must-do before real data:</b> weekly backups, direct-to-R2 uploads (Vercel rejects requests over about 4.5 MB, so large PDFs fail), and a decision on offline uploads (Telegram already holds messages until there is signal).</li>
+        <li><b>Roadmap by construction dates</b> (before groundbreaking, before plinth, during build, handover) instead of week numbers. Each item shows whether it is built.</li>
+        <li><b>New:</b> <a href="house-design.html">full house design</a> with a 3D model, plans, tiles and colours, electrical, plumbing and elevations.</li>
+        <li>Earlier: v3 one app for phone + computer. v2 Telugu, uploads by anyone, 7 roles, purchases, credit &amp; returns, home loan, docs &amp; bill reading.</li>
       </ul>
     </div>
 
@@ -385,64 +387,43 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
     </section>
 
     <section class="s" id="extend">
-      <h2><span class="n"></span>Built to extend: features and AI agents</h2>
-      <p class="lead">Each feature is a self-contained folder. Adding one later, like a furniture plan or a new AI agent, means adding a folder and one line in a registry. The rest of the app isn't touched.</p>
+      <h2><span class="n"></span>How the app is built (as it is now)</h2>
+      <p class="lead">Small files we own instead of frameworks: auth, translations, the OpenRouter client and the Telegram client are each one file. Adding a feature is still a folder plus one line.</p>
       <div class="grid g2">
-        <div class="card"><h3>What one feature folder holds</h3><ul>
-          <li><code>schema.ts</code>: its database tables</li>
-          <li><code>actions.ts</code> / <code>queries.ts</code>: save and read, with input checks</li>
-          <li><code>permissions.ts</code>: who can view, add, edit, approve</li>
-          <li><code>nav.ts</code>: menu entry, icon, which roles see it</li>
-          <li><code>ui/</code>: its pages and components</li>
-          <li><code>ai/tools.ts</code>: what agents may read or draft here</li>
-          <li><code>events.ts</code>: what it announces, e.g. <code>bill.saved</code></li>
-          <li><code>messages/en.json</code> · <code>te.json</code>: its text in both languages</li>
+        <div class="card"><h3>Adding a feature</h3><ul>
+          <li>A table in <code>packages/db/src/schema.ts</code>, then <code>pnpm db:generate</code></li>
+          <li>A folder in <code>apps/web/app/app/&lt;name&gt;</code> (page + server actions)</li>
+          <li>One line in <code>lib/nav.ts</code> (menu entry and who sees it)</li>
+          <li>Optional AI tools in <code>lib/agent-tools.ts</code>, each with a permission</li>
         </ul></div>
-        <div class="card"><h3>Shared core (built once)</h3><ul>
-          <li><b>Auth + permissions:</b> one <code>can(user, action, thing)</code> check used everywhere</li>
-          <li><b>Database:</b> Drizzle + SQLite/Turso, migrations</li>
-          <li><b>Files:</b> R2 storage, image compression</li>
-          <li><b>Events:</b> features announce what happened. Agents and notifications listen, so features don't call each other directly.</li>
-          <li><b>Background jobs:</b> slow AI work (a 5-page PDF, a voice note) runs in the background so the phone doesn't wait. Vercel functions have time limits.</li>
-          <li><b>AI core:</b> models, tools, agents (below)</li>
-          <li><b>Telugu/English</b>, audit log, design system</li>
+        <div class="card"><h3>Shared pieces</h3><ul>
+          <li><b>Permissions:</b> roles → permissions in <code>lib/permissions.ts</code>, plus per-person "hide money" and "needs review". Checked on the server.</li>
+          <li><b>Database:</b> Drizzle + a SQLite file locally, Turso on Vercel</li>
+          <li><b>Files:</b> <code>lib/storage.ts</code>, local disk or Cloudflare R2. Photos are compressed on the phone.</li>
+          <li><b>AI:</b> <code>packages/ai</code>: OpenRouter over plain fetch, agent loop with tools, document reader, voice transcription</li>
+          <li><b>Telugu/English:</b> a dictionary in <code>lib/i18n.ts</code>. Audit log in <code>lib/audit.ts</code>.</li>
         </ul></div>
       </div>
-      <div class="grid g3 mt">
-        <div class="card"><h3>Model registry</h3><p>Each kind of work gets a model, chosen in Settings: chat, reasoning, vision (bills), speech (Telugu voice), embeddings (search). There's a backup model if one fails, and a monthly ₹ cap.</p></div>
-        <div class="card"><h3>Tool registry</h3><p>Every feature offers tools with a fixed input shape and a role check. Read tools answer questions. Write tools only create a <b>draft</b>, which a person approves.</p></div>
-        <div class="card"><h3>Agent registry</h3><p>An agent = instructions (kept in the code) + allowed tools + model + trigger (chat, time of day, or an event). Every run is logged with the tools it used, cost and result.</p></div>
-      </div>
-      <div class="tbl-wrap mt"><table>
-        <thead><tr><th>Agent</th><th>Starts when</th><th>What it does</th><th>Phase</th></tr></thead>
+      <h3 class="mt">AI: three agents, the rest are plain jobs</h3>
+      <p class="lead">v3 planned 10 agents and registries for models, tools and agents. Only three jobs need a language model. The rest are database queries on a timer.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>What</th><th>Starts when</th><th>How</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td><b>Site assistant</b></td><td>You ask (web or Telegram)</td><td>Answers from our data, in Telugu or English</td><td>3</td></tr>
-          <tr><td><b>Document reader</b></td><td>A file is uploaded</td><td>Reads bills, permission papers and quotes into fields</td><td>2</td></tr>
-          <tr><td><b>Voice reporter</b></td><td>Telugu voice note</td><td>Turns it into a log, delivery or material request draft</td><td>3</td></tr>
-          <tr><td><b>Evening reporter</b></td><td>8 PM daily</td><td>Day summary with photos to the family group</td><td>3</td></tr>
-          <tr><td><b>Quote analyst</b></td><td>On request</td><td>Compares quotes, lists questions to ask the builder or mastri</td><td>3</td></tr>
-          <tr><td><b>Morning planner</b></td><td>7 AM daily</td><td>Today's tasks, weather, curing, material to order</td><td>4</td></tr>
-          <tr><td><b>Stock &amp; purchase watcher</b></td><td>Delivery, bill or log saved</td><td>Short deliveries, low stock, leftovers to return</td><td>4</td></tr>
-          <tr><td><b>Money watcher</b></td><td>Daily + bill saved</td><td>Dues, own funds left vs next loan tranche</td><td>4</td></tr>
-          <tr><td><b>Price watcher</b></td><td>Weekly</td><td>Cement, steel and sand rates from dealers + web</td><td>5</td></tr>
-          <tr><td><b>Photo inspector</b></td><td>Photo uploaded</td><td>Tags room/stage, points out possible defects (suggestion only)</td><td>5</td></tr>
+          <tr><td><b>Site assistant</b></td><td>You ask (web or Telegram)</td><td>AI with read-only tools, replies in Telugu or English</td><td>Built</td></tr>
+          <tr><td><b>Document reader</b></td><td>Bill, permit or quote uploaded</td><td>AI vision → fields → a person checks and saves</td><td>Built</td></tr>
+          <tr><td><b>Evening summary</b></td><td>7 PM daily (Vercel Cron)</td><td>Day's log, photos, spend → Telegram</td><td>Built</td></tr>
+          <tr><td>Telugu voice notes</td><td>Voice note on Telegram</td><td>Speech-to-text, then the assistant</td><td>Built</td></tr>
+          <tr><td>Dues &amp; loan reminders</td><td>Morning cron</td><td>Database query → Telegram (no AI)</td><td>Phase 3</td></tr>
+          <tr><td>Short delivery, low stock, returnables</td><td>Delivery or bill saved</td><td>Compare ordered, counted and billed (no AI)</td><td>Phase 3</td></tr>
+          <tr><td>Morning plan</td><td>7 AM cron</td><td>Fixed template: weather, curing days, low stock (no AI)</td><td>Phase 4</td></tr>
+          <tr><td>Price watcher, photo inspector, MCP server, WhatsApp</td><td>—</td><td>Only if a real need shows up</td><td>Dropped for now</td></tr>
         </tbody>
       </table></div>
-      <div class="grid g2 mt">
-        <div class="card"><h3>Guardrails</h3><ul>
-          <li>An agent sees only what the person asking may see. Scheduled agents use the family role.</li>
-          <li>Writes are drafts. Nothing changes money or records without a person's tap.</li>
-          <li>Cost cap and on/off switch per agent in Settings</li>
-          <li>Instructions are kept in the code with history, so changes can be reviewed</li>
-          <li>A test set of real bills with expected results runs on every change to the document reader</li>
-        </ul></div>
-        <div class="card"><h3>Room to grow</h3><ul>
-          <li><b>Multi-step agents:</b> "prepare loan tranche request" gathers photos and bills, builds the PDF, then asks you to approve</li>
-          <li><b>Connect other assistants:</b> offer our tools as an MCP server, so Claude or another assistant can use the site data with your permission</li>
-          <li><b>More channels:</b> WhatsApp next to Telegram</li>
-          <li><b>Heavier background work</b> later: switch the jobs table to a queue service (e.g. Inngest or QStash) without changing features</li>
-        </ul></div>
-      </div>
+      <div class="card mt"><h3>Guardrails</h3><ul>
+        <li>The assistant sees only what the person asking may see. "Hide money" users never get ₹ answers.</li>
+        <li>Nothing changes money or records without a person's tap.</li>
+        <li>Models are chosen in Settings, and every run is logged in <code>agent_runs</code>. <b>Still to add:</b> a monthly ₹ cap.</li>
+      </ul></div>
     </section>
 
     <section class="s" id="telugu">
@@ -537,27 +518,6 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
       </div>
     </section>
 
-    <section class="s" id="cornerstone">
-      <h2><span class="n"></span>Ideas taken from Cornerstone</h2>
-      <p class="lead">We keep our own stack (Next.js on Vercel). Cornerstone needs its own Docker server and has no Telugu, attendance or Indian loan flow. We only borrow its good ideas and don't copy its code (its AGPL license would apply to our app if we did).</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Idea</th><th>How we use it</th><th>Phase</th></tr></thead>
-        <tbody>
-          <tr><td><b>Schedule chart with dependencies</b></td><td>Tasks with "starts after" links. The critical path (tasks whose delay moves the finish date) is shown in orange. A delay shows its effect on the handover date.</td><td>4</td></tr>
-          <tr><td><b>Funding sources</b></td><td>Own / loan / family split, linked to every payment</td><td>4</td></tr>
-          <tr><td><b>Staged payments</b></td><td>Mastri labour payments + bank tranches tied to stages</td><td>4</td></tr>
-          <tr><td><b>Photos by room + direction</b></td><td>"Kitchen · North wall" tags, so later you can find what's inside a wall</td><td>1</td></tr>
-          <tr><td><b>Defect marking on photos</b></td><td>Draw a circle or arrow on the photo, which becomes a problem or snag item</td><td>5</td></tr>
-          <tr><td><b>Signatures on phone</b></td><td>Watchman signs delivery received, mastri signs weekly wages, handover sign-off</td><td>4</td></tr>
-          <tr><td><b>Deliveries &amp; site visits in diary</b></td><td>Engineer / bank inspector visits logged with notes and photos</td><td>4</td></tr>
-          <tr><td><b>Bank PDF report</b></td><td>For tranche requests</td><td>5</td></tr>
-          <tr><td><b>Calendar feed</b></td><td>Slab casting, deliveries and muhurtham dates appear in your phone calendar</td><td>5</td></tr>
-          <tr><td><b>Furniture &amp; appliances plan</b></td><td>Fans, chimney, geyser, wardrobes: budget + when to order, so electrical points are ready</td><td>6</td></tr>
-          <tr><td><b>Scheduled backups</b></td><td>Weekly export (already planned)</td><td>1</td></tr>
-          <tr><td class="no">Paperless-ngx link, OIDC login, German subsidies</td><td class="no">Skipped. Not needed for us.</td><td>—</td></tr>
-        </tbody>
-      </table></div>
-    </section>
 
     <section class="s" id="docs">
       <h2><span class="n"></span>Documents &amp; bill reading</h2>
@@ -599,28 +559,28 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
 
     <section class="s" id="stack">
       <h2><span class="n"></span>Tech stack</h2>
-      <p class="lead">Your choices are kept: Next.js, SQLite → Turso, OpenRouter, Telegram and Vercel. The main gap: <b>Vercel cannot store uploaded files</b>, so photos and PDFs need object storage.</p>
+      <p class="lead">Your choices are kept: Next.js, SQLite → Turso, OpenRouter, Telegram and Vercel. This table now shows what the app actually uses.</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>App (FE + BE)</td><td><b>Next.js</b> (App Router), TypeScript</td><td>One codebase. Pages, Server Actions for forms, Route Handlers for <code>/api/telegram</code>, <code>/api/agent</code>, <code>/api/cron</code>.</td></tr>
-          <tr><td>UI</td><td><b>Tailwind CSS + shadcn/ui</b></td><td>Ready tables, dialogs and forms. Works well on phones.</td></tr>
-          <tr><td>Language</td><td><b>next-intl</b> + Noto Sans Telugu</td><td>Telugu / English per user, from day one</td></tr>
+          <tr><td>UI</td><td><b>Tailwind CSS</b> + our own few components</td><td>No component library. Phone-first.</td></tr>
+          <tr><td>Language</td><td>Our own dictionary (<code>lib/i18n.ts</code>) + Noto Sans Telugu</td><td>Telugu / English per user. No library needed for two languages.</td></tr>
           <tr><td>Database</td><td><b>SQLite file locally → Turso</b> via <code>@libsql/client</code></td><td>Same driver for both. Only <code>DATABASE_URL</code> changes at deploy.</td></tr>
           <tr><td>ORM</td><td><b>Drizzle ORM</b></td><td>Light, typed, first-class Turso support, simple migrations.</td></tr>
           <tr><td>AI search</td><td><b>libSQL vector columns</b></td><td>Embeddings stored next to the data, so no separate vector database.</td></tr>
-          <tr><td>Auth</td><td><b>Better Auth</b>: email/Google for family, phone + PIN for site workers</td><td>Users stay in our own database. Invite-only.</td></tr>
-          <tr><td>Files</td><td><b>Cloudflare R2</b> (or Vercel Blob)</td><td>Vercel's disk is temporary. R2 has 10 GB free and no download fees. Private, with expiring links.</td></tr>
-          <tr><td>Offline uploads</td><td>PWA + background upload queue</td><td>Site network is weak. Photos are compressed on the phone first.</td></tr>
-          <tr><td>AI</td><td><b>OpenRouter</b> via Vercel AI SDK</td><td>Your key and models, set in Settings. Includes vision (bills, quotes) and speech (Telugu voice).</td></tr>
-          <tr><td>Telegram</td><td><b>grammY</b> on a webhook</td><td>Text, photos, voice notes, buttons</td></tr>
+          <tr><td>Auth</td><td>Our own (<code>lib/auth.ts</code>): scrypt hashes, database sessions, lock after 5 wrong tries. Phone + PIN for site workers.</td><td>Users stay in our own database. Invite-only.</td></tr>
+          <tr><td>Files</td><td><b>Cloudflare R2</b> via <code>aws4fetch</code> (local disk in development)</td><td>Vercel's disk is temporary. <b>To do:</b> the phone uploads straight to R2 with a signed link. Vercel rejects requests over about 4.5 MB, so large PDFs fail through a server action.</td></tr>
+          <tr><td>Offline uploads</td><td><b>Telegram</b> for now (it queues messages with no signal). A PWA queue only if Telegram isn't enough.</td><td>Site network is weak. Photos are compressed on the phone first.</td></tr>
+          <tr><td>AI</td><td><b>OpenRouter</b> over plain fetch (<code>packages/ai</code>)</td><td>Your key and models, set in Settings. Includes vision (bills, quotes) and speech (Telugu voice).</td></tr>
+          <tr><td>Telegram</td><td>Plain fetch on a webhook (<code>lib/telegram.ts</code>)</td><td>Text, photos, voice notes</td></tr>
           <tr><td>Schedule chart</td><td>Simple custom chart (or <code>frappe-gantt</code>)</td><td>Tasks, dependencies, critical path</td></tr>
           <tr><td>Signatures</td><td><code>signature_pad</code></td><td>Sign on the phone screen</td></tr>
           <tr><td>Reports</td><td><code>@react-pdf/renderer</code>, <code>exceljs</code>, <code>.ics</code> feed</td><td>Bank PDF, Excel like our Quotes Master, calendar</td></tr>
-          <tr><td>Jobs</td><td><b>Vercel Cron</b> + a jobs table (Inngest / QStash later if needed)</td><td>Scheduled agents, reminders, slow AI work in the background</td></tr>
-          <tr><td>AI agents</td><td><b>Vercel AI SDK</b> tools + our model / tool / agent registries</td><td>Add an agent = one file. Every run logged with cost.</td></tr>
-          <tr><td>Input checks</td><td><b>zod</b></td><td>One schema used by forms, server actions and AI tool inputs</td></tr>
-          <tr><td>Tests</td><td><b>Vitest</b> + <b>Playwright</b> (phone 375px and computer 1280px)</td><td>Logic, permissions, and key flows at both screen sizes</td></tr>
+          <tr><td>Jobs</td><td><b>Vercel Cron</b> (<code>/api/cron/[job]</code>)</td><td>Evening summary now. Morning reminders and the weekly backup next. The free plan runs each cron at most once a day.</td></tr>
+          <tr><td>AI agents</td><td>Our agent loop + <code>lib/agent-tools.ts</code></td><td>Each tool has a permission. Every run logged.</td></tr>
+          <tr><td>Input checks</td><td><code>lib/form.ts</code> helpers</td><td>Checked on the server in every action</td></tr>
+          <tr><td>Tests</td><td><b>Vitest</b> (permissions, money, forms, agent tools, schema)</td><td>Browser tests at phone and computer size: add when flows settle</td></tr>
           <tr><td>Weather</td><td><b>Open-Meteo</b> (free, no key)</td><td>Rain and heat for planning concrete work</td></tr>
           <tr><td>Hosting</td><td><b>Vercel</b></td><td>Push to GitHub → live</td></tr>
         </tbody>
@@ -753,7 +713,7 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
 
     <section class="s" id="roadmap">
       <h2><span class="n"></span>Roadmap</h2>
-      <p class="lead">Quotes now. Purchases, loan and site tools must be ready before work starts.</p>
+      <p class="lead">Ordered by construction dates, not weeks. ✓ is built, ◐ is partly built, ○ is to do.</p>
       <div class="card" id="roadmap-list"></div>
     </section>
 
@@ -784,8 +744,9 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
           <li>Private file bucket with expiring links.</li>
           <li>Audit log of who added, changed or deleted what (useful in disputes with dealers or the mastri).</li>
         </ul></div>
-        <div class="card"><h3>Backups</h3><ul>
-          <li>Turso point-in-time restore.</li>
+        <div class="card"><h3>Backups <span style="color:var(--bad)">· not built yet, do first</span></h3><ul>
+          <li>Dealer balances and loan records are what we'd least want to lose. Build the weekly export before real data goes in.</li>
+          <li>Turso restore: check what the free plan gives before relying on it.</li>
           <li>Weekly Excel + JSON export to R2, also sent to the owner on Telegram.</li>
           <li>Soft delete everywhere.</li>
           <li>Original bills, quotes and signatures are never overwritten.</li>
@@ -795,31 +756,19 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
 
     <section class="s" id="folders">
       <h2><span class="n"></span>Project structure</h2>
-<pre>building-plan/
-├─ app/[locale]/                   te | en · thin routes, call into features/
-│  ├─ (public)/  page · login · progress
-│  └─ app/                         private · ResponsiveShell (tabs ↔ sidebar)
-│     └─ [feature]/…               each page imports its feature's ui/
-├─ app/api/  agent · telegram · cron/[job] · upload · extract · jobs
-├─ features/                       ← add a folder = add a feature
-│  ├─ docs/        schema · actions · queries · permissions · nav · ui/ · ai/tools · events · messages/
-│  ├─ bills/       (same shape)
-│  ├─ quotes/  daily/  attendance/  purchases/  materials/
-│  ├─ credit/  expenses/  loan/  schedule/  issues/  permits/
-│  └─ index.ts                     registry: nav, permissions, tools, events
-├─ agents/                         ← add a file = add an agent
-│  ├─ site-assistant.ts            instructions · tools · model · trigger
-│  ├─ document-reader.ts · evening-reporter.ts · morning-planner.ts …
-│  └─ index.ts                     agent registry
-├─ core/
-│  ├─ db/  (Drizzle + libSQL, migrations)    auth/  permissions/ can()
-│  ├─ ai/  models · tools · runner · drafts · costs
-│  ├─ events/ · jobs/ · storage/ (R2) · i18n/ · audit/
-│  └─ ui/  ResponsiveSheet · DataList (table ↔ rows) · design tokens
-├─ telegram/bot.ts                 grammY, uses the same agents + tools
-├─ tests/  unit (Vitest) · e2e (Playwright @375px + @1280px) · bills/ (sample bills + expected JSON)
-├─ scripts/import-excel.ts         Quotes_Master.xlsx → DB
-└─ exports/                        existing Excel + PDF</pre>
+<pre>site-diary/                       Turborepo + pnpm
+├─ apps/web/                       Next.js 16 app (UI + server actions + API routes)
+│  ├─ app/app/*                    one folder per screen: daily, workers, money, bills, docs, permits,
+│  │                               quotes, purchases, loan, stages, issues, inbox, plan, estimate, agent, settings
+│  ├─ app/api/                     files (signed-in only) · telegram (webhook) · cron/[job] · house/excel
+│  ├─ lib/permissions.ts           roles → permissions + per-person switches
+│  ├─ lib/nav.ts                   every screen once: adding a screen = one line here + its folder
+│  ├─ lib/agent-tools.ts           the AI helper's tools, each with a permission
+│  └─ lib/ auth · i18n · storage · telegram · audit · money · weather · house/
+├─ packages/db/                    Drizzle schema, migrations, seed (SQLite locally, Turso on Vercel)
+├─ packages/ai/                    OpenRouter client, agent loop, document reader, voice transcription
+├─ scripts/house_estimate.py       rooms, doors, windows, quantities → estimate.json + Excel
+└─ docs/                           plan.html (this page) · mobile-app.html · house-design.html</pre>
     </section>
 
     <section class="s" id="decide">
@@ -839,6 +788,28 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
           <li>Public progress page for relatives: yes or no?</li>
         </ul></div>
       </div>
+    </section>
+
+    <section class="s" id="cornerstone">
+      <h2><span class="n"></span>Ideas taken from Cornerstone</h2>
+      <p class="lead">We keep our own stack (Next.js on Vercel). Cornerstone needs its own Docker server and has no Telugu, attendance or Indian loan flow. We only borrow its good ideas and don't copy its code (its AGPL license would apply to our app if we did).</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Idea</th><th>How we use it</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Schedule chart with dependencies</b></td><td>Tasks with "starts after" links. The critical path (tasks whose delay moves the finish date) is shown in orange. A delay shows its effect on the handover date.</td><td>4</td></tr>
+          <tr><td><b>Funding sources</b></td><td>Own / loan / family split, linked to every payment</td><td>4</td></tr>
+          <tr><td><b>Staged payments</b></td><td>Mastri labour payments + bank tranches tied to stages</td><td>4</td></tr>
+          <tr><td><b>Photos by room + direction</b></td><td>"Kitchen · North wall" tags, so later you can find what's inside a wall</td><td>1</td></tr>
+          <tr><td><b>Defect marking on photos</b></td><td>Draw a circle or arrow on the photo, which becomes a problem or snag item</td><td>5</td></tr>
+          <tr><td><b>Signatures on phone</b></td><td>Watchman signs delivery received, mastri signs weekly wages, handover sign-off</td><td>4</td></tr>
+          <tr><td><b>Deliveries &amp; site visits in diary</b></td><td>Engineer / bank inspector visits logged with notes and photos</td><td>4</td></tr>
+          <tr><td><b>Bank PDF report</b></td><td>For tranche requests</td><td>5</td></tr>
+          <tr><td><b>Calendar feed</b></td><td>Slab casting, deliveries and muhurtham dates appear in your phone calendar</td><td>5</td></tr>
+          <tr><td><b>Furniture &amp; appliances plan</b></td><td>Fans, chimney, geyser, wardrobes: budget + when to order, so electrical points are ready</td><td>6</td></tr>
+          <tr><td><b>Scheduled backups</b></td><td>Weekly export (already planned)</td><td>1</td></tr>
+          <tr><td class="no">Paperless-ngx link, OIDC login, German subsidies</td><td class="no">Skipped. Not needed for us.</td><td>—</td></tr>
+        </tbody>
+      </table></div>
     </section>
   </main>
 </div>
@@ -926,42 +897,42 @@ const FEATURES = [
   ["Telugu + English","asked",1,"Whole app, each person picks. Telugu voice notes, AI replies in Telugu."],
   ["Anyone can upload + review inbox","asked",1,"Big buttons for photo, voice, delivery, problem, in/out, bill. Family checks the inbox."],
   ["Documents vault","asked",1,"Plans, designs, bills, quotes, permits, photos. Versions of drawings (R0, R1…)."],
-  ["Quotes + handwriting reader","asked",2,"Photo of handwritten quote → AI extracts → you verify. Compare, find missing items."],
-  ["AI agent (OpenRouter)","asked",3,"Prices, quotes, today, tomorrow, dues, loan. Uses our data + web. Your key, your models."],
-  ["Telegram bot","asked",3,"Ask, post photos and Telugu voice notes, request material, get 8 PM summary."],
+  ["Quotes + handwriting reader","asked",1,"Photo of handwritten quote → AI extracts → you verify. Compare, find missing items."],
+  ["AI agent (OpenRouter)","asked",1,"Prices, quotes, today, tomorrow, dues, loan. Uses our data + web. Your key, your models."],
+  ["Telegram bot","asked",1,"Ask, post photos and Telugu voice notes, request material, get 8 PM summary."],
   ["Market rates","asked",3,"Saved Warangal dealer rates + live web lookup, with date and source."],
-  ["Purchases","asked",4,"Request → approve → order → delivered (counted) → bill → paid. Compare dealer rates."],
-  ["Credit, part payments & returns","asked",4,"Khata per dealer: credit buys, part payments, returns of paint/wires/tiles, credit notes, due dates."],
+  ["Purchases","asked",3,"Request → approve → order → delivered (counted) → bill → paid. Compare dealer rates."],
+  ["Credit, part payments & returns","asked",3,"Khata per dealer: credit buys, part payments, returns of paint/wires/tiles, credit notes, due dates."],
   ["Home loan","asked",4,"Sanction, tranches per stage, bank checklist, pre-EMI and EMI log."],
-  ["Daily updates with photos","asked",4,"Done, not done + why, tomorrow's plan, weather, photos by room and direction."],
-  ["Workers & in/out time","asked",4,"Mastri or watchman marks in/out. Hours, wages, weekly sheet signed by mastri."],
-  ["Costs & bills","asked",4,"All payments by stage and funding source. Budget vs actual."],
-  ["Problems","asked",4,"Photo with defect marking, severity, who fixes it, status."],
-  ["Permissions & permits","asked",4,"TS-bPASS / GWMC, temporary power, water, soil test, structural sign-off."],
+  ["Daily updates with photos","asked",1,"Done, not done + why, tomorrow's plan, weather, photos by room and direction."],
+  ["Workers & in/out time","asked",1,"Mastri or watchman marks in/out. Hours, wages, weekly sheet signed by mastri."],
+  ["Costs & bills","asked",3,"All payments by stage and funding source. Budget vs actual."],
+  ["Problems","asked",1,"Photo with defect marking, severity, who fixes it, status."],
+  ["Permissions & permits","asked",1,"TS-bPASS / GWMC, temporary power, water, soil test, structural sign-off."],
   ["Schedule with dependencies","cs",4,"Chart of tasks with 'starts after' links. Critical path shows what delays the handover."],
   ["Funding sources","cs",4,"Own savings / loan / family help, linked to every payment."],
-  ["Photos by room & direction","cs",1,"'Kitchen · North wall' tags. Find pipes and wires years later."],
+  ["Photos by room & direction","cs",3,"'Kitchen · North wall' tags. Find pipes and wires years later."],
   ["Defect marking on photos","cs",5,"Draw on the photo → becomes a problem or snag item."],
-  ["Signatures on phone","cs",4,"Delivery received, weekly wages, handover sign-off."],
-  ["Site visits log","cs",4,"Engineer and bank inspector visits with notes and photos."],
+  ["Signatures on phone","cs",3,"Delivery received, weekly wages, handover sign-off."],
+  ["Site visits log","cs",3,"Engineer and bank inspector visits with notes and photos."],
   ["Bank PDF report","cs",5,"Progress, photos and spend for each tranche request."],
   ["Calendar feed","cs",5,"Slab casting, deliveries, muhurtham in your phone calendar."],
   ["Furniture & appliances plan","cs",6,"Fans, geyser, chimney, wardrobes: budget and order dates."],
-  ["Stages & labour milestones","sugg",4,"12 stages. Mastri paid per stage, so never ahead of work."],
-  ["Material stock register","sugg",4,"Received vs used. Catches wastage and missing material."],
-  ["Extra work / change orders","sugg",4,"Written rate + family approval before any extra work."],
+  ["Stages & labour milestones","sugg",3,"12 stages. Mastri paid per stage, so never ahead of work."],
+  ["Material stock register","sugg",3,"Received vs used. Catches wastage and missing material."],
+  ["Extra work / change orders","sugg",3,"Written rate + family approval before any extra work."],
   ["Quality checklists & curing","sugg",5,"Checks before slab casting, cube tests, curing reminders."],
-  ["Hidden-work photo record","sugg",4,"Pipes and wires in walls photographed before plastering."],
+  ["Hidden-work photo record","sugg",3,"Pipes and wires in walls photographed before plastering."],
   ["Contacts & dealers","sugg",1,"Mastri, engineer, electrician, plumber, dealers, all linked to quotes and bills."],
   ["Snag list & warranties","sugg",6,"Room-by-room defects before final payment. Warranty cards stored."],
-  ["Mobile app (PWA), offline","sugg",1,"Install from browser. Uploads queue when there's no signal."],
-  ["Audit log & backups","sugg",1,"Who changed what. Weekly export. Soft delete."],
+  ["Mobile app (PWA), offline","sugg",2,"Install from browser. Uploads queue when there's no signal."],
+  ["Audit log & backups","sugg",2,"Who changed what. Weekly export. Soft delete."],
   ["Public progress page","sugg",6,"Optional photo timeline for relatives. No money shown."],
 ];
 const TAGS = {asked:["You asked","t-asked"],cs:["Cornerstone","t-cs"],sugg:["Suggested","t-sugg"]};
 
 const TABLES = [
-  ["users / permissions","Better Auth tables + role, language, phone, PIN hash, telegram_chat_id · per-person switches"],
+  ["users / sessions","own auth: role, language, phone, PIN hash, telegram_chat_id · per-person switches"],
   ["contacts","name, type (mastri, engineer, dealer…), phone, notes"],
   ["stages / schedule_tasks","stage budget, status · task, start, duration, depends_on, actual dates"],
   ["quotes / quote_items","builder, type, total · code, item, spec, status, caps, ai_confidence"],
@@ -986,13 +957,12 @@ const TABLES = [
 ];
 
 const ROADMAP = [
-  ["Week 1","App skeleton",["Next.js + Tailwind + shadcn. Responsive shell: bottom tabs on phone, sidebar on computer","Feature-folder pattern + registries (menu, permissions, tools, agents), events + jobs tables","Drizzle + SQLite file, Telugu/English from the start, design system from the App UI prototype","Better Auth: invites, 7 roles, per-person switches, phone + PIN","Playwright checks at phone and computer size, deploy preview on Vercel"]],
-  ["Week 2","Documents & bills",["Docs folders, upload to R2, review inbox, contacts & dealers","AI core: OpenRouter settings, model registry, agent run log, drafts","Document reader agent: bills + permission papers → fields → save"]],
-  ["Week 3","Quotes (urgent)",["Quote form + 46-item checklist, labour-only quotes","Import existing Quotes_Master.xlsx","Handwritten photo → AI extraction → review","Compare view + Excel export"]],
-  ["Week 4","AI + Telegram",["OpenRouter settings, model picker, spending cap","Agent tools + document search","Telegram link, commands, Telugu voice notes","Market-rate table + web lookup"]],
-  ["Before work starts","Money & site tools",["Purchases → deliveries → bills → dealer credit book → returns","Stock register, stages, schedule chart with dependencies","Home loan, tranches, funding sources","Daily updates, attendance + signatures, problems, permits, crons"]],
-  ["During build","Polish",["Defect marking on photos, quality checklists, curing reminders","Bank PDF report, calendar feed, weekly report"]],
-  ["Near handover","Finish",["Snag list, warranty vault, furniture & appliance plan","Public progress page (if wanted), final cost report"]],
+  ["Built","App + AI",["✓ Next.js app for phone and computer, Turborepo, SQLite → Turso","✓ Own auth: owner setup, 7 roles, hide money, needs review, phone + PIN","✓ Docs, bills read by AI → review → khata, permits, quotes A/B (46 lines), quote request","✓ Daily log, workers & attendance, issues, stages, loan page, inbox","✓ AI helper with tools, Telegram bot (questions, photos, voice), 7 PM summary","✓ House plan, material estimate + Excel, <a href='house-design.html'>full house design</a>"]],
+  ["This week","Before real data goes in",["○ Weekly backup: Excel + JSON to R2 and to the owner on Telegram","○ Direct-to-R2 signed uploads (large PDFs fail through Vercel)","○ Deploy: Turso + R2 + Vercel, connect the Telegram bot","○ Decide offline: Telegram as the offline path, or a PWA queue","○ Monthly ₹ cap for AI"]],
+  ["Before groundbreaking","Money & site tools",["◐ Purchases → deliveries (watchman count + photo) → bill match → returns","○ Stock register: received − used, low-stock and leftover alerts (no AI)","○ Labour: weekly wages per stage, signature on phone","○ Dues reminders on Telegram (morning cron, no AI)","○ Hidden-work photos by room and direction"]],
+  ["Before plinth is done","Loan & schedule",["◐ Loan tranches with the bank's checklist, funding sources linked to payments","○ Schedule with 'starts after' links and the critical path","○ Morning plan: weather, curing, material to order"]],
+  ["During build","Quality",["○ Defect marking on photos, quality checklists, curing reminders","○ Bank PDF report per tranche, calendar feed"]],
+  ["Near handover","Finish",["○ Snag list, warranty vault, furniture & appliance budget","○ Public progress page (if wanted), final cost report"]],
 ];
 
 /* ---------- plan rendering ---------- */

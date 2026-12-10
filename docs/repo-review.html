@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Diary — Repo summary &amp; review</title>
+  <style>
+    :root {
+      --ink: #1a1f1c;
+      --muted: #5a635c;
+      --line: #d8ddd9;
+      --bg: #f6f4ef;
+      --paper: #fffcf7;
+      --accent: #2f6b4f;
+      --warn: #9a4a1a;
+      --crit: #8b1e1e;
+      --ok: #1f5c3a;
+      --chip: #e8efe9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #e7efe8 0%, transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, #efe8dc 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+      line-height: 1.15;
+    }
+    .lede {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 40rem;
+    }
+    .meta {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1.35rem 1.4rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.15rem 0 0.5rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: 600;
+    }
+    p { margin: 0 0 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0.35rem 0 0.85rem; padding-left: 1.25rem; }
+    li { margin: 0.3rem 0; }
+    code, .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 0.5rem 0 0.25rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .verdict {
+      border-left: 3px solid var(--warn);
+      padding-left: 1rem;
+      margin: 0.5rem 0 0;
+      color: var(--ink);
+    }
+    .sev {
+      display: inline-block;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+      vertical-align: 0.1em;
+    }
+    .sev-crit { background: #f3e0e0; color: var(--crit); }
+    .sev-imp { background: #f5ebe0; color: var(--warn); }
+    .sev-ok { background: var(--chip); color: var(--ok); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.78rem;
+    }
+    .chip {
+      background: var(--chip);
+      color: var(--ok);
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+    }
+    footer {
+      margin-top: 2rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+    @media print {
+      body { background: white; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Site Diary · codebase review</p>
+      <h1>Repo summary &amp; review</h1>
+      <p class="lede">
+        Private bilingual construction diary for one G+1 house in Warangal —
+        daily updates, attendance, dealer khata, AI bill OCR, quotes, permits,
+        loan, and Telegram — plus newer public design/planner work still uncommitted.
+      </p>
+      <p class="meta">Reviewed Dec 10, 2026 · 50 tests passed · typecheck clean</p>
+      <div class="chips">
+        <span class="chip">Next.js 16</span>
+        <span class="chip">pnpm + Turborepo</span>
+        <span class="chip">SQLite / Turso</span>
+        <span class="chip">OpenRouter AI</span>
+        <span class="chip">EN / TE</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>What it is</h2>
+      <p>
+        A pnpm/Turborepo monorepo (~9k LOC TS/TSX) for family and site crew on
+        phone and desktop. Not multi-tenant SaaS — one project, one house.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Package</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>apps/web</code></td>
+            <td>Next.js 16 UI, server actions, auth, Telegram/cron APIs</td>
+          </tr>
+          <tr>
+            <td><code>packages/db</code></td>
+            <td>Drizzle + SQLite locally / Turso on Vercel</td>
+          </tr>
+          <tr>
+            <td><code>packages/ai</code></td>
+            <td>OpenRouter client, tool loop, bill/permit extraction</td>
+          </tr>
+          <tr>
+            <td><code>packages/planner</code></td>
+            <td>Pascal 3D house editor + AI (WIP, largely untracked)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">
+        Core flows: daily logs → workers → money/khata → photo bills with AI read
+        + human review → quote compare → purchases/loan → evening Telegram summary.
+        Roles (<code>owner</code> → <code>viewer</code>) with per-person
+        <em>Hide money</em> and <em>Uploads need review</em>. Auth is hand-rolled
+        (scrypt, DB sessions, lockout). Deploy: Vercel + Turso + Backblaze B2;
+        local data in <code>.data/</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Review verdict</h2>
+      <p class="verdict">
+        Strong internal pilot; tighten money, setup, and public design/planner
+        before treating it as production-safe. Architecture is clear for a
+        single-project family app. Weak spots are boundary consistency
+        (permissions/money across UI, AI, files, Telegram) and unfinished public surfaces.
+      </p>
+
+      <h3>Strengths</h3>
+      <ul>
+        <li>Clear feature → table → nav → optional AI-tool pattern; readable README</li>
+        <li>Hashed sessions, encrypted API keys, duplicate bill constraints, transactional bill save, human-in-the-loop OCR</li>
+        <li>Permission-filtered agent tools; append-only design/planner history</li>
+        <li>Practical bilingual, camera-first UX for real site use</li>
+      </ul>
+
+      <h3>Critical / Important</h3>
+      <ol>
+        <li>
+          <span class="sev sev-crit">Critical</span>
+          <strong>Open setup</strong> — empty users table lets anyone claim owner on a fresh deploy; race possible
+        </li>
+        <li>
+          <span class="sev sev-crit">Critical</span>
+          <strong>Hide money leaks</strong> — review/save bills, Excel estimate, some agent tool fields still expose ₹
+        </li>
+        <li>
+          <span class="sev sev-crit">Critical</span>
+          <strong>Ledger consistency</strong> — payment check/update isn’t fully atomic; provisional “Bought” + later bill can double-post
+        </li>
+        <li>
+          <span class="sev sev-imp">Important</span>
+          <strong>Public <code>/design</code> &amp; <code>/planner</code></strong> — anonymous edits, shared history, owner AI key
+        </li>
+        <li>
+          <span class="sev sev-imp">Important</span>
+          <strong>Planner AI save</strong> — can skip version conflict checks that normal saves use
+        </li>
+        <li>
+          <span class="sev sev-imp">Important</span>
+          <strong>Telegram / review edges</strong> — weak link-code throttling; review isn’t a hard visibility gate; R2→B2 env drift
+        </li>
+      </ol>
+
+      <h3>Test gaps</h3>
+      <p>
+        Unit coverage is good for money math, perms helpers, migrations, agent loop.
+        Missing: concurrent payments/setup, route-level money redaction, Telegram/cron
+        delivery, E2E upload under Vercel size limits, malformed AI payloads.
+      </p>
+
+      <h3>Top next steps</h3>
+      <ol>
+        <li>Lock down bootstrap + money visibility across every channel</li>
+        <li>Atomic/idempotent ledger + bill approval</li>
+        <li>Isolate public demos from real data (or put them behind auth)</li>
+        <li>Harden Telegram linking + AI timeouts/validation/spend caps</li>
+        <li>Commit planner/design + migrations as one coherent change; add CI build + migration-from-populated-DB</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Bottom line</h2>
+      <p>
+        <span class="sev sev-ok">Fit</span>
+        Well-scoped product engineering for a real house build — not generic SaaS.
+        Ship the private diary with money/setup fixes; treat design/planner as
+        experimental until auth and data isolation catch up.
+      </p>
+      <p class="meta" style="margin-top:1rem">
+        Working tree note: design studio, planner package, and two DB migrations are
+        largely untracked. <code>.env.prod</code> is ignored and untracked.
+      </p>
+    </section>
+
+    <footer>
+      Generated from the Dec 10, 2026 codebase review · open locally:
+      <code>docs/repo-review.html</code>
+    </footer>
+  </div>
+</body>
+</html>

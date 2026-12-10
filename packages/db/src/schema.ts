@@ -264,3 +264,57 @@ export const agentRuns = sqliteTable("agent_runs", {
   error: text("error"),
   createdAt: createdAt(),
 });
+
+/* ---------- design studio (public /design). Append-only: nothing here is updated or deleted, a change is a new row. ---------- */
+export const designVersions = sqliteTable("design_versions", {
+  id: id(),
+  roomId: text("room_id").notNull(), // id from apps/web/lib/design/layout.json
+  version: integer("version").notNull(),
+  status: text("status").notNull().default("saved"), // saved | proposal (AI suggestion, not applied)
+  spec: text("spec").notNull(), // JSON, see apps/web/lib/design/spec.ts
+  note: text("note"),
+  author: text("author").notNull(),
+  basedOn: integer("based_on"), // version id this was restored / applied from
+  ip: text("ip"), // hashed, for rate limits only
+  createdAt: createdAt(),
+}, (t) => [uniqueIndex("design_versions_room_version").on(t.roomId, t.version)]);
+
+export const designAssets = sqliteTable("design_assets", {
+  id: id(),
+  kind: text("kind").notNull(), // tile | marble | paint | palette | inspiration
+  name: text("name").notNull(),
+  color: text("color"), // main colour (#RRGGBB); for photos, the average colour
+  fileKey: text("file_key"),
+  data: text("data"), // JSON: palette colours, tile size, notes
+  author: text("author").notNull(),
+  ip: text("ip"),
+  createdAt: createdAt(),
+});
+
+export const designMessages = sqliteTable("design_messages", {
+  id: id(),
+  thread: text("thread").notNull(), // room id, or "house"
+  role: text("role").notNull(), // user | assistant | review
+  text: text("text").notNull(),
+  meta: text("meta"), // JSON: tools used, proposals made
+  author: text("author"),
+  ip: text("ip"),
+  tokens: integer("tokens").notNull().default(0),
+  cost: real("cost").notNull().default(0),
+  createdAt: createdAt(),
+}, (t) => [index("design_messages_thread_idx").on(t.thread)]);
+
+/* ---------- 3D house planner (public /planner, Pascal editor). Append-only: every save or AI change is a new version. ---------- */
+export const plannerVersions = sqliteTable("planner_versions", {
+  id: id(),
+  version: integer("version").notNull().unique(),
+  scene: text("scene").notNull(), // JSON: Pascal scene graph (nodes, rootNodeIds, materials, collections)
+  source: text("source").notNull(), // drawing | editor | ai | restore
+  note: text("note"),
+  author: text("author").notNull(),
+  basedOn: integer("based_on"), // version this was restored from
+  ip: text("ip"), // hashed, for rate limits only
+  tokens: integer("tokens").notNull().default(0),
+  cost: real("cost").notNull().default(0),
+  createdAt: createdAt(),
+});

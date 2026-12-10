@@ -5,7 +5,7 @@ import { Icon } from "./icons";
 const MAX_SIDE = 2200;
 
 /** Phone photos are 4–12 MB. Shrink big images in the browser before upload so they fit and send fast on site data. */
-async function shrink(file: File): Promise<File> {
+export async function shrink(file: File): Promise<File> {
   if (!file.type.startsWith("image/") || file.type === "image/heic" || file.size < 1.2e6) return file;
   try {
     const bmp = await createImageBitmap(file);

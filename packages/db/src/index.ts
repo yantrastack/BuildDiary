@@ -35,3 +35,6 @@ if (process.env.NODE_ENV !== "production") g.__siteDb = db; // survive dev hot r
 export type User = typeof schema.users.$inferSelect;
 export type Bill = typeof schema.bills.$inferSelect;
 export type Doc = typeof schema.documents.$inferSelect;
+export type DesignVersion = typeof schema.designVersions.$inferSelect;
+export type DesignAsset = typeof schema.designAssets.$inferSelect;
+export type PlannerVersion = typeof schema.plannerVersions.$inferSelect;

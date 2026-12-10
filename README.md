@@ -49,8 +49,8 @@ packages/ai         OpenRouter client, agent loop with tools, document reader (b
 
 ## Deploy on Vercel
 
-1. Create a Turso database: `turso db create site-diary`. Get its URL and a token.
-2. Create a Cloudflare R2 bucket and an API token with read/write access to it.
+1. Create a Turso database: `turso db create site-diary`. Get its URL and a **database** token (`turso db tokens create site-diary`), not a platform API token.
+2. Create a private Backblaze B2 bucket and an application key restricted to it (Read and Write). The master key does not work with the S3 API.
 3. Import this repo in Vercel and set **Root Directory = `apps/web`**. Vercel detects Turborepo and pnpm.
 4. Add the environment variables from [.env.example](.env.example).
 5. Run the migrations against Turso once, from your computer:

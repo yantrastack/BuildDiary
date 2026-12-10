@@ -1,0 +1,46 @@
+{
+  "name": "@site/planner",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./editor": "./src/editor.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@pascal-app/core": "1.1.6",
+    "@pascal-app/editor": "1.1.6",
+    "@pascal-app/mcp": "1.1.6",
+    "@pascal-app/nodes": "1.1.6",
+    "@pascal-app/viewer": "1.1.6",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "@site/ai": "workspace:*",
+    "lucide-react": "^1",
+    "zod": "^4.6.7",
+    "zustand": "^5"
+  },
+  "peerDependencies": {
+    "next": ">=16",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
