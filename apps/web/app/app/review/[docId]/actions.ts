@@ -8,7 +8,7 @@ import { rows, num } from "@site/shared";
 import { isYmd, today } from "@site/shared";
 import { saveBill, savePermit, saveQuote, SaveError } from "@/lib/save";
 import { readDocument } from "@/lib/upload";
-import { canSeeFolder } from "@/lib/folders";
+import { canSeeFolder } from "@site/shared";
 import { audit } from "@/lib/audit";
 
 const date = (s: string | null) => (s && isYmd(s) ? s : null);

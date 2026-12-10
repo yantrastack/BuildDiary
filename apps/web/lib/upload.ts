@@ -1,8 +1,8 @@
-import { db, documents, quoteItems, eq, isNotNull, type User, type Doc } from "@site/db";
+import { db, documents, quoteItems, uploadIntents, eq, isNotNull, type User, type Doc } from "@site/db";
 import { extractDocument } from "@site/ai";
-import { putFile, newKey, ALLOWED_MIME, MAX_BYTES, getFile } from "./storage";
+import { putFile, newKey, ALLOWED_MIME, MAX_BYTES, getFile, signedUrl, statFile, sniff } from "./storage";
 import { getAI } from "./settings";
-import { readerFor } from "./folders";
+import { readerFor, folder as findFolder, canSeeFolder, can, maxBytes, type Infer, type UploadIntent, type UploadComplete } from "@site/shared";
 import { audit } from "./audit";
 
 export class UploadError extends Error {}
@@ -12,7 +12,7 @@ export async function saveUpload(user: User, file: File, folder: string, opts: {
   if (!(file instanceof File) || file.size === 0) throw new UploadError("Choose a photo or PDF first.");
   if (file.size > MAX_BYTES) throw new UploadError("That file is over 10 MB. Take the photo again or choose a smaller PDF.");
   const mime = file.type || "application/octet-stream";
-  if (!ALLOWED_MIME.includes(mime)) throw new UploadError("Only photos (JPG, PNG, WEBP, HEIC) and PDFs can be added.");
+  if (!ALLOWED_MIME.includes(mime)) throw new UploadError("Only photos (JPG, PNG, WEBP, HEIC), PDFs, Excel sheets and videos can be added.");
   const key = newKey(folder, file.name);
   await putFile(key, new Uint8Array(await file.arrayBuffer()), mime);
   const status = readerFor(folder) || user.needsReview ? "review" : "ok";
@@ -47,4 +47,35 @@ export async function readDocument(doc: Doc) {
   }
   const [updated] = await db.update(documents).set({ extracted, extractError }).where(eq(documents.id, doc.id)).returning();
   return updated;
+}
+
+/** Step 1 of a direct upload: check the request and hand out a signed PUT URL valid for 15 minutes. */
+export async function startUpload(user: User, i: Infer<typeof UploadIntent>) {
+  if (!can(user, "docs.upload")) throw new UploadError("You are not allowed to add files.");
+  const f = findFolder(i.folder);
+  if (!f || f.id === "camera" || !canSeeFolder(user, f.id)) throw new UploadError("Pick a folder you can add to.");
+  if (!ALLOWED_MIME.includes(i.mime)) throw new UploadError("Only photos, PDFs, Excel sheets and videos can be added.");
+  if (i.size > maxBytes(i.mime)) throw new UploadError(`That file is over ${maxBytes(i.mime) / 1048576} MB.`);
+  const key = newKey(f.id, i.name);
+  await db.insert(uploadIntents).values({ key, userId: user.id, folder: f.id, name: i.name, mime: i.mime, size: i.size, expiresAt: new Date(Date.now() + 15 * 6e4) });
+  return { key, url: await signedUrl(key, "PUT", 15 * 60), method: "PUT" as const, headers: { "Content-Type": i.mime } };
+}
+
+/** Step 2: the file is in storage. Check it is the size and type promised, then create the document (once, even if retried). */
+export async function finishUpload(user: User, c: Infer<typeof UploadComplete>, source = "app") {
+  const it = await db.select().from(uploadIntents).where(eq(uploadIntents.key, c.key)).get();
+  if (!it || it.userId !== user.id) throw new UploadError("That upload was not started here.");
+  if (it.documentId) return (await db.select().from(documents).where(eq(documents.id, it.documentId)).get())!;
+  const st = await statFile(it.key);
+  if (!st) throw new UploadError("The file has not arrived yet. Try again.");
+  if (st.size > maxBytes(it.mime) || st.size === 0 || !sniff(st.head, it.mime)) throw new UploadError("That file is not a valid photo, PDF, sheet or video.");
+  const status = readerFor(it.folder) || user.needsReview ? "review" : "ok";
+  const [doc] = await db.insert(documents).values({
+    folder: it.folder, title: c.title || it.name.replace(/\.\w+$/, "").slice(0, 120) || "Upload", fileKey: it.key, mime: it.mime, size: st.size,
+    room: c.room, tags: c.tags, status, linkType: c.linkType ?? null, linkId: c.linkId ?? null, uploadedBy: user.id,
+    lat: c.lat ?? null, lng: c.lng ?? null, takenAt: c.takenAt ? new Date(c.takenAt) : null, durationS: c.durationS ?? null, versionOf: c.versionOf ?? null, source,
+  }).returning();
+  await db.update(uploadIntents).set({ documentId: doc.id }).where(eq(uploadIntents.key, it.key));
+  await audit(user.id, "upload", "document", doc.id, { folder: it.folder, source });
+  return doc;
 }

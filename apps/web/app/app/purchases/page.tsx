@@ -3,10 +3,10 @@ import { revalidatePath } from "next/cache";
 import { db, purchases, users, eq, desc } from "@site/db";
 import { ctx, str, opt } from "@/lib/ctx";
 import { requireUser } from "@/lib/auth";
-import { can as canDo } from "@site/shared";
 import { num } from "@site/shared";
 import { isYmd, fmtDate, inr } from "@site/shared";
-import { audit } from "@/lib/audit";
+import { requestPurchase, advancePurchase } from "@/lib/site";
+import { SaveError } from "@/lib/save";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 import { Submit } from "@/components/submit";
@@ -20,9 +20,7 @@ async function request(fd: FormData) {
   const user = await requireUser("purchases.request");
   const item = str(fd, "item"), qty = num(str(fd, "qty"));
   if (!item || qty <= 0) redirect("/app/purchases?error=" + encodeURIComponent("Add the item and how much."));
-  const [p] = await db.insert(purchases).values({ item, qty, unit: str(fd, "unit") || "nos", neededBy: isYmd(str(fd, "neededBy")) ? str(fd, "neededBy") : null, note: opt(fd, "note"), requestedBy: user.id,
-    status: canDo(user, "purchases.approve") ? "approved" : "requested", approvedBy: canDo(user, "purchases.approve") ? user.id : null }).returning();
-  await audit(user.id, "create", "purchase", p.id);
+  await requestPurchase(user, { item, qty, unit: str(fd, "unit") || "nos", neededBy: isYmd(str(fd, "neededBy")) ? str(fd, "neededBy") : null, note: opt(fd, "note") });
   revalidatePath("/app", "layout");
   redirect("/app/purchases");
 }
@@ -30,17 +28,13 @@ async function request(fd: FormData) {
 async function advance(fd: FormData) {
   "use server";
   const user = await requireUser("purchases.view");
-  const id = Number(fd.get("id")), to = str(fd, "to");
-  const p = await db.select().from(purchases).where(eq(purchases.id, id)).get();
-  if (!p) redirect("/app/purchases");
-  const need = to === "delivered" ? "purchases.receive" : "purchases.approve";
-  if (!canDo(user, need)) redirect("/app/denied");
-  const set: Partial<typeof purchases.$inferInsert> = { status: to };
-  if (to === "approved") set.approvedBy = user.id;
-  if (to === "ordered") { set.dealer = opt(fd, "dealer"); set.rate = num(str(fd, "rate")) || null; }
-  if (to === "delivered") set.receivedQty = num(str(fd, "receivedQty")) || p.qty;
-  await db.update(purchases).set(set).where(eq(purchases.id, id));
-  await audit(user.id, to, "purchase", id, set);
+  const to = str(fd, "to") as "approved" | "ordered" | "delivered" | "cancelled";
+  try {
+    await advancePurchase(user, Number(fd.get("id")), { to, dealer: opt(fd, "dealer"), rate: num(str(fd, "rate")) || null, receivedQty: num(str(fd, "receivedQty")) || null });
+  } catch (e) {
+    if (e instanceof SaveError) redirect("/app/purchases?error=" + encodeURIComponent(e.message));
+    throw e;
+  }
   revalidatePath("/app", "layout");
   redirect("/app/purchases");
 }

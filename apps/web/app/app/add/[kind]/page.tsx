@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { ctx, str, opt } from "@/lib/ctx";
-import { folder, readerFor } from "@/lib/folders";
+import { folder, readerFor } from "@site/shared";
 import { saveUpload, readDocument, UploadError } from "@/lib/upload";
 import { can } from "@site/shared";
 import { requireUser } from "@/lib/auth";

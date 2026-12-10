@@ -27,6 +27,9 @@ export const sessions = sqliteTable("sessions", {
   id: text("id").primaryKey(), // sha256 of the cookie token, never the token itself
   userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+  client: text("client").notNull().default("web"), // web | app
+  deviceName: text("device_name"),
+  lastSeenAt: integer("last_seen_at", { mode: "timestamp" }),
   createdAt: createdAt(),
 });
 
@@ -77,8 +80,14 @@ export const documents = sqliteTable("documents", {
   status: text("status").notNull().default("ok"), // ok | review | rejected
   extracted: text("extracted"), // JSON from the document reader agent
   extractError: text("extract_error"),
-  linkType: text("link_type"), // bill | permit | quote | daily | issue
+  linkType: text("link_type"), // bill | permit | quote | daily | issue | purchase | measurement
   linkId: integer("link_id"),
+  lat: real("lat"),
+  lng: real("lng"),
+  takenAt: integer("taken_at", { mode: "timestamp" }),
+  durationS: real("duration_s"), // videos
+  versionOf: integer("version_of"), // an edited Excel sheet points at the document it was saved from
+  source: text("source").notNull().default("web"), // web | app | camera | telegram
   uploadedBy: integer("uploaded_by").references(() => users.id),
   createdAt: createdAt(),
 }, (t) => [index("documents_folder_idx").on(t.folder), index("documents_link_idx").on(t.linkType, t.linkId)]);
@@ -195,6 +204,10 @@ export const attendance = sqliteTable("attendance", {
   inTime: text("in_time"),
   outTime: text("out_time"),
   wage: integer("wage").notNull().default(0),
+  method: text("method"), // tap | beacon | gps | qr
+  lat: real("lat"),
+  lng: real("lng"),
+  onSite: integer("on_site", { mode: "boolean" }), // beacon seen or GPS inside the site, when the app could check
   markedBy: integer("marked_by").references(() => users.id),
 }, (t) => [uniqueIndex("attendance_worker_date_uq").on(t.workerId, t.date)]);
 
@@ -318,3 +331,78 @@ export const plannerVersions = sqliteTable("planner_versions", {
   cost: real("cost").notNull().default(0),
   createdAt: createdAt(),
 });
+
+/* ---------- mobile app, push, uploads ---------- */
+export const pushSubscriptions = sqliteTable("push_subscriptions", {
+  id: id(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(), // expo | webpush
+  endpoint: text("endpoint").notNull().unique(), // Expo push token, or the Web Push endpoint URL
+  keys: text("keys"), // JSON { p256dh, auth } for Web Push
+  deviceName: text("device_name"),
+  lastOkAt: integer("last_ok_at", { mode: "timestamp" }),
+  createdAt: createdAt(),
+});
+
+/** One row per alert per person, written before sending, so a retried cron never sends the same alert twice. */
+export const notificationLog = sqliteTable("notification_log", {
+  id: id(),
+  userId: integer("user_id").notNull(),
+  kind: text("kind").notNull(), // evening | issue | purchase | review | device | permit
+  ref: text("ref").notNull(),
+  createdAt: createdAt(),
+}, (t) => [uniqueIndex("notification_log_uq").on(t.userId, t.kind, t.ref)]);
+
+/** Result of a write the app sent with an Idempotency-Key, so an offline retry gets the first answer instead of a second row. */
+export const idempotencyKeys = sqliteTable("idempotency_keys", {
+  key: text("key").notNull(),
+  userId: integer("user_id").notNull(),
+  status: integer("status").notNull(),
+  response: text("response").notNull(),
+  createdAt: createdAt(),
+}, (t) => [uniqueIndex("idempotency_keys_uq").on(t.userId, t.key)]);
+
+/** A signed upload the server handed out. /uploads/complete only accepts keys listed here. */
+export const uploadIntents = sqliteTable("upload_intents", {
+  key: text("key").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  folder: text("folder").notNull(),
+  name: text("name").notNull(),
+  mime: text("mime").notNull(),
+  size: integer("size").notNull(),
+  expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+  documentId: integer("document_id"),
+  createdAt: createdAt(),
+});
+
+export const measurements = sqliteTable("measurements", {
+  id: id(),
+  room: text("room"),
+  label: text("label").notNull(),
+  valueMm: integer("value_mm").notNull(),
+  method: text("method").notNull().default("tape"), // tape | ar | laser
+  note: text("note"),
+  createdBy: integer("created_by").references(() => users.id),
+  createdAt: createdAt(),
+});
+
+/* ---------- site devices (ESP32 boards, camera) ---------- */
+export const siteDevices = sqliteTable("site_devices", {
+  id: id(),
+  kind: text("kind").notNull(), // esp32 | beacon | camera
+  name: text("name").notNull(),
+  keyHash: text("key_hash").notNull().unique(), // sha256 of the device key; the key itself lives only on the board
+  status: text("status").notNull().default("new"), // new | up | down | off
+  camera: text("camera"), // up | down, as the watcher last saw it
+  lastSeenAt: integer("last_seen_at", { mode: "timestamp" }),
+  meta: text("meta"), // JSON: uptime, rssi
+  createdAt: createdAt(),
+});
+
+export const deviceEvents = sqliteTable("device_events", {
+  id: id(),
+  deviceId: integer("device_id").notNull().references(() => siteDevices.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(), // boot | down | up | camera_down | camera_up
+  detail: text("detail"),
+  createdAt: createdAt(),
+}, (t) => [index("device_events_device_idx").on(t.deviceId)]);

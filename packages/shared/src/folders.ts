@@ -1,7 +1,6 @@
-import type { IconName } from "@/components/icons";
-import { can, type Perm, type Who } from "@site/shared";
+import { can, type Perm, type Who } from "./permissions";
 
-/** Document folders. `read` = which AI reader fills in the database from the upload. */
+/** Document folders. `read` = which AI reader fills in the database from the upload. Icons are names from the web's icon set. */
 export const FOLDERS = [
   { id: "permits", label: "Permissions", icon: "permit", hint: "Approvals & status", read: "permit", key: true },
   { id: "bills", label: "Bills", icon: "bill", hint: "AI reads amounts", read: "bill", key: true, perm: "money" },
@@ -10,8 +9,10 @@ export const FOLDERS = [
   { id: "designs", label: "Designs", icon: "design" },
   { id: "loan", label: "Loan papers", icon: "loan", perm: "loan.view" },
   { id: "photos", label: "Site photos", icon: "photo" },
+  { id: "camera", label: "Site camera", icon: "photo", hint: "Snapshots from the site camera" },
+  { id: "sheets", label: "Excel sheets", icon: "docs" },
   { id: "warranties", label: "Warranties", icon: "shield" },
-] as const satisfies readonly { id: string; label: string; icon: IconName; hint?: string; read?: "bill" | "permit" | "quote"; key?: boolean; perm?: Perm }[];
+] as const satisfies readonly { id: string; label: string; icon: string; hint?: string; read?: "bill" | "permit" | "quote"; key?: boolean; perm?: Perm }[];
 
 export type FolderId = (typeof FOLDERS)[number]["id"];
 export const folder = (id: string) => FOLDERS.find((f) => f.id === id);
@@ -19,3 +20,8 @@ export const folderPerm = (id: string): Perm | undefined => (folder(id) as { per
 /** Bills need money, loan papers need loan.view; other folders are open to anyone who can see docs. */
 export const canSeeFolder = (user: Who, id: string) => { const p = folderPerm(id); return !p || can(user, p); };
 export const readerFor = (id: string) => (folder(id) as { read?: "bill" | "permit" | "quote" } | undefined)?.read;
+
+const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+export const UPLOAD_MIME = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "application/pdf", XLSX, "video/mp4", "video/quicktime"];
+/** Photos, PDFs and sheets up to 10 MB; videos up to 200 MB (they go straight to storage, never through the server). */
+export const maxBytes = (mime: string) => (mime.startsWith("video/") ? 200 : 10) * 1024 * 1024;

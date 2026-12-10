@@ -22,6 +22,13 @@
       "when": 1796812374830,
       "tag": "0002_nervous_doomsday",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796897856373,
+      "tag": "0003_mobile_app",
+      "breakpoints": true
     }
   ]
 }

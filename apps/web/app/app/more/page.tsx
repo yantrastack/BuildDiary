@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PwaCard } from "@/components/pwa";
 import { cookies } from "next/headers";
 import { ctx } from "@/lib/ctx";
 import { NAV, GROUPS } from "@/lib/nav";
@@ -25,6 +26,7 @@ export default async function More() {
         <form action={setTheme} className="row"><div className="main"><label htmlFor="theme">{t("Theme")}</label>
           <div style={{ display: "flex", gap: 8 }}><select id="theme" name="theme" defaultValue={theme}><option value="">Follow phone</option><option value="light">Light</option><option value="dark">Dark</option></select><button className="btn sm">{t("Save")}</button></div></div></form>
       </div>
+      <div className="sec"><PwaCard /></div>
       <div className="sec"><div className="sec-h"><h2>Telegram</h2></div><div className="card stack">
         {user.telegramChatId ? <><p className="note" style={{ margin: 0 }}>Connected. Ask the bot anything, send /today, photos or voice notes.</p><form action={telegramUnlink}><button className="btn sm">Disconnect</button></form></>
           : !bot ? <p className="note" style={{ margin: 0 }}>The owner has not set up the Telegram bot yet.</p>

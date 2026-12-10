@@ -4,7 +4,7 @@ import { db, issues, users, eq, desc } from "@site/db";
 import { ctx, str, opt } from "@/lib/ctx";
 import { requireUser } from "@/lib/auth";
 import { saveUpload } from "@/lib/upload";
-import { audit } from "@/lib/audit";
+import { reportIssue, setIssueStatus } from "@/lib/site";
 import { fmtWhen } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
@@ -16,11 +16,10 @@ async function report(fd: FormData) {
   const user = await requireUser("issues.write");
   const title = str(fd, "title");
   if (!title) redirect("/app/issues");
-  const sev = ["high", "medium", "low"].includes(str(fd, "severity")) ? str(fd, "severity") : "medium";
-  const [i] = await db.insert(issues).values({ title, details: opt(fd, "details"), severity: sev, assignedTo: opt(fd, "assignedTo"), createdBy: user.id }).returning();
+  const sev = str(fd, "severity");
+  const i = await reportIssue(user, { title, details: opt(fd, "details"), severity: sev === "high" || sev === "low" ? sev : "medium", assignedTo: opt(fd, "assignedTo") });
   const photo = fd.get("file");
   if (photo instanceof File && photo.size > 0) await saveUpload(user, photo, "photos", { title: `Problem: ${title}`, linkType: "issue", linkId: i.id }).catch(() => null);
-  await audit(user.id, "create", "issue", i.id);
   revalidatePath("/app", "layout");
   redirect("/app/issues?saved=1");
 }
@@ -28,10 +27,7 @@ async function report(fd: FormData) {
 async function resolve(fd: FormData) {
   "use server";
   const user = await requireUser("issues.write");
-  const id = Number(fd.get("id"));
-  const open = fd.get("reopen") === "1";
-  await db.update(issues).set({ status: open ? "open" : "resolved", resolvedAt: open ? null : new Date() }).where(eq(issues.id, id));
-  await audit(user.id, open ? "reopen" : "resolve", "issue", id);
+  await setIssueStatus(user, Number(fd.get("id")), fd.get("reopen") === "1" ? "open" : "resolved").catch(() => null);
   revalidatePath("/app", "layout");
   redirect("/app/issues");
 }

@@ -1,5 +1,5 @@
-export type LedgerKind = "purchase" | "payment" | "return" | "credit_note";
-export const LEDGER_KINDS: LedgerKind[] = ["purchase", "payment", "return", "credit_note"];
+export const LEDGER_KINDS = ["purchase", "payment", "return", "credit_note"] as const;
+export type LedgerKind = (typeof LEDGER_KINDS)[number];
 
 /** What we owe a dealer: purchases minus payments, returns and credit notes. Negative = dealer owes us (advance). */
 export function balance(entries: { kind: string; amount: number }[]) {

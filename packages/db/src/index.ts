@@ -38,3 +38,6 @@ export type Doc = typeof schema.documents.$inferSelect;
 export type DesignVersion = typeof schema.designVersions.$inferSelect;
 export type DesignAsset = typeof schema.designAssets.$inferSelect;
 export type PlannerVersion = typeof schema.plannerVersions.$inferSelect;
+export type Session = typeof schema.sessions.$inferSelect;
+export type SiteDevice = typeof schema.siteDevices.$inferSelect;
+export type Measurement = typeof schema.measurements.$inferSelect;

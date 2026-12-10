@@ -153,7 +153,7 @@
     <div class="layer">One server: Next.js 16 on Vercel</div>
     <div class="row">
       <div class="box server"><b>Thin entry points</b><code>app/api/v1/*</code> route handlers, server actions, Telegram webhook, cron. They only check sign-in, parse input with zod and call core.</div>
-      <div class="box server"><b>packages/core</b>All business rules: daily, attendance, problems, purchases, khata, bills, uploads, permissions, Hide money, notifications.</div>
+      <div class="box server"><b>apps/web/lib (site.ts, save.ts, upload.ts)</b>All business rules: daily, attendance, problems, purchases, khata, bills, uploads, permissions, Hide money, notifications.</div>
       <div class="box server"><b>packages/ai</b>OpenRouter: bill / permit / quote reader, AI helper, Telugu voice, camera photo summary.</div>
     </div>
     <div class="arrow">↓ ↓ ↓</div>
@@ -170,7 +170,7 @@
       <div class="box hw"><b>CCTV camera (ONVIF/RTSP, 2-way audio)</b>Live view in our app on site Wi-Fi or through Tailscale; talk-back in the camera maker's app.</div>
     </div>
   </div>
-  <p class="muted">Rule that keeps it simple: <b>no business logic in screens or route handlers</b>. If the app, the web, the AI helper and Telegram need the same rule, it lives once in <code>packages/core</code>.</p>
+  <p class="muted">Rule that keeps it simple: <b>no business logic in screens or route handlers</b>. If the app, the web, the AI helper and Telegram need the same rule, it lives once in <code>apps/web/lib</code> (the API is the Next.js app, so a separate package would only add a layer).</p>
 </section>
 
 <!-- 3 -->
@@ -292,7 +292,7 @@ Purchases   GET  /purchases · POST /purchases · PATCH /purchases/:id   (server
 Stages      GET  /stages · PATCH /stages/:id
 Money       GET  /dues · GET /contacts/:id/ledger · POST /ledger · GET /bills · GET /bills/:id
 Loan        GET  /loan
-Uploads     POST /uploads/intent        → signed PUT URL(s), key, multipart id for big files
+Uploads     POST /uploads/intent        → one signed PUT URL and key (videos up to 200 MB in one PUT)
             POST /uploads/complete      → checks the file, creates the document, starts the AI reader
             GET  /files/:key            → short-lived signed GET URL (redirect)
 Docs        GET  /docs?folder · GET /docs/:id · POST /docs/:id/version   (Excel save)
@@ -318,7 +318,7 @@ Cron        GET  /api/cron/evening (exists) · /api/cron/watch (every 5 min: dev
     <tr><td><code>push_subscriptions</code> <span class="chip c-info">new</span></td><td>user, kind (expo | webpush), token / endpoint + keys, device, last_ok, disabled</td><td>Sending push to the app and the PWA.</td></tr>
     <tr><td><code>notification_log</code> <span class="chip c-info">new</span></td><td>user, kind, ref, channel, sent_at; unique (user, kind, ref)</td><td>Never send the same alert twice, even when a cron retries.</td></tr>
     <tr><td><code>idempotency_keys</code> <span class="chip c-info">new</span></td><td>key, user, route, status, response JSON, created_at</td><td>Safe offline retries. Cleaned after 7 days.</td></tr>
-    <tr><td><code>upload_intents</code> <span class="chip c-info">new</span></td><td>key, user, folder, mime, size, multipart id, expires_at, status</td><td>The server only accepts <code>complete</code> for an upload it signed.</td></tr>
+    <tr><td><code>upload_intents</code> <span class="chip c-info">new</span></td><td>key, user, folder, mime, size, expires_at, document_id</td><td>The server only accepts <code>complete</code> for an upload it signed.</td></tr>
     <tr><td><code>documents</code></td><td>+ <code>lat</code>, <code>lng</code>, <code>accuracy_m</code>, <code>taken_at</code>, <code>duration_s</code>, <code>thumb_key</code>, <code>version_of</code>, <code>source</code> (web | app | camera | telegram)</td><td>Geotags, videos, Excel versions, camera snapshots. New folder <code>camera</code>; video MIME types allowed.</td></tr>
     <tr><td><code>attendance</code></td><td>+ <code>method</code> (tap | beacon | gps | qr), <code>lat</code>, <code>lng</code>, <code>on_site</code></td><td>Shows how each mark was made.</td></tr>
     <tr><td><code>site_devices</code> <span class="chip c-info">new</span></td><td>kind (esp32 | camera | beacon), name, key_hash, last_seen_at, status, meta JSON</td><td>The ESP32s and the camera.</td></tr>
@@ -343,9 +343,9 @@ Cron        GET  /api/cron/evening (exists) · /api/cron/watch (every 5 min: dev
   <h3>Video (up to ~150 MB)</h3>
   <ol class="flow">
     <li>Record → compress to 720p → make a thumbnail on the phone. Vercel can't run ffmpeg cheaply, so the phone does this work.</li>
-    <li><code>/uploads/intent</code> starts a B2 multipart upload and returns signed URLs for 10 MB parts.</li>
+    <li><code>/uploads/intent</code> returns one signed PUT URL (built: single PUT up to 200 MB; multipart is the upgrade if 4G uploads of long videos keep failing).</li>
     <li>The parts upload in the background, so the app can be closed and a weak signal only retries the failed part.</li>
-    <li><code>/uploads/complete</code> finishes the multipart upload, saves the duration and thumbnail, and links the video to the daily update or problem.</li>
+    <li><code>/uploads/complete</code> checks the stored size and first bytes, saves the duration and thumbnail, and links the video to the daily update or problem.</li>
   </ol>
   <h3>Viewing files</h3>
   <p><code>GET /files/:key</code> checks permission and redirects to a signed GET URL that expires after 5 minutes. Files download from B2 directly, so it's fast and costs nothing on Vercel. The existing <code>/api/files</code> route for the web moves to the same approach.</p>
@@ -466,7 +466,7 @@ camera/2026-12-10/&lt;hhmm&gt;.jpg     B2 lifecycle rule: delete after 90 days</
     <div class="phase-h"><strong>Weeks 1–2 — Foundation</strong><span class="chip c-info">server + shared</span></div>
     <div class="bar"><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <ul>
-      <li>Move rules into <code>packages/core</code>, <code>shared</code>, <code>i18n</code>. Web server actions switch to them, with no visible change.</li>
+      <li>Move rules into <code>apps/web/lib</code>, <code>packages/shared</code>, <code>packages/i18n</code>. Web server actions switch to them, with no visible change.</li>
       <li>Token sign-in, <code>/api/v1</code> for Home, Daily, Workers, Problems, Purchases, Uploads. Direct B2 uploads. DB migrations.</li>
       <li>PWA: icons, service worker, offline page, install card.</li>
       <li>In parallel: app shell with Expo Router, sign-in, role-based tabs, Telugu/English, light/dark.</li>
@@ -577,7 +577,7 @@ camera/2026-12-10/&lt;hhmm&gt;.jpg     B2 lifecycle rule: delete after 90 days</
   <h2><span class="n">17</span>Risks</h2>
   <div class="tw"><table>
     <tr><th>Risk</th><th>What we do</th></tr>
-    <tr><td>Rules drift between web and app</td><td>One <code>packages/core</code>; no logic in screens or route handlers; the permission matrix is tested.</td></tr>
+    <tr><td>Rules drift between web and app</td><td>One command layer in <code>apps/web/lib</code>; no logic in screens or route handlers; the permission matrix is tested.</td></tr>
     <tr><td>Duplicate rows from offline retries</td><td>Idempotency keys on the server; unique constraints on bills and attendance already exist.</td></tr>
     <tr><td>Store review delays (iOS)</td><td>The crew uses internal builds from week 4; store review isn't on the critical path.</td></tr>
     <tr><td>Expo + pnpm monorepo setup</td><td>Set up in week 0 and build on both platforms before writing features.</td></tr>

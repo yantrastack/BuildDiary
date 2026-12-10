@@ -1,10 +1,39 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": ["DATABASE_URL", "DATABASE_AUTH_TOKEN", "APP_SECRET", "OPENROUTER_API_KEY", "B2_REGION", "B2_KEY_ID", "B2_APP_KEY", "B2_BUCKET", "SETUP_CODE", "CRON_SECRET", "APP_URL"],
+  "globalEnv": [
+    "DATABASE_URL",
+    "DATABASE_AUTH_TOKEN",
+    "APP_SECRET",
+    "OPENROUTER_API_KEY",
+    "B2_REGION",
+    "B2_KEY_ID",
+    "B2_APP_KEY",
+    "B2_BUCKET",
+    "SETUP_CODE",
+    "CRON_SECRET",
+    "APP_URL",
+    "VAPID_PUBLIC_KEY",
+    "VAPID_PRIVATE_KEY"
+  ],
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**"] },
-    "dev": { "cache": false, "persistent": true },
-    "typecheck": { "dependsOn": ["^typecheck"] },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
     "test": {}
   }
 }

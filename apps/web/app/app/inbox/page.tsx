@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db, documents, users, eq, desc } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { folder, readerFor, canSeeFolder } from "@/lib/folders";
+import { folder, readerFor, canSeeFolder } from "@site/shared";
 import { fmtWhen } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";

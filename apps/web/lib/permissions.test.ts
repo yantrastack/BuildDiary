@@ -23,7 +23,7 @@ describe("can", () => {
   });
 });
 
-import { canSeeFolder } from "./folders";
+import { canSeeFolder } from "@site/shared";
 describe("canSeeFolder", () => {
   it("keeps bills and loan papers from people with Hide money", () => {
     const fam = { role: "family", hideMoney: true };

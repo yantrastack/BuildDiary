@@ -17,7 +17,7 @@ Reply in ${user.locale === "te" ? "Telugu (simple spoken Telugu; keep material n
 }
 
 /** One question to the AI helper, from the web chat or Telegram. Logged with tokens and cost. */
-export async function ask(user: User, messages: Message[], channel: "web" | "telegram") {
+export async function ask(user: User, messages: Message[], channel: "web" | "telegram" | "app") {
   const ai = await getAI();
   const web = (await getSetting("web_search")) === "1";
   const input = messages.filter((m) => m.role === "user").at(-1);

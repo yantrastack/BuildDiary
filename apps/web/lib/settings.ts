@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { db, settings, eq, dataDir } from "@site/db";
 
-const SECRET_KEYS = new Set(["openrouter_key", "telegram_token", "telegram_secret"]);
+const SECRET_KEYS = new Set(["openrouter_key", "telegram_token", "telegram_secret", "vapid_private"]);
 
 function appKey() {
   let secret = process.env.APP_SECRET;
@@ -15,6 +15,9 @@ function appKey() {
   }
   return crypto.createHash("sha256").update(secret).digest();
 }
+
+/** Short signature for URLs this server hands out (local uploads in development). */
+export const hmac = (text: string) => crypto.createHmac("sha256", appKey()).update(text).digest("base64url").slice(0, 32);
 
 export function encrypt(text: string) {
   const iv = crypto.randomBytes(12);

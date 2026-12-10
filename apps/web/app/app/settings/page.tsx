@@ -1,16 +1,20 @@
 import Link from "next/link";
-import { db, users, agentRuns, asc, gte, sql } from "@site/db";
+import { db, users, agentRuns, sessions, siteDevices, asc, desc, eq, gte, sql } from "@site/db";
+import { fmtWhen } from "@site/shared";
 import { listModels } from "@site/ai";
 import { ctx } from "@/lib/ctx";
 import { getAI, getSetting, mask, DEFAULT_MODELS } from "@/lib/settings";
 import { ROLES } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Submit } from "@/components/submit";
-import { saveAI, saveTelegram, saveProject, addUser, updateUser } from "./actions";
+import { saveAI, saveTelegram, saveProject, addUser, updateUser, setDevice, signOutPhone } from "./actions";
+import { DeviceForm } from "./device-form";
 
 export default async function Settings({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const { t, locale, user: me } = await ctx("settings");
   const sp = await searchParams;
+  const [devices, phones] = await Promise.all([db.select().from(siteDevices),
+    db.select({ id: sessions.id, device: sessions.deviceName, seen: sessions.lastSeenAt, name: users.name }).from(sessions).innerJoin(users, eq(users.id, sessions.userId)).where(eq(sessions.client, "app")).orderBy(desc(sessions.lastSeenAt))]);
   const [ai, rawKey, web, tgUser, start, people, models, usage] = await Promise.all([
     getAI(), getSetting("openrouter_key"), getSetting("web_search"), getSetting("telegram_username"), getSetting("start_date"),
     db.select().from(users).orderBy(asc(users.id)), listModels().catch(() => []),
@@ -59,6 +63,26 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         <Link href="/app/stages" className="more-link">Edit stages and progress</Link>
       </section>
 
+      <section className="card stack" id="devices">
+        <h2>Site devices</h2>
+        <p className="note">ESP32 boards at site: the watcher sends a heartbeat every minute (power and internet) and camera snapshots; the beacon proves people are on site. Firmware is in <code>apps/firmware</code>.</p>
+        {devices.map((d) => (
+          <form key={d.id} action={setDevice} className="row"><input type="hidden" name="id" value={d.id} />
+            <div className="main"><div className="t">{d.name}</div><div className="m">{d.kind}, {d.status}{d.lastSeenAt ? `, last heard ${fmtWhen(d.lastSeenAt)}` : ""}</div></div>
+            <button className="btn sm" name="off" value={d.status === "off" ? "0" : "1"}>{d.status === "off" ? "Turn on" : "Turn off"}</button>
+            <button className="btn sm danger" name="delete" value="1">Delete</button>
+          </form>))}
+        <DeviceForm />
+      </section>
+      <section className="card stack" id="phones">
+        <h2>Phones signed in</h2>
+        {phones.map((p) => (
+          <form key={p.id} action={signOutPhone} className="row"><input type="hidden" name="sid" value={p.id} />
+            <div className="main"><div className="t">{p.name}</div><div className="m">{p.device ?? "Phone"}{p.seen ? `, last used ${fmtWhen(p.seen)}` : ""}</div></div>
+            <button className="btn sm danger">Sign out</button>
+          </form>))}
+        {!phones.length && <div className="empty">No phones signed in to the app yet.</div>}
+      </section>
       <section className="stack" id="people">
         <h2 style={{ fontSize: 19, margin: "8px 2px 0" }}>People & access</h2>
         <p className="note" style={{ margin: 0 }}>Roles are a starting point. Hide money: no ₹ anywhere for that person. Needs review: their uploads wait in the inbox.</p>

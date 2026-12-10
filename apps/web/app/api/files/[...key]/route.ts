@@ -1,7 +1,7 @@
 import { db, documents, eq } from "@site/db";
 import { getUser } from "@/lib/auth";
 import { can } from "@site/shared";
-import { folderPerm } from "@/lib/folders";
+import { folderPerm } from "@site/shared";
 import { getFile, validKey } from "@/lib/storage";
 
 /** Files are never public. Bills and loan papers also need the money permission; anyone may open their own upload. */

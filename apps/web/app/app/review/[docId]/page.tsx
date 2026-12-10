@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { db, documents, contacts, permits, bills, users, eq, and, sql, asc } from "@site/db";
 import type { BillData, PermitData, QuoteData } from "@site/ai";
 import { ctx } from "@/lib/ctx";
-import { readerFor, folder, canSeeFolder } from "@/lib/folders";
+import { readerFor, folder, canSeeFolder } from "@site/shared";
 import { getStages } from "@/lib/queries";
 import { inr, today, fmtWhen } from "@site/shared";
 import { itemsTotal } from "@site/shared";

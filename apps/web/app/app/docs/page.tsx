@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db, documents, ne, desc, sql, like, or, and } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { FOLDERS, folder } from "@/lib/folders";
+import { FOLDERS, folder } from "@site/shared";
 import type { Perm } from "@site/shared";
 import { fmtWhen } from "@site/shared";
 import { AppBar } from "@/components/appbar";

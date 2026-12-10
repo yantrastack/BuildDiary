@@ -3,7 +3,8 @@ import crypto from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { db, users, sessions, eq, and, ne } from "@site/db";
+import { db, users, sessions, siteDevices, eq, and, ne } from "@site/db";
+import { createDevice } from "@/lib/devices";
 import { requireUser, hashPassword, normalisePhone } from "@/lib/auth";
 import { setSetting } from "@/lib/settings";
 import { isRole, ROLE_DEFAULTS } from "@site/shared";
@@ -99,4 +100,32 @@ export async function updateUser(fd: FormData) {
   if (!active) await db.delete(sessions).where(eq(sessions.userId, id));
   await audit(owner.id, "update", "user", id, { role, active });
   back("people");
+}
+
+/** Returns the new board's key so the form can show it once. Never put it in a URL. */
+export async function addDevice(_prev: { key?: string; name?: string; error?: string } | null, fd: FormData) {
+  const user = await requireUser("settings");
+  const kind = str(fd, "kind"), name = str(fd, "name");
+  if (!name || !["esp32", "beacon", "camera"].includes(kind)) return { error: "Give the board a name." };
+  const { key, device } = await createDevice(user, { kind: kind as "esp32", name });
+  await audit(user.id, "create", "device", device.id);
+  revalidatePath("/app/settings");
+  return { key, name };
+}
+
+export async function setDevice(fd: FormData) {
+  const user = await requireUser("settings");
+  const id = Number(fd.get("id"));
+  if (fd.get("delete") === "1") await db.delete(siteDevices).where(eq(siteDevices.id, id));
+  else await db.update(siteDevices).set({ status: fd.get("off") === "1" ? "off" : "new" }).where(eq(siteDevices.id, id));
+  await audit(user.id, "update", "device", id);
+  back("devices");
+}
+
+/** Sign one phone out (lost or shared phone). */
+export async function signOutPhone(fd: FormData) {
+  const user = await requireUser("settings");
+  await db.delete(sessions).where(and(eq(sessions.id, str(fd, "sid")), eq(sessions.client, "app")));
+  await audit(user.id, "revoke", "session", null);
+  back("phones");
 }
