@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Diary · Owner tools</title>
+<meta name="theme-color" content="#1F3A93">
+<style>
+:root{--ink:#14213D;--muted:#5B6478;--line:#DCE1EA;--bg:#EEF1F6;--s:#fff;--s2:#F4F6FA;--blue:#1F3A93;--blue2:#2B4BB5;--hv:#FFC21A;--ok:#1E8E5A;--bad:#D23C3C}
+@media (prefers-color-scheme:dark){:root{--ink:#E8ECF6;--muted:#9AA4BD;--line:#2A3558;--bg:#0B1126;--s:#131B38;--s2:#1A2447;--blue:#1A2C6E;--blue2:#6E8DF0;--ok:#4CC488;--bad:#FF6B6B}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--blue);color:#fff;padding:1rem 1rem .8rem}header h1{margin:0;font-size:1.3rem}header p{margin:.2rem 0 0;opacity:.85;font-size:.85rem}
+nav{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem;background:var(--s);position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+nav button{flex:none;border:1.5px solid var(--line);background:var(--s2);color:var(--ink);border-radius:99px;padding:.45rem .8rem;font:600 .85rem system-ui}
+nav button[aria-selected=true]{background:var(--hv);border-color:var(--hv);color:#14213D}
+main{max-width:40rem;margin:0 auto;padding:.8rem}
+section{display:none;background:var(--s);border-radius:16px;padding:1rem;margin-bottom:1rem}section.on{display:block}
+h2{margin:0 0 .5rem;font-size:1.15rem}h3{margin:1rem 0 .4rem;font-size:1rem}
+.muted{color:var(--muted);font-size:.85rem}
+label{display:block;font-size:.8rem;color:var(--muted);margin:.5rem 0 .2rem}
+input,select,textarea{width:100%;padding:.6rem;border:1.5px solid var(--line);border-radius:10px;background:var(--s2);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem}
+.btn{border:0;border-radius:12px;padding:.7rem 1rem;font:700 .95rem system-ui;background:var(--blue2);color:#fff;margin:.5rem .4rem 0 0}
+.btn.y{background:var(--hv);color:#14213D}.btn.g{background:var(--s2);color:var(--ink);border:1.5px solid var(--line)}
+.big{font:800 2.2rem/1.1 system-ui;margin:.4rem 0}.res{background:var(--s2);border-radius:12px;padding:.8rem;margin-top:.6rem}
+.res b{font-size:1.1rem}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:.4rem;border-bottom:1px solid var(--line);text-align:left}
+video,canvas.shot{width:100%;border-radius:12px;background:#000}#gallery img{width:31%;margin:1%;border-radius:8px}
+.bubble{width:200px;height:200px;border-radius:50%;margin:1rem auto;border:3px solid var(--line);position:relative;background:var(--s2)}
+.bubble::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border:2px solid var(--muted);border-radius:50%}
+#dot{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--ok);left:50%;top:50%}
+.dial{width:200px;height:200px;margin:1rem auto;border-radius:50%;border:3px solid var(--line);position:relative;background:var(--s2)}
+#needle{position:absolute;left:50%;top:10px;width:4px;height:90px;margin-left:-2px;background:var(--bad);transform-origin:50% 90px;border-radius:2px}
+.warn{border-left:4px solid var(--hv);background:var(--s2);padding:.6rem .8rem;border-radius:0 10px 10px 0;font-size:.85rem;margin:.6rem 0}
+</style>
+</head>
+<body>
+<header><h1>Owner tools</h1><p>Camera, tape, plot, marking-out, level, compass and material maths for starting construction. Everything stays on this phone.</p></header>
+<nav id="tabs"></nav>
+<main>
+
+<section id="camera" data-t="📷 Camera">
+  <h2>Site camera</h2>
+  <p class="muted">Each photo gets the date, time, GPS and your note stamped on it, then downloads to the phone.</p>
+  <video id="vid" playsinline autoplay muted></video>
+  <label>Note on photo</label><input id="camNote" placeholder="e.g. North-east corner peg">
+  <button class="btn" id="camStart">Start camera</button><button class="btn y" id="snap">Take photo</button><button class="btn g" id="flip">Flip</button>
+  <div id="camGeo" class="muted"></div>
+  <div id="gallery"></div>
+</section>
+
+<section id="tape" data-t="📏 Tape 100 m">
+  <h2>Tape log (up to 100 m)</h2>
+  <p class="muted">Write down every tape reading here with a label, in feet-inches or metres. Totals and conversions are worked out for you.</p>
+  <div class="row">
+    <div><label>What</label><input id="tLabel" placeholder="East boundary"></div>
+    <div><label>Feet</label><input id="tFt" type="number" inputmode="decimal"></div>
+    <div><label>Inches</label><input id="tIn" type="number" inputmode="decimal"></div>
+    <div><label>or Metres</label><input id="tM" type="number" inputmode="decimal"></div>
+  </div>
+  <button class="btn y" id="tAdd">Add reading</button><button class="btn g" id="tCsv">Download CSV</button><button class="btn g" id="tClear">Clear</button>
+  <table><thead><tr><th>What</th><th>ft-in</th><th>m</th><th></th></tr></thead><tbody id="tRows"></tbody></table>
+  <h3>GPS walking tape (rough)</h3>
+  <p class="muted">Stand at the start and tap Start. Walk to the end and tap Stop. GPS is off by 3–10 m, so use it only for long rough distances, never for marking out.</p>
+  <button class="btn" id="gStart">Start</button><button class="btn y" id="gStop">Stop</button>
+  <div class="res" id="gOut">—</div>
+</section>
+
+<section id="plot" data-t="🗺 Plot area">
+  <h2>Plot area from 4 sides</h2>
+  <p class="muted">Enter all 4 sides and one diagonal in feet. This works for odd-shaped plots, not just rectangles. It splits the plot into 2 triangles.</p>
+  <div class="row">
+    <div><label>Side A (front)</label><input id="pa" type="number"></div>
+    <div><label>Side B (right)</label><input id="pb" type="number"></div>
+    <div><label>Side C (back)</label><input id="pc" type="number"></div>
+    <div><label>Side D (left)</label><input id="pd" type="number"></div>
+    <div><label>Diagonal A/B corner → C/D corner</label><input id="pdg" type="number"></div>
+  </div>
+  <button class="btn y" id="pCalc">Work out area</button>
+  <div class="res" id="pOut">—</div>
+</section>
+
+<section id="mark" data-t="📐 Marking-out">
+  <h2>Square corner check (3-4-5)</h2>
+  <p class="muted">Pegging the house or a room: enter the length and width. The two diagonals must match the number below. If they don't, the corner isn't square.</p>
+  <div class="row"><div><label>Length (ft)</label><input id="mL" type="number"></div><div><label>Width (ft)</label><input id="mW" type="number"></div></div>
+  <div class="row"><div><label>Diagonal 1 measured (ft)</label><input id="mD1" type="number"></div><div><label>Diagonal 2 measured (ft)</label><input id="mD2" type="number"></div></div>
+  <button class="btn y" id="mCalc">Check</button>
+  <div class="res" id="mOut">—</div>
+  <div class="warn">Quick 3-4-5 trick: 3 ft along one string, 4 ft along the other. The gap between the two marks must be exactly 5 ft. Use 6-8-10 or 9-12-15 for bigger corners.</div>
+</section>
+
+<section id="level" data-t="🫧 Level">
+  <h2>Spirit level</h2>
+  <p class="muted">Lay the phone flat on the surface, or stand it against a column to check plumb. Tap Calibrate on a surface you know is level, because phone cases sit unevenly.</p>
+  <div class="bubble"><div id="dot"></div></div>
+  <div class="big" id="lvl" style="text-align:center">—</div>
+  <button class="btn" id="lvlStart">Start</button><button class="btn g" id="lvlCal">Calibrate</button>
+</section>
+
+<section id="compass" data-t="🧭 Compass">
+  <h2>Compass / directions</h2>
+  <p class="muted">Use it for plot facing and Vastu checks. Keep 1 m away from steel rods, cars and mobiles. Move the phone in a figure 8 first to calibrate.</p>
+  <div class="dial"><div id="needle"></div></div>
+  <div class="big" id="cmp" style="text-align:center">—</div>
+  <button class="btn" id="cmpStart">Start</button>
+</section>
+
+<section id="calc" data-t="🧱 Materials">
+  <h2>Material maths</h2>
+  <h3>Concrete (RCC / PCC)</h3>
+  <div class="row">
+    <div><label>Length (ft)</label><input id="cL" type="number"></div><div><label>Width (ft)</label><input id="cW" type="number"></div>
+    <div><label>Thickness (in)</label><input id="cT" type="number"></div>
+    <div><label>Mix</label><select id="cMix"><option value="1,1.5,3">M20 (1:1.5:3)</option><option value="1,2,4">M15 (1:2:4)</option><option value="1,3,6">PCC M7.5 (1:3:6)</option><option value="1,4,8">PCC M5 (1:4:8)</option></select></div>
+  </div>
+  <button class="btn y" id="cCalc">Work out</button><div class="res" id="cOut">—</div>
+  <h3>Brick / block wall</h3>
+  <div class="row">
+    <div><label>Wall length (ft)</label><input id="bL" type="number"></div><div><label>Height (ft)</label><input id="bH" type="number"></div>
+    <div><label>Thickness</label><select id="bT"><option value="9">9 in</option><option value="4.5">4.5 in</option></select></div>
+  </div>
+  <button class="btn y" id="bCalc">Work out</button><div class="res" id="bOut">—</div>
+  <h3>Steel weight</h3>
+  <div class="row">
+    <div><label>Bar dia (mm)</label><select id="sD"><option>8</option><option>10</option><option selected>12</option><option>16</option><option>20</option><option>25</option></select></div>
+    <div><label>Number of bars</label><input id="sN" type="number"></div><div><label>Length each (m)</label><input id="sLen" type="number" value="12"></div>
+  </div>
+  <button class="btn y" id="sCalc">Work out</button><div class="res" id="sOut">—</div>
+  <p class="muted">These are thumb rules with wastage included. Check them against your engineer's BOQ before ordering.</p>
+</section>
+
+<section id="units" data-t="🔁 Units">
+  <h2>Unit converter</h2>
+  <div class="row"><div><label>Length</label><input id="uLen" type="number" placeholder="value"></div>
+  <div><label>From</label><select id="uLenU"><option value="0.3048">feet</option><option value="1">metres</option><option value="0.0254">inches</option><option value="0.9144">yards</option></select></div></div>
+  <div class="res" id="uLenOut">—</div>
+  <div class="row"><div><label>Area</label><input id="uAr" type="number" placeholder="value"></div>
+  <div><label>From</label><select id="uArU"><option value="0.09290304">sq ft</option><option value="1">sq m</option><option value="0.83612736">sq yards (gaj)</option><option value="101.17141">guntas</option><option value="4046.8564">acres</option><option value="10000">hectares</option></select></div></div>
+  <div class="res" id="uArOut">—</div>
+</section>
+
+<section id="notes" data-t="✅ Start checklist">
+  <h2>Before construction starts</h2>
+  <p class="muted">Tick items off as you go. Your ticks are saved on this phone.</p>
+  <div id="chk"></div>
+  <label>Notes</label><textarea id="noteTxt" rows="5" placeholder="Anything to remember…"></textarea>
+</section>
+
+</main>
+<script>
+const $ = (id) => document.getElementById(id), v = (id) => parseFloat($(id).value) || 0;
+const store = { get: (k, d) => JSON.parse(localStorage.getItem("ot_" + k) || JSON.stringify(d)), set: (k, x) => localStorage.setItem("ot_" + k, JSON.stringify(x)) };
+const ftin = (m) => { const t = m / 0.0254, f = Math.floor(t / 12); return `${f}′ ${(t - f * 12).toFixed(1)}″`; };
+const n = (x, d = 2) => x.toLocaleString("en-IN", { maximumFractionDigits: d });
+
+/* tabs */
+const secs = [...document.querySelectorAll("section")];
+secs.forEach((s, i) => { const b = document.createElement("button"); b.textContent = s.dataset.t; b.onclick = () => show(i); $("tabs").append(b); });
+function show(i) { secs.forEach((s, j) => s.classList.toggle("on", i === j)); [...$("tabs").children].forEach((b, j) => b.setAttribute("aria-selected", i === j)); }
+show(0);
+
+/* camera */
+let stream, facing = "environment", pos = null;
+navigator.geolocation?.watchPosition((p) => { pos = p.coords; $("camGeo").textContent = `GPS ${pos.latitude.toFixed(6)}, ${pos.longitude.toFixed(6)} ±${Math.round(pos.accuracy)} m`; }, () => { $("camGeo").textContent = "Location is off. Photos are saved without GPS."; }, { enableHighAccuracy: true });
+async function startCam() {
+  stream?.getTracks().forEach((t) => t.stop());
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 } }, audio: false }); $("vid").srcObject = stream; }
+  catch (e) { alert("Camera not available: " + e.message + "\nOpen this page over https or localhost."); }
+}
+$("camStart").onclick = startCam;
+$("flip").onclick = () => { facing = facing === "environment" ? "user" : "environment"; startCam(); };
+$("snap").onclick = () => {
+  const vd = $("vid"); if (!vd.videoWidth) return alert("Start the camera first.");
+  const c = document.createElement("canvas"); c.width = vd.videoWidth; c.height = vd.videoHeight;
+  const x = c.getContext("2d"); x.drawImage(vd, 0, 0);
+  const lines = [new Date().toLocaleString("en-IN"), pos ? `${pos.latitude.toFixed(6)}, ${pos.longitude.toFixed(6)} ±${Math.round(pos.accuracy)}m` : "No GPS", $("camNote").value].filter(Boolean);
+  const fs = Math.round(c.width / 40); x.font = `bold ${fs}px system-ui`;
+  x.fillStyle = "rgba(0,0,0,.55)"; x.fillRect(0, c.height - fs * 1.4 * lines.length - fs * .6, c.width, fs * 1.4 * lines.length + fs * .6);
+  x.fillStyle = "#FFC21A"; lines.forEach((l, i) => x.fillText(l, fs * .6, c.height - fs * 1.4 * (lines.length - i - 1) - fs * .6));
+  c.toBlob((b) => {
+    const url = URL.createObjectURL(b), a = document.createElement("a");
+    a.href = url; a.download = `site-${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`; a.click();
+    const img = new Image(); img.src = url; $("gallery").prepend(img);
+  }, "image/jpeg", 0.9);
+};
+
+/* tape log */
+let tape = store.get("tape", []);
+function drawTape() {
+  $("tRows").innerHTML = tape.map((t, i) => `<tr><td>${t.l.replace(/</g, "&lt;")}</td><td>${ftin(t.m)}</td><td>${t.m.toFixed(3)}</td><td><button class="btn g" style="margin:0;padding:.2rem .5rem" onclick="tape.splice(${i},1);store.set('tape',tape);drawTape()">✕</button></td></tr>`).join("")
+    + (tape.length ? `<tr><th>Total</th><th>${ftin(tape.reduce((s, t) => s + t.m, 0))}</th><th>${tape.reduce((s, t) => s + t.m, 0).toFixed(3)}</th><th></th></tr>` : "");
+}
+$("tAdd").onclick = () => {
+  const m = v("tM") || (v("tFt") * 12 + v("tIn")) * 0.0254;
+  if (m <= 0 || m > 100) return alert("Enter a reading between 0 and 100 m (328 ft).");
+  tape.push({ l: $("tLabel").value || `Reading ${tape.length + 1}`, m }); store.set("tape", tape);
+  ["tLabel", "tFt", "tIn", "tM"].forEach((k) => ($(k).value = "")); drawTape();
+};
+$("tClear").onclick = () => { if (confirm("Delete all readings?")) { tape = []; store.set("tape", tape); drawTape(); } };
+$("tCsv").onclick = () => {
+  const csv = "What,Feet-inches,Metres\n" + tape.map((t) => `"${t.l.replace(/"/g, '""')}",${ftin(t.m)},${t.m.toFixed(3)}`).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "tape-readings.csv"; a.click();
+};
+drawTape();
+let gA = null;
+const hav = (a, b) => { const R = 6371000, r = Math.PI / 180, dLa = (b.latitude - a.latitude) * r, dLo = (b.longitude - a.longitude) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.latitude * r) * Math.cos(b.latitude * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+$("gStart").onclick = () => { if (!pos) return alert("Waiting for GPS. Stand in the open and try again."); gA = { ...pos, latitude: pos.latitude, longitude: pos.longitude, accuracy: pos.accuracy }; $("gOut").textContent = `Start saved (±${Math.round(gA.accuracy)} m). Walk to the end and tap Stop.`; };
+$("gStop").onclick = () => { if (!gA || !pos) return; const d = hav(gA, pos), err = Math.round(gA.accuracy + pos.accuracy);
+  $("gOut").innerHTML = `<b>${d.toFixed(1)} m</b> (${ftin(d)}) · could be off by up to ±${err} m`; };
+
+/* plot area: two triangles, Heron's formula */
+$("pCalc").onclick = () => {
+  const [a, b, c, d, g] = ["pa", "pb", "pc", "pd", "pdg"].map(v);
+  const her = (x, y, z) => { const s = (x + y + z) / 2, k = s * (s - x) * (s - y) * (s - z); return k > 0 ? Math.sqrt(k) : NaN; };
+  const area = her(a, b, g) + her(c, d, g);
+  if (!(area > 0)) return ($("pOut").textContent = "These sides and diagonal can't make a plot. Check the numbers.");
+  $("pOut").innerHTML = `<b>${n(area)} sq ft</b> · ${n(area / 9)} sq yards (gaj) · ${n(area * 0.09290304)} sq m · ${n(area / 1089, 3)} guntas`;
+};
+
+/* marking out */
+$("mCalc").onclick = () => {
+  const L = v("mL"), W = v("mW"), want = Math.hypot(L, W);
+  let out = `Both diagonals should be <b>${want.toFixed(2)} ft</b> (${Math.floor(want)}′ ${((want % 1) * 12).toFixed(1)}″)`;
+  if (v("mD1") && v("mD2")) {
+    const diff = Math.abs(v("mD1") - v("mD2")) * 12;
+    out += `<br>Your diagonals differ by <b>${diff.toFixed(1)} in</b>: ` + (diff <= 0.5 ? `<span style="color:var(--ok)">square ✓</span>` : `<span style="color:var(--bad)">not square. Move one corner by about ${(diff / 2).toFixed(1)} in and measure again.</span>`);
+  }
+  $("mOut").innerHTML = out;
+};
+
+/* level & compass (iOS needs a permission tap) */
+async function motionOK() { if (typeof DeviceOrientationEvent?.requestPermission === "function") return (await DeviceOrientationEvent.requestPermission()) === "granted"; return true; }
+let cal = store.get("cal", { b: 0, g: 0 }), last = { b: 0, g: 0 };
+$("lvlStart").onclick = async () => {
+  if (!(await motionOK())) return alert("Motion permission denied.");
+  addEventListener("deviceorientation", (e) => {
+    last = { b: e.beta ?? 0, g: e.gamma ?? 0 }; const b = last.b - cal.b, g = last.g - cal.g;
+    $("dot").style.left = 50 + Math.max(-45, Math.min(45, g * 4.5)) + "%"; $("dot").style.top = 50 + Math.max(-45, Math.min(45, b * 4.5)) + "%";
+    const t = Math.hypot(b, g); $("dot").style.background = t < 0.5 ? "var(--ok)" : t < 2 ? "var(--hv)" : "var(--bad)";
+    $("lvl").textContent = `${b.toFixed(1)}° · ${g.toFixed(1)}°`;
+  });
+};
+$("lvlCal").onclick = () => { cal = { ...last }; store.set("cal", cal); };
+const DIRS = ["N North · ఉత్తరం", "NE Ishanya · ఈశాన్యం", "E East · తూర్పు", "SE Agneya · ఆగ్నేయం", "S South · దక్షిణం", "SW Nairuti · నైరుతి", "W West · పడమర", "NW Vayavya · వాయవ్యం"];
+$("cmpStart").onclick = async () => {
+  if (!(await motionOK())) return alert("Motion permission denied.");
+  const h = (e) => {
+    const deg = e.webkitCompassHeading ?? (e.absolute && e.alpha != null ? 360 - e.alpha : null);
+    if (deg == null) return ($("cmp").textContent = "No compass on this device/browser");
+    $("needle").style.transform = `rotate(${-deg}deg)`;
+    $("cmp").innerHTML = `${Math.round(deg)}°<div class="muted" style="font-size:1rem">${DIRS[Math.round(deg / 45) % 8]}</div>`;
+  };
+  addEventListener("deviceorientationabsolute", h); addEventListener("deviceorientation", h);
+};
+
+/* materials */
+$("cCalc").onclick = () => {
+  const wet = v("cL") * v("cW") * (v("cT") / 12) * 0.0283168, dry = wet * 1.54 * 1.05; // 1.54 dry-volume factor, 5% wastage
+  const [c, s, a] = $("cMix").value.split(",").map(Number), sum = c + s + a;
+  const cem = dry * c / sum, bags = cem / 0.0347; // 1 bag = 50 kg = 0.0347 m³
+  $("cOut").innerHTML = `Wet volume <b>${n(wet)} m³</b> (${n(wet * 35.3147, 1)} cft)<br>Cement <b>${Math.ceil(bags)} bags</b> · Sand <b>${n(dry * s / sum * 35.3147, 0)} cft</b> · Aggregate <b>${n(dry * a / sum * 35.3147, 0)} cft</b>`;
+};
+$("bCalc").onclick = () => {
+  const vol = v("bL") * v("bH") * (v("bT") / 12) * 0.0283168; // m³
+  const bricks = vol * 500 * 1.05; // ~500 bricks per m³ incl. mortar joints, 5% wastage
+  const mortar = vol * 0.3 * 1.33, cem = mortar / 7 / 0.0347; // 1:6 mortar
+  $("bOut").innerHTML = `<b>${Math.ceil(bricks)} bricks</b> · Cement <b>${Math.ceil(cem)} bags</b> · Sand <b>${n(mortar * 6 / 7 * 35.3147, 0)} cft</b> (1:6 mortar)`;
+};
+$("sCalc").onclick = () => {
+  const d = v("sD"), kgm = d * d / 162, kg = kgm * v("sN") * v("sLen");
+  $("sOut").innerHTML = `${n(kgm, 3)} kg/m · <b>${n(kg, 1)} kg</b> (${n(kg / 1000, 3)} tonnes)`;
+};
+
+/* units */
+const convLen = () => { const m = v("uLen") * +$("uLenU").value; $("uLenOut").innerHTML = `${n(m, 3)} m · ${n(m / 0.3048, 3)} ft (${ftin(m)}) · ${n(m / 0.9144, 3)} yd`; };
+const convAr = () => { const m = v("uAr") * +$("uArU").value; $("uArOut").innerHTML = `${n(m)} sq m · ${n(m / 0.09290304)} sq ft · ${n(m / 0.83612736)} gaj · ${n(m / 101.17141, 3)} guntas · ${n(m / 4046.8564, 4)} acres`; };
+["uLen", "uLenU"].forEach((k) => ($(k).oninput = convLen)); ["uAr", "uArU"].forEach((k) => ($(k).oninput = convAr));
+
+/* checklist */
+const ITEMS = ["Plot boundary survey & stones fixed", "Link documents / EC / title checked", "Building permission (GHMC/DTCP/municipality) approved", "Approved plan copy on site", "Soil test done", "Structural drawings from engineer", "Temporary power connection", "Water source / borewell / tank", "Material storage shed & watchman", "Site cleared & levelled", "Bhoomi puja date", "Centre-line marking checked with diagonals", "Builder/mastri agreement signed", "Labour insurance / safety (helmets, shoes)", "Home loan first tranche requested", "Photo of plot from all 4 corners (before work)"];
+let done = store.get("chk", {});
+$("chk").innerHTML = ITEMS.map((t, i) => `<label style="display:flex;gap:.6rem;align-items:center;font-size:1rem;color:var(--ink)"><input type="checkbox" style="width:auto" data-i="${i}" ${done[i] ? "checked" : ""}>${t}</label>`).join("");
+$("chk").onchange = (e) => { done[e.target.dataset.i] = e.target.checked; store.set("chk", done); };
+$("noteTxt").value = store.get("note", ""); $("noteTxt").oninput = (e) => store.set("note", e.target.value);
+</script>
+</body>
+</html>

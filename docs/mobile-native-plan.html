@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Diary — Full plan: Android + iOS app, PWA, API, data and storage</title>
+<style>
+  :root {
+    --ink: #14213D; --muted: #5B6478; --line: #DCE1EA; --bg: #EEF1F6;
+    --surface: #FFFFFF; --surface-2: #F4F6FA;
+    --blue: #1F3A93; --blue-2: #2B4BB5; --blue-soft: #E6ECFA;
+    --hivis: #FFC21A; --done: #1E8E5A; --done-soft: #E3F4EB;
+    --alert: #D23C3C; --alert-soft: #FBE7E7; --wait: #B86E00; --wait-soft: #FFF2D9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #E8ECF6; --muted: #9AA4BD; --line: #2A3558; --bg: #0B1126;
+      --surface: #131B38; --surface-2: #1A2447; --blue: #1A2C6E; --blue-2: #6E8DF0;
+      --blue-soft: #1C2A5C; --done: #4CC488; --done-soft: #14342A;
+      --alert: #FF6B6B; --alert-soft: #3A1A22; --wait: #F0B343; --wait-soft: #3A2D12;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--bg);
+    font: 400 16px/1.55 "Anek Telugu", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1rem 4rem; }
+  .hero { background:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0/16px 16px,
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0/16px 16px, var(--blue);
+    color: #fff; border-radius: 0 0 22px 22px; padding: 2.25rem 1.5rem 1.75rem; margin-bottom: 1rem; }
+  .eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hivis); margin: 0 0 .4rem; font-weight: 700; }
+  h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: 0 0 .6rem; line-height: 1.1; letter-spacing: -.02em; }
+  .hero p { margin: 0; opacity: .9; max-width: 46rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .stats span { background: rgba(255,255,255,.12); border-radius: 99px; padding: .25rem .75rem; font-size: .85rem; }
+  .stats b { color: var(--hivis); }
+  nav.toc { background: var(--surface); border-radius: 14px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .88rem; }
+  nav.toc a { color: var(--blue-2); text-decoration: none; margin-right: .9rem; white-space: nowrap; line-height: 2; }
+  section { background: var(--surface); border-radius: 18px; padding: 1.35rem 1.4rem 1.5rem; margin-bottom: 1rem; scroll-margin-top: 1rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 .8rem; letter-spacing: -.01em; }
+  h2 .n { color: var(--muted); font-weight: 500; margin-right: .35rem; }
+  h3 { font-size: 1.02rem; margin: 1.2rem 0 .45rem; }
+  p { margin: 0 0 .8rem; } p:last-child { margin-bottom: 0; }
+  ul, ol { margin: .3rem 0 .8rem; padding-left: 1.25rem; } li { margin: .3rem 0; }
+  code { font: .85em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--surface-2); padding: .08rem .3rem; border-radius: 4px; }
+  pre { background: var(--surface-2); padding: .9rem 1rem; border-radius: 12px; overflow-x: auto; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; margin: .5rem 0 .9rem; }
+  .tw { overflow-x: auto; margin: .4rem 0 .7rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: .5rem .55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  tr.grp td { background: var(--surface-2); font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .callout { border-left: 4px solid var(--hivis); background: var(--wait-soft); padding: .8rem 1rem; border-radius: 0 12px 12px 0; margin: .4rem 0 .9rem; }
+  .callout.ok { border-color: var(--done); background: var(--done-soft); }
+  .callout.bad { border-color: var(--alert); background: var(--alert-soft); }
+  .chip { display: inline-block; font-size: .7rem; font-weight: 700; padding: .1rem .48rem; border-radius: 99px; white-space: nowrap; }
+  .c-ok { background: var(--done-soft); color: var(--done); }
+  .c-wait { background: var(--wait-soft); color: var(--wait); }
+  .c-bad { background: var(--alert-soft); color: var(--alert); }
+  .c-info { background: var(--blue-soft); color: var(--blue-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem; }
+  .card { background: var(--surface-2); border-radius: 12px; padding: .85rem 1rem; }
+  .card b { display: block; margin-bottom: .25rem; }
+  .card p, .card ul { font-size: .9rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  /* architecture diagram */
+  .arch { display: grid; gap: .6rem; margin: .5rem 0 1rem; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
+  .box { border: 1.5px solid var(--line); border-radius: 12px; padding: .65rem .8rem; background: var(--surface-2); font-size: .86rem; }
+  .box b { display: block; font-size: .92rem; }
+  .box.client { border-color: var(--blue-2); }
+  .box.server { border-color: var(--hivis); background: var(--wait-soft); }
+  .box.store { border-color: var(--done); }
+  .box.hw { border-style: dashed; }
+  .arrow { text-align: center; color: var(--muted); font-size: .8rem; }
+  .layer { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: .3rem; }
+  /* flow steps */
+  ol.flow { list-style: none; padding: 0; counter-reset: f; }
+  ol.flow li { counter-increment: f; position: relative; padding-left: 2.1rem; margin: .5rem 0; }
+  ol.flow li::before { content: counter(f); position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    background: var(--blue-2); color: #fff; font-size: .78rem; font-weight: 700; display: grid; place-items: center; }
+  /* timeline */
+  .phase { border: 1.5px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; margin: .7rem 0; }
+  .phase.rel { border-color: var(--done); }
+  .phase-h { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .3rem; }
+  .phase-h strong { font-size: 1.05rem; }
+  .phase .use { margin-top: .5rem; font-size: .9rem; background: var(--done-soft); color: var(--ink); border-radius: 8px; padding: .45rem .7rem; }
+  .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: .6rem 0 .2rem; }
+  .bar i { height: 8px; border-radius: 3px; background: var(--line); }
+  .bar i.on { background: var(--blue-2); }
+  .bar i.rel { background: var(--done); }
+  .yes { color: var(--done); font-weight: 700; }
+  .no { color: var(--muted); }
+  .part { color: var(--wait); font-weight: 700; }
+  .check li { list-style: none; margin-left: -1.25rem; }
+  .check li::before { content: "☐ "; color: var(--blue-2); }
+  footer { color: var(--muted); font-size: .82rem; text-align: center; margin-top: 1.5rem; }
+  @media print { body { background: #fff; } section, .phase, .card { break-inside: avoid; } nav.toc { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap" style="padding-bottom:0">
+    <p class="eyebrow">Site Diary · full plan · for review</p>
+    <h1>Android + iOS app, PWA web, one Next.js API</h1>
+    <p>One React Native (Expo) app for Android and iPhone, the existing Next.js site made into an installable PWA, and a single Next.js API behind both. Business rules live once in shared packages, so the web, the app, the AI helper and Telegram always agree. The app adds what a browser can't do well: geotagged photos, video straight to the cloud, offline capture, push notifications, phone sensors, the 2 ESP32 boards and the site camera.</p>
+    <div class="stats">
+      <span>Stack <b>Expo + Next.js 16</b></span>
+      <span>Platforms <b>Android · iOS · Web (PWA)</b></span>
+      <span>First app build to the crew <b>week 4</b></span>
+      <span>Store release <b>week 10</b></span>
+      <span>Extra hardware to buy <b>none</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a href="#decisions">1 Decisions</a><a href="#arch">2 How it fits</a><a href="#shared">3 Shared code</a><a href="#features">4 Features web / app</a>
+  <a href="#extras">5 App-only tools</a><a href="#api">6 API</a><a href="#db">7 Database</a><a href="#storage">8 Storage</a>
+  <a href="#offline">9 Offline</a><a href="#notify">10 Notifications</a><a href="#pwa">11 PWA &amp; responsive</a><a href="#iot">12 ESP32 &amp; camera</a>
+  <a href="#security">13 Security</a><a href="#timeline">14 Timeline</a><a href="#testing">15 Testing &amp; release</a><a href="#todo">16 What we need</a>
+  <a href="#risks">17 Risks</a><a href="#open">18 Open questions</a>
+</nav>
+
+<!-- 1 -->
+<section id="decisions">
+  <h2><span class="n">1</span>Decisions already made</h2>
+  <div class="tw"><table>
+    <tr><th>Topic</th><th>Decision</th><th>Why</th></tr>
+    <tr><td>Mobile</td><td><b>React Native with Expo</b> (custom dev build, EAS Build, EAS Update)</td><td>TypeScript like the web, so logic, types and translations are shared. One codebase for Android and iOS. Native modules allowed when a library is missing.</td></tr>
+    <tr><td>Platforms</td><td><b>Android and iOS together</b> from the first build</td><td>Same code; only store setup differs.</td></tr>
+    <tr><td>Backend</td><td><b>The existing Next.js app</b> on Vercel, new JSON routes under <code>/api/v1</code></td><td>No second server to run or pay for. Server actions for the web stay, and both call the same shared functions.</td></tr>
+    <tr><td>Web</td><td><b>Responsive site + installable PWA</b> (offline shell, web push)</td><td>Desktop and laptop users, and anyone without the app, get everything except the phone-hardware features.</td></tr>
+    <tr><td>Database</td><td>Turso (libSQL) via Drizzle, unchanged. SQLite on the phone for the offline queue and cache.</td><td>Additive migrations only, so no existing data is touched.</td></tr>
+    <tr><td>Files</td><td>Backblaze B2 (private bucket). Phones and browsers upload <b>directly</b> using short-lived signed URLs.</td><td>Removes Vercel's 4.5 MB request limit, which matters for video.</td></tr>
+    <tr><td>Hardware</td><td>No purchases. Use the 2 ESP32 boards and the camera you're already installing. Drop anything that needs a new device.</td><td>Your call. The Bluetooth laser meter is out; AR measuring is a "try, drop if weak" item.</td></tr>
+    <tr><td>Telegram</td><td>Stays as it is</td><td>Push notifications are added next to it, not instead of it.</td></tr>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section id="arch">
+  <h2><span class="n">2</span>How everything fits together</h2>
+  <div class="arch">
+    <div class="layer">People use</div>
+    <div class="row">
+      <div class="box client"><b>Android + iOS app</b>Expo / React Native. Camera, video, GPS, Bluetooth, sensors, push, offline queue in SQLite, token sign-in.</div>
+      <div class="box client"><b>Web + PWA</b>Next.js pages (server rendered), installable, offline shell, web push, cookie sign-in.</div>
+      <div class="box client"><b>Telegram bot</b>Unchanged: /today, /dues, photos, voice, evening summary.</div>
+    </div>
+    <div class="arrow">↓ HTTPS · JSON <code>/api/v1</code> (app, ESP32) · server actions (web) · webhook (Telegram) ↓</div>
+    <div class="layer">One server: Next.js 16 on Vercel</div>
+    <div class="row">
+      <div class="box server"><b>Thin entry points</b><code>app/api/v1/*</code> route handlers, server actions, Telegram webhook, cron. They only check sign-in, parse input with zod and call core.</div>
+      <div class="box server"><b>packages/core</b>All business rules: daily, attendance, problems, purchases, khata, bills, uploads, permissions, Hide money, notifications.</div>
+      <div class="box server"><b>packages/ai</b>OpenRouter: bill / permit / quote reader, AI helper, Telugu voice, camera photo summary.</div>
+    </div>
+    <div class="arrow">↓ ↓ ↓</div>
+    <div class="layer">Stored in</div>
+    <div class="row">
+      <div class="box store"><b>Turso</b>All records (SQLite in the cloud).</div>
+      <div class="box store"><b>Backblaze B2</b>Photos, videos, PDFs, Excel, camera snapshots, thumbnails.</div>
+      <div class="box store"><b>Push services</b>Expo Push → FCM (Android) / APNs (iOS); Web Push for the PWA.</div>
+    </div>
+    <div class="layer">On site</div>
+    <div class="row">
+      <div class="box hw"><b>ESP32 #1 — site watcher</b>Heartbeat every minute (power + internet), checks the camera is online, pulls camera snapshots → B2.</div>
+      <div class="box hw"><b>ESP32 #2 — site beacon</b>Bluetooth signal the app checks when marking attendance or a daily update ("really on site").</div>
+      <div class="box hw"><b>CCTV camera (ONVIF/RTSP, 2-way audio)</b>Live view in our app on site Wi-Fi or through Tailscale; talk-back in the camera maker's app.</div>
+    </div>
+  </div>
+  <p class="muted">Rule that keeps it simple: <b>no business logic in screens or route handlers</b>. If the app, the web, the AI helper and Telegram need the same rule, it lives once in <code>packages/core</code>.</p>
+</section>
+
+<!-- 3 -->
+<section id="shared">
+  <h2><span class="n">3</span>Shared code: what lives where</h2>
+  <pre>apps/
+  web/           Next.js: pages, server actions, /api/v1 route handlers, cron, Telegram  (UI changes only for PWA)
+  mobile/        NEW  Expo app: screens (Expo Router), native features, offline queue
+  firmware/      NEW  ESP32 sketches (Arduino): site-watcher, site-beacon
+packages/
+  db/            Drizzle schema + migrations (server only)                           unchanged + new tables
+  ai/            OpenRouter, agent loop, document reader                              unchanged + photo summary
+  planner/       3D planner (web only)                                                unchanged
+  core/          NEW  commands + queries: (user, input) → result. Uses db. Server only.
+  shared/        NEW  pure TypeScript, no React, no Node, no db — safe on server, web and phone:
+                    zod schemas (every form and API body), types, permissions + roles,
+                    NAV registry (which screens each role sees), money math (balance, EMI),
+                    formatters (₹, dates, Telugu numbers), Hide-money projection, error codes
+  i18n/          NEW  English/Telugu dictionary (moved from apps/web/lib/i18n.ts) + tr()
+  api-client/    NEW  typed fetch client for /api/v1 + TanStack Query hooks and query keys
+  sheets/        NEW  Excel read/edit/write with SheetJS, used by web and app
+  tokens/        NEW  design tokens (blue, hi-vis yellow, spacing, radius, fonts) for CSS and React Native</pre>
+  <div class="tw"><table>
+    <tr><th>Package</th><th>Server</th><th>Web pages</th><th>App</th><th>Moves from today</th></tr>
+    <tr><td><code>shared</code></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td><code>lib/permissions.ts</code>, <code>lib/money.ts</code>, <code>lib/format.ts</code>, <code>lib/nav.ts</code> (data part), <code>lib/folders.ts</code>, form parsing in <code>lib/form.ts</code></td></tr>
+    <tr><td><code>i18n</code></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td><code>lib/i18n.ts</code>, <code>lib/house/te.json</code></td></tr>
+    <tr><td><code>core</code></td><td class="yes">✓</td><td class="no">via server actions</td><td class="no">via API</td><td><code>lib/save.ts</code>, <code>lib/upload.ts</code>, <code>lib/queries.ts</code>, <code>lib/summary.ts</code>, the body of every <code>actions.ts</code>, <code>lib/agent-tools.ts</code> queries</td></tr>
+    <tr><td><code>api-client</code></td><td class="no">—</td><td class="part">optional</td><td class="yes">✓</td><td>new</td></tr>
+    <tr><td><code>sheets</code></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td><code>/api/house/excel</code> starts using it</td></tr>
+    <tr><td><code>tokens</code></td><td class="no">—</td><td class="yes">✓ CSS variables</td><td class="yes">✓ RN styles</td><td>colours in <code>globals.css</code></td></tr>
+  </table></div>
+  <p><b>About how much is shared:</b> all rules, validation, permissions, translations, money maths and API types, roughly 60–70% of the non-UI code. Screens are not shared. The web stays server-rendered HTML, and the app uses native components, because each works best on its own platform. Both use the same tokens, so they look like one product.</p>
+  <p class="muted">React versions: <code>shared</code>, <code>i18n</code>, <code>core</code> and <code>sheets</code> have no React dependency, so the web (React 19.3) and Expo (whichever React the Expo SDK pins) never conflict. <code>api-client</code> lists React as a peer dependency.</p>
+</section>
+
+<!-- 4 -->
+<section id="features">
+  <h2><span class="n">4</span>Features: web / PWA vs app</h2>
+  <p class="muted"><span class="yes">✓</span> full · <span class="part">◐</span> partial · <span class="no">—</span> not there · "→ web" means the app opens the web page in an in-app browser. The server checks permissions on every request, whatever the screen shows.</p>
+  <div class="tw"><table>
+    <tr><th>Feature</th><th>Web / PWA</th><th>Android + iOS app</th><th>Release</th></tr>
+    <tr class="grp"><td colspan="4">Site</td></tr>
+    <tr><td>Home: day number, stage, today's crew, weather, urgent problems, dues</td><td class="yes">✓</td><td class="yes">✓ works offline (last data, "as of 10:42")</td><td>R1</td></tr>
+    <tr><td>Daily update with photos</td><td class="yes">✓</td><td class="yes">✓ geotagged and stamped photos, voice note to text, offline queue</td><td>R1</td></tr>
+    <tr><td>Workers: in / out / half day, add worker</td><td class="yes">✓</td><td class="yes">✓ one-tap list, offline, on-site check by beacon or GPS</td><td>R1 · beacon R3</td></tr>
+    <tr><td>Problems: raise, assign, resolve</td><td class="yes">✓</td><td class="yes">✓ with photo / video / voice, push to the person assigned</td><td>R1</td></tr>
+    <tr><td>Purchases: request → approve → order → receive</td><td class="yes">✓</td><td class="yes">✓ approve from a notification, photo of the delivery</td><td>R1</td></tr>
+    <tr><td>Stages and progress</td><td class="yes">✓</td><td class="yes">✓ view, quick progress edit</td><td>R2</td></tr>
+    <tr><td><b>Video</b> of work, problems, deliveries</td><td class="part">◐ upload a file</td><td class="yes">✓ record, compress, save to phone, background upload to B2</td><td>R2</td></tr>
+    <tr class="grp"><td colspan="4">Money (hidden for roles with Hide money)</td></tr>
+    <tr><td>Dues per dealer, khata, record payment / return / credit note</td><td class="yes">✓</td><td class="yes">✓ online-only writes (no offline money)</td><td>R2</td></tr>
+    <tr><td>Bills list and bill detail</td><td class="yes">✓</td><td class="yes">✓</td><td>R2</td></tr>
+    <tr><td>Home loan, tranches, EMI</td><td class="yes">✓</td><td class="part">◐ view</td><td>R2</td></tr>
+    <tr class="grp"><td colspan="4">Papers</td></tr>
+    <tr><td>Add: bill, permit, quote, plan, photo, other</td><td class="yes">✓</td><td class="yes">✓ document scanner (edge detect), camera, files, share-from-other-apps</td><td>R1</td></tr>
+    <tr><td>Docs folders and viewer</td><td class="yes">✓</td><td class="yes">✓ pin files for offline</td><td>R2</td></tr>
+    <tr><td>Permissions (permits)</td><td class="yes">✓</td><td class="yes">✓ view, expiry reminders by push</td><td>R2</td></tr>
+    <tr><td>House plan, Materials &amp; cost, Quotes compare</td><td class="yes">✓</td><td class="yes">✓ view</td><td>R2</td></tr>
+    <tr><td>Quote request (print / share)</td><td class="yes">✓</td><td class="part">◐ share PDF</td><td>R4</td></tr>
+    <tr><td><b>Excel</b>: open, edit, save, share</td><td class="part">◐ download + new in-browser grid editor</td><td class="yes">✓ open any .xlsx, edit in a grid, save as a new version, "Open in Excel"</td><td>R4</td></tr>
+    <tr><td>Design studio, 3D planner</td><td class="yes">✓</td><td class="no">→ web</td><td>—</td></tr>
+    <tr class="grp"><td colspan="4">Tools</td></tr>
+    <tr><td>Inbox: review AI-read bills, approve uploads</td><td class="yes">✓</td><td class="yes">✓ photo and fields side by side</td><td>R2</td></tr>
+    <tr><td>AI helper chat</td><td class="yes">✓</td><td class="yes">✓ hold-to-talk Telugu voice</td><td>R2</td></tr>
+    <tr><td>Settings: project, AI keys, Telegram, people and roles</td><td class="yes">✓</td><td class="part">◐ my profile, language, theme, notifications, my devices</td><td>R2</td></tr>
+    <tr><td>Notifications</td><td class="yes">✓ web push (installed PWA)</td><td class="yes">✓ push, with action buttons</td><td>R1</td></tr>
+    <tr><td>Offline</td><td class="part">◐ read cached pages, offline page</td><td class="yes">✓ full capture queue</td><td>R1</td></tr>
+    <tr><td>Site camera</td><td class="part">◐ snapshot timeline, time-lapse</td><td class="yes">✓ timeline + live view + "Talk" (opens camera maker's app)</td><td>R3</td></tr>
+    <tr><td>Site status (power, internet, camera)</td><td class="yes">✓</td><td class="yes">✓ + push alerts</td><td>R3</td></tr>
+    <tr><td>Measure, level, compass, QR</td><td class="no">—</td><td class="yes">✓ see section 5</td><td>R3–R4</td></tr>
+    <tr><td>App lock (fingerprint / Face ID)</td><td class="no">—</td><td class="yes">✓</td><td>R2</td></tr>
+    <tr><td>Telegram bot</td><td colspan="2">Unchanged, works for everyone</td><td>—</td></tr>
+  </table></div>
+</section>
+
+<!-- 5 -->
+<section id="extras">
+  <h2><span class="n">5</span>App-only tools (phone hardware)</h2>
+  <div class="grid">
+    <div class="card"><b>📷 Geotagged photos</b><p><code>expo-camera</code> + <code>expo-location</code>. GPS, time, site name and stage are stored on the document and stamped on the image with Skia. Photos are taken inside the app, so they can't be old gallery pictures.</p></div>
+    <div class="card"><b>🎥 Video to phone + cloud</b><p><code>react-native-vision-camera</code> records 720p, <code>react-native-compressor</code> shrinks it, and a thumbnail is made on the phone. It's saved in the app folder (and in the gallery if chosen), then uploaded to B2 in parts in the background. Limit: 3 min / ~150 MB per clip.</p></div>
+    <div class="card"><b>🧾 Document scanner</b><p><code>react-native-document-scanner-plugin</code> finds the edges, straightens and cleans the page, so the AI reads bills better.</p></div>
+    <div class="card"><b>📊 Excel</b><p><code>packages/sheets</code> (SheetJS) opens any .xlsx into an editable grid. Saving creates a new version in Docs, never overwriting the old file. "Open in Excel / Sheets" uses the share sheet; re-import with the document picker.</p><p class="muted">Formulas and values are kept. Colours and borders may be lost on complex sheets, so the original file always stays.</p></div>
+    <div class="card"><b>🔔 Push</b><p><code>expo-notifications</code>. Each notification can carry actions such as "Approve" on a purchase request. Local reminders still work offline.</p></div>
+    <div class="card"><b>📏 Measure</b><ul><li>Tape entry with a photo as proof (main method)</li><li>AR tape via <code>@reactvision/react-viro</code>: rough, ± a few cm. <span class="chip c-wait">try, drop if weak</span></li><li>Room scan (RoomPlan) only if someone owns an iPhone Pro with LiDAR <span class="chip c-info">optional</span></li></ul></div>
+    <div class="card"><b>🧭 Compass &amp; level</b><p><code>expo-sensors</code>: compass for plan directions (with a calibrate prompt; steel and rebar disturb it), spirit level and slope for walls and floors.</p></div>
+    <div class="card"><b>🔳 QR codes</b><p>Print QR stickers for workers and material lots. Scan to mark attendance or receive a delivery.</p></div>
+    <div class="card"><b>🎙️ Voice</b><p><code>expo-audio</code>. Hold to talk in Telugu; the existing transcription in <code>packages/ai</code> fills in the form.</p></div>
+    <div class="card"><b>🔐 App lock</b><p><code>expo-local-authentication</code>. Fingerprint or Face ID when opening the app and before money screens.</p></div>
+    <div class="card"><b>📡 Site beacon</b><p><code>react-native-ble-plx</code> looks for ESP32 #2 when marking attendance. It works indoors, and is harder to fake than GPS.</p></div>
+    <div class="card"><b>📥 Share into the app</b><p>Share a photo, PDF or WhatsApp bill from any app into Site Diary → it lands in Add.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="api">
+  <h2><span class="n">6</span>The API (Next.js route handlers)</h2>
+  <h3>Rules for every endpoint</h3>
+  <ul>
+    <li><b>Base</b> <code>/api/v1</code>, JSON in and out. One file per resource in <code>apps/web/app/api/v1/…/route.ts</code>, following the bundled Next.js 16 docs in <code>node_modules/next/dist/docs/</code>.</li>
+    <li><b>Sign-in:</b> <code>Authorization: Bearer &lt;token&gt;</code> for the app and the ESP32; the existing cookie for the web. One <code>authenticate(req)</code> helper accepts either.</li>
+    <li><b>Validation:</b> every body is parsed with the zod schema from <code>packages/shared</code>, the same schema the app form uses.</li>
+    <li><b>Permissions:</b> <code>can(user, perm)</code> runs in core on every call. Responses go through one <code>project(user, data)</code> step that strips ₹ fields for Hide money.</li>
+    <li><b>Errors:</b> <code>{ "error": { "code": "BILL_DUPLICATE", "message": "…" } }</code>; the app shows the Telugu text for the code.</li>
+    <li><b>Writes</b> accept an <code>Idempotency-Key</code> header. The server stores the result for 7 days, so an offline retry never creates two rows.</li>
+    <li><b>Lists</b> are paged with a <code>cursor</code>. <code>?since=</code> returns only what changed, so the app syncs fast.</li>
+  </ul>
+  <h3>Endpoints</h3>
+  <pre>Auth        POST /auth/login            phone/email + PIN/password → token (+ device name)
+            POST /auth/logout           revoke this device
+            GET  /me                    user, role, permissions, locale, nav (which tabs to show)
+            GET  /me/devices · DELETE /me/devices/:id
+Home        GET  /home                  day no., stage, crew, weather, open problems, dues summary
+Daily       GET  /daily?cursor · POST /daily · GET /daily/:id
+Workers     GET  /workers?date · POST /workers · PATCH /workers/:id
+            POST /attendance            in | out | set | absent (+ lat/lng, beacon seen)
+Problems    GET  /issues · POST /issues · PATCH /issues/:id
+Purchases   GET  /purchases · POST /purchases · PATCH /purchases/:id   (server checks the status step)
+Stages      GET  /stages · PATCH /stages/:id
+Money       GET  /dues · GET /contacts/:id/ledger · POST /ledger · GET /bills · GET /bills/:id
+Loan        GET  /loan
+Uploads     POST /uploads/intent        → signed PUT URL(s), key, multipart id for big files
+            POST /uploads/complete      → checks the file, creates the document, starts the AI reader
+            GET  /files/:key            → short-lived signed GET URL (redirect)
+Docs        GET  /docs?folder · GET /docs/:id · POST /docs/:id/version   (Excel save)
+Inbox       GET  /inbox · GET /review/:docId · POST /review/:docId       (bill | permit | quote)
+Permits     GET  /permits · Quotes GET /quotes · GET /quotes/compare · Estimate GET /estimate
+AI          POST /agent                 chat turn (streamed) · POST /agent/voice (audio → text)
+Push        POST /push/subscribe        Expo token or Web Push subscription · DELETE /push/:id
+Site        GET  /site/status           power, internet, camera, last heartbeat
+            GET  /camera/snapshots?date · GET /camera/timelapse?from&amp;to
+Measure     GET  /measurements · POST /measurements
+Devices     POST /devices/heartbeat     (ESP32, device key)  · POST /devices/snapshot-intent
+Cron        GET  /api/cron/evening (exists) · /api/cron/watch (every 5 min: devices, push retries)</pre>
+  <p class="muted">The web pages keep their server actions, which now call the same <code>core</code> functions. So there is one rule, used from two entry points.</p>
+</section>
+
+<!-- 7 -->
+<section id="db">
+  <h2><span class="n">7</span>Database changes (all additive)</h2>
+  <p>New migrations generated with <code>pnpm db:generate</code> and applied to Turso with <code>pnpm db:migrate</code>. No column is renamed or dropped, so the live web app keeps working during the rollout.</p>
+  <div class="tw"><table>
+    <tr><th>Table</th><th>Change</th><th>Used for</th></tr>
+    <tr><td><code>sessions</code></td><td>+ <code>client</code> (web | app | device), <code>device_name</code>, <code>last_seen_at</code></td><td>App tokens use the same table (stored as SHA-256). Settings → People lists each person's devices; the owner can sign one out.</td></tr>
+    <tr><td><code>push_subscriptions</code> <span class="chip c-info">new</span></td><td>user, kind (expo | webpush), token / endpoint + keys, device, last_ok, disabled</td><td>Sending push to the app and the PWA.</td></tr>
+    <tr><td><code>notification_log</code> <span class="chip c-info">new</span></td><td>user, kind, ref, channel, sent_at; unique (user, kind, ref)</td><td>Never send the same alert twice, even when a cron retries.</td></tr>
+    <tr><td><code>idempotency_keys</code> <span class="chip c-info">new</span></td><td>key, user, route, status, response JSON, created_at</td><td>Safe offline retries. Cleaned after 7 days.</td></tr>
+    <tr><td><code>upload_intents</code> <span class="chip c-info">new</span></td><td>key, user, folder, mime, size, multipart id, expires_at, status</td><td>The server only accepts <code>complete</code> for an upload it signed.</td></tr>
+    <tr><td><code>documents</code></td><td>+ <code>lat</code>, <code>lng</code>, <code>accuracy_m</code>, <code>taken_at</code>, <code>duration_s</code>, <code>thumb_key</code>, <code>version_of</code>, <code>source</code> (web | app | camera | telegram)</td><td>Geotags, videos, Excel versions, camera snapshots. New folder <code>camera</code>; video MIME types allowed.</td></tr>
+    <tr><td><code>attendance</code></td><td>+ <code>method</code> (tap | beacon | gps | qr), <code>lat</code>, <code>lng</code>, <code>on_site</code></td><td>Shows how each mark was made.</td></tr>
+    <tr><td><code>site_devices</code> <span class="chip c-info">new</span></td><td>kind (esp32 | camera | beacon), name, key_hash, last_seen_at, status, meta JSON</td><td>The ESP32s and the camera.</td></tr>
+    <tr><td><code>device_events</code> <span class="chip c-info">new</span></td><td>device, kind (boot | power_off | power_on | net_down | camera_down | camera_up), at, detail</td><td>Power-cut log and alerts.</td></tr>
+    <tr><td><code>measurements</code> <span class="chip c-info">new</span></td><td>room, label, value_mm, method (tape | ar | lidar), document_id (photo), created_by</td><td>Measurements with proof.</td></tr>
+    <tr><td><code>users</code></td><td>+ <code>notify_prefs</code> JSON</td><td>Each person chooses which alerts they get, and on which channel.</td></tr>
+  </table></div>
+  <p class="muted">On the phone: <code>expo-sqlite</code> holds the outbox (queued writes), the read cache and pinned docs. It is not a copy of the server database. The server is the single source of truth.</p>
+</section>
+
+<!-- 8 -->
+<section id="storage">
+  <h2><span class="n">8</span>Storage: how files move</h2>
+  <h3>Photo, PDF or Excel (up to 10 MB)</h3>
+  <ol class="flow">
+    <li>The phone shrinks the photo (HEIC → JPEG, ~2 MB) and copies it into the app's own folder, so clearing the gallery never loses it.</li>
+    <li><code>POST /uploads/intent</code> → the server checks permission, type and size, then returns a signed PUT URL valid for 10 minutes. It's signed with <code>aws4fetch</code>, which is already installed.</li>
+    <li>The phone uploads straight to B2. Vercel never carries the bytes.</li>
+    <li><code>POST /uploads/complete</code> → the server checks the object exists, its size, and its first bytes (a real JPEG/PDF). It then creates the <code>documents</code> row and starts the AI reader for bills, permits and quotes.</li>
+    <li>The local copy is kept for 30 days, or until storage gets low, then deleted.</li>
+  </ol>
+  <h3>Video (up to ~150 MB)</h3>
+  <ol class="flow">
+    <li>Record → compress to 720p → make a thumbnail on the phone. Vercel can't run ffmpeg cheaply, so the phone does this work.</li>
+    <li><code>/uploads/intent</code> starts a B2 multipart upload and returns signed URLs for 10 MB parts.</li>
+    <li>The parts upload in the background, so the app can be closed and a weak signal only retries the failed part.</li>
+    <li><code>/uploads/complete</code> finishes the multipart upload, saves the duration and thumbnail, and links the video to the daily update or problem.</li>
+  </ol>
+  <h3>Viewing files</h3>
+  <p><code>GET /files/:key</code> checks permission and redirects to a signed GET URL that expires after 5 minutes. Files download from B2 directly, so it's fast and costs nothing on Vercel. The existing <code>/api/files</code> route for the web moves to the same approach.</p>
+  <h3>Key layout and lifecycle in B2</h3>
+  <pre>photos/2026-12/&lt;random&gt;.jpg      bills/…  permits/…  quotes/…  plans/…  loan/…
+videos/2026-12/&lt;random&gt;.mp4      videos/2026-12/&lt;random&gt;.thumb.jpg
+sheets/2026-12/&lt;random&gt;.xlsx     (each save = new key, old version kept)
+camera/2026-12-10/&lt;hhmm&gt;.jpg     B2 lifecycle rule: delete after 90 days</pre>
+  <div class="callout">Cost check: B2 is about US$6 per TB per month. Ten 1-minute videos a day at ~30 MB is ~9 GB a month, plus snapshots every 15 min at ~300 KB is ~1 GB a month. That's well under US$1 a month for the whole build.</div>
+  <p class="muted">Also fix while here: <code>turbo.json</code> still lists <code>R2_*</code> variables, but storage reads <code>B2_*</code>.</p>
+</section>
+
+<!-- 9 -->
+<section id="offline">
+  <h2><span class="n">9</span>Offline and sync (app)</h2>
+  <ul>
+    <li><b>Reads:</b> TanStack Query cache saved to disk. Home, today's crew, problems and pinned docs open with no signal, marked "as of 10:42".</li>
+    <li><b>Writes</b> that work offline: daily update, attendance, problems, purchase requests and receipts, uploads (photo/video), measurements. Each one goes into the SQLite outbox with an idempotency key and the time it happened on site.</li>
+    <li><b>Sync</b> drains the outbox in order when the signal returns, and in the background. A Sync screen shows each item as queued / sending / sent / failed, with a retry button.</li>
+    <li><b>Conflicts</b> are settled by the server. Attendance is already one row per worker per day, so a second "arrived" becomes an update.</li>
+    <li><b>Online only, on purpose:</b> payments, approving bills, changing roles. Money must never be decided on stale data.</li>
+  </ul>
+  <p class="muted">PWA: the service worker caches the app shell and the last-visited pages for reading. Offline writes are app-only, because iOS Safari doesn't support Background Sync.</p>
+</section>
+
+<!-- 10 -->
+<section id="notify">
+  <h2><span class="n">10</span>Notifications</h2>
+  <div class="tw"><table>
+    <tr><th>Event</th><th>Who gets it</th><th>App</th><th>Web push</th><th>Telegram</th></tr>
+    <tr><td>Evening summary (7 pm IST)</td><td>owner, family, engineer</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ (exists)</td></tr>
+    <tr><td>New problem / assigned to you</td><td>assignee, owner</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">opt-in</td></tr>
+    <tr><td>Purchase requested → <i>Approve</i> button</td><td>owner, family</td><td class="yes">✓ action</td><td class="yes">✓</td><td class="part">opt-in</td></tr>
+    <tr><td>Bill waiting in Inbox</td><td>reviewers</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+    <tr><td>Payment due (bill due date)</td><td>money roles</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">opt-in</td></tr>
+    <tr><td>Permit expiring in 15 days</td><td>owner, family</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">opt-in</td></tr>
+    <tr><td>Power cut / internet down / camera offline</td><td>owner, engineer</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Rain tomorrow (curing / concrete warning)</td><td>engineer, mastri</td><td class="yes">✓</td><td class="no">—</td><td class="part">opt-in</td></tr>
+    <tr><td>Upload failed after retries</td><td>that person</td><td class="yes">✓ local</td><td class="no">—</td><td class="no">—</td></tr>
+  </table></div>
+  <p class="muted">Sending: Expo Push via plain <code>fetch</code> (as with Telegram today), and Web Push via the <code>web-push</code> library with VAPID keys. Every send is written to <code>notification_log</code> first, so a retry never duplicates it. Each person's choices are stored in <code>notify_prefs</code>.</p>
+</section>
+
+<!-- 11 -->
+<section id="pwa">
+  <h2><span class="n">11</span>Web: responsive + PWA</h2>
+  <p>Today the web already has phone bottom tabs and a desktop sidebar from 1024 px, plus a basic <code>manifest.ts</code>. To finish it:</p>
+  <ul>
+    <li><b>Manifest:</b> PNG icons (192, 512, maskable), an Apple touch icon, screenshots, and shortcuts (Add bill, Mark attendance, Daily update).</li>
+    <li><b>Service worker:</b> a hand-written <code>public/sw.js</code>, in keeping with the repo's no-frameworks rule. It precaches the app shell, serves cached pages when offline, has an offline page, and handles push and notification clicks.</li>
+    <li><b>Install prompt:</b> an "Install app" card on More. On iPhone it shows "Share → Add to Home Screen" steps. Web push on iOS works only after installing (iOS 16.4+).</li>
+    <li><b>Responsive pass:</b> check every screen at 360, 768 (tablet: currently the phone layout stretched), 1024 and 1440 px. Wide tables become cards on phones, and forms get two columns on desktop.</li>
+    <li><b>Smart banner:</b> on Android and iOS, the web suggests the native app once it's in the stores.</li>
+    <li><b>Lighthouse</b> PWA and accessibility checks as part of release.</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section id="iot">
+  <h2><span class="n">12</span>ESP32 boards and the site camera</h2>
+  <div class="grid">
+    <div class="card"><b>ESP32 #1 — site watcher</b><ul>
+      <li>Sends a heartbeat to <code>/devices/heartbeat</code> every 60 s. On boot it reports "I just started", so the server logs the power-cut window.</li>
+      <li>Checks the camera on the local network every minute and reports camera up / down.</li>
+      <li>Every 15–30 min it fetches the camera's snapshot JPEG, asks for a signed URL, and streams it into B2 under <code>camera/</code>.</li>
+      <li>The device key is stored only on the board; the server keeps just its hash. Settings can turn a device off.</li>
+    </ul></div>
+    <div class="card"><b>ESP32 #2 — site beacon</b><ul>
+      <li>Sends a Bluetooth signal with a site ID that rotates daily, so it can't be copied once and reused.</li>
+      <li>When attendance or a daily update is saved, the app checks it can see the beacon and saves <code>method = beacon</code>.</li>
+      <li>Needs only USB power; a phone charger works.</li>
+    </ul></div>
+    <div class="card"><b>Camera (two-way audio)</b><ul>
+      <li><b>Buy one with ONVIF + RTSP</b>, an SD card slot, and a 4G version if the site has no Wi-Fi. Avoid battery-only cameras.</li>
+      <li>Live view in the app on site Wi-Fi (RTSP). From anywhere, through <b>Tailscale</b> (free). Never open router ports.</li>
+      <li>Talk-back: a "Talk" button opens the camera maker's app, because their audio protocols are closed.</li>
+      <li>Snapshot timeline and time-lapse on web and app. The AI writes a one-line summary into the evening report, e.g. "8 workers, cement unloaded".</li>
+      <li>Put up a "CCTV in use" sign and tell the workers. Audio recording off by default; snapshots deleted after 90 days.</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><b>Alerts need a frequent check.</b> Vercel Hobby runs cron only once a day. To notice "no heartbeat for 5 min" we need either Vercel Pro or a free outside pinger (cron-job.org) calling <code>/api/cron/watch</code> every 5 minutes with <code>CRON_SECRET</code>. Without it, the power-cut log still works, but alerts come late.</div>
+  <p class="muted">Firmware lives in <code>apps/firmware</code> (Arduino sketches, built with arduino-cli). Wi-Fi details and the device key go in once over USB serial and are never committed to git.</p>
+</section>
+
+<!-- 13 -->
+<section id="security">
+  <h2><span class="n">13</span>Security (fix before the API opens)</h2>
+  <p>The repo review found three critical items. The API makes them reachable from more places, so they come first:</p>
+  <ol>
+    <li><b>Open setup:</b> on an empty database anyone can claim owner. Make it one-time, guarded by a setup code from the environment.</li>
+    <li><b>Hide money leaks</b> in bill review, the Excel estimate and some AI tool fields. Fix with one <code>project()</code> step in core that every output path uses.</li>
+    <li><b>Ledger race:</b> the payment check and the bill update aren't atomic. Move both into one transaction in core.</li>
+  </ol>
+  <ul>
+    <li>App tokens: 30-day sliding expiry; revoked from Settings → People; kept in the phone's Keychain or Keystore (<code>expo-secure-store</code>).</li>
+    <li>Login: the existing lockout (5 tries) also applies to the API, plus a per-IP limit.</li>
+    <li>Files: private bucket only, short signed URLs, type and size checked again on <code>complete</code>.</li>
+    <li>Devices: per-device keys, hashed on the server; a device can only post heartbeats and snapshots.</li>
+    <li>Public <code>/design</code> and <code>/planner</code> stay out of the app until the review's "anonymous edits" item is fixed.</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section id="timeline">
+  <h2><span class="n">14</span>Timeline: fast track, in releases</h2>
+  <p>We ship in releases, so the crew starts using the app in week 4 rather than waiting until the end. The estimate is for one developer full-time with Claude Code. If something slips, scope moves to the next release rather than the date.</p>
+
+  <div class="phase">
+    <div class="phase-h"><strong>Week 0 — Setup (2–3 days, start now)</strong><span class="chip c-wait">you + me</span></div>
+    <div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <ul>
+      <li>You: Apple Developer and Google Play accounts (approval can take a few days), Expo account, Firebase project for Android push.</li>
+      <li>Me: commit the current uncommitted work, fix the 3 critical review items, fix <code>turbo.json</code> B2 env, create empty <code>apps/mobile</code> and the new packages.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-h"><strong>Weeks 1–2 — Foundation</strong><span class="chip c-info">server + shared</span></div>
+    <div class="bar"><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <ul>
+      <li>Move rules into <code>packages/core</code>, <code>shared</code>, <code>i18n</code>. Web server actions switch to them, with no visible change.</li>
+      <li>Token sign-in, <code>/api/v1</code> for Home, Daily, Workers, Problems, Purchases, Uploads. Direct B2 uploads. DB migrations.</li>
+      <li>PWA: icons, service worker, offline page, install card.</li>
+      <li>In parallel: app shell with Expo Router, sign-in, role-based tabs, Telugu/English, light/dark.</li>
+    </ul>
+    <div class="use">You can use: the PWA installed on phones and laptops; nothing on the web breaks.</div>
+  </div>
+
+  <div class="phase rel">
+    <div class="phase-h"><strong>Weeks 3–4 — R1 "Site capture"</strong><span class="chip c-ok">first app build</span></div>
+    <div class="bar"><i></i><i></i><i></i><i class="on"></i><i class="rel"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <ul>
+      <li>Home, Daily update with geotagged photos, Workers attendance, Problems, Purchases, Add (camera, scanner, files, share-into-app).</li>
+      <li>Offline outbox and Sync screen. Push and web push for the evening summary and new problems.</li>
+      <li>Android APK and iOS internal build through EAS (no store wait).</li>
+    </ul>
+    <div class="use">You can use: the crew records the day on Android and iPhone, even with no signal.</div>
+  </div>
+
+  <div class="phase rel">
+    <div class="phase-h"><strong>Weeks 5–6 — R2 "Family &amp; media"</strong><span class="chip c-ok">release</span></div>
+    <div class="bar"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="rel"></i><i></i><i></i><i></i></div>
+    <ul>
+      <li>Video record, compress and background upload. Money, khata, bills, loan view. Inbox review. AI helper with Telugu voice.</li>
+      <li>Docs viewer with offline pins, permits, house plan, estimate, quotes. App lock. Notification settings, all alert types.</li>
+    </ul>
+    <div class="use">You can use: owner and family run money and reviews from the phone.</div>
+  </div>
+
+  <div class="phase rel">
+    <div class="phase-h"><strong>Weeks 7–8 — R3 "Site hardware"</strong><span class="chip c-ok">release</span></div>
+    <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="rel"></i><i></i></div>
+    <ul>
+      <li>ESP32 firmware: watcher (heartbeat, power log, camera check, snapshots) and beacon. Site status screen and alerts.</li>
+      <li>Camera: snapshot timeline, time-lapse, local and Tailscale live view, "Talk" button, AI photo summary in the evening report.</li>
+      <li>Beacon-checked attendance, QR stickers, compass and level.</li>
+    </ul>
+    <div class="use">You can use: power, internet and camera alerts, and a daily photo record without anyone taking photos.</div>
+  </div>
+
+  <div class="phase rel">
+    <div class="phase-h"><strong>Weeks 9–10 — R4 "Tools &amp; stores"</strong><span class="chip c-ok">store release</span></div>
+    <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="rel"></i></div>
+    <ul>
+      <li>Excel open, edit and version on app and web. Measurements (tape + photo; AR if it's good enough). Quote request share.</li>
+      <li>Responsive polish at all sizes, Lighthouse checks, crash reporting, store listings in English and Telugu, Play production and App Store review.</li>
+    </ul>
+    <div class="use">You can use: the app from the Play Store and App Store; the web as a full desktop PWA.</div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section id="testing">
+  <h2><span class="n">15</span>Testing and release</h2>
+  <div class="grid">
+    <div class="card"><b>Automated</b><ul>
+      <li><code>core</code>: unit tests per command, the role × permission matrix with and without Hide money, two payments at the same moment.</li>
+      <li>API: contract tests on an in-memory SQLite DB (existing Vitest).</li>
+      <li>App: Maestro flows for sign in, attendance offline → reconnect, bill photo → Inbox, video upload.</li>
+      <li>CI: typecheck + tests on every push; EAS build on <code>main</code>.</li>
+    </ul></div>
+    <div class="card"><b>Manual, every release</b><ul>
+      <li>A cheap Android phone and an iPhone, Telugu on, signal off then on.</li>
+      <li>PWA installed on Android Chrome and iPhone Safari.</li>
+      <li>ESP32: unplug power and Wi-Fi, check the alert and the log.</li>
+    </ul></div>
+    <div class="card"><b>Shipping</b><ul>
+      <li>EAS Build for both stores; EAS Update for JS-only fixes in minutes.</li>
+      <li>Channels: <i>internal</i> (crew, from week 4) → <i>production</i> (stores, week 10).</li>
+      <li>Web: Vercel as today; migrations run before the deploy.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section id="todo">
+  <h2><span class="n">16</span>What we need, and what happens next</h2>
+  <div class="grid">
+    <div class="card"><b>From you (this week)</b><ul class="check">
+      <li>Apple Developer Program, US$99/year (individual is fine)</li>
+      <li>Google Play Console, US$25 one time (identity check can take days)</li>
+      <li>Expo account (free plan is enough to start)</li>
+      <li>Firebase project for Android push (free)</li>
+      <li>Tailscale account (free), for remote camera view</li>
+      <li>Camera model before buying, so I can confirm ONVIF/RTSP</li>
+      <li>Which ESP32 boards (plain or ESP32-CAM); site Wi-Fi or 4G</li>
+      <li>Vercel Hobby or Pro (decides how alerts are checked)</li>
+    </ul></div>
+    <div class="card"><b>From me (first steps once approved)</b><ul class="check">
+      <li>Commit the current uncommitted work as its own commit</li>
+      <li>Fix open setup, Hide money leaks, ledger race; B2 env in turbo.json</li>
+      <li>Create <code>packages/shared</code>, <code>i18n</code>, <code>core</code>; move daily + attendance first</li>
+      <li><code>/api/v1/auth/login</code>, <code>/me</code>, <code>/home</code> with tests</li>
+      <li>Create <code>apps/mobile</code> (Expo Router, sign-in, tabs) and run it on the iOS simulator and an Android phone</li>
+      <li>PWA icons + service worker</li>
+    </ul></div>
+    <div class="card"><b>Running costs</b><ul>
+      <li>Apple US$99/yr · Google US$25 once</li>
+      <li>Vercel, Turso, B2: free tier or small (B2 &lt; US$1/month)</li>
+      <li>Vercel Pro US$20/month <i>only</i> if you want it for 5-minute alerts (free alternative: cron-job.org)</li>
+      <li>EAS: free tier (30 builds/month) is enough</li>
+      <li>AI: as today, plus a small amount for snapshot summaries (cap in Settings)</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section id="risks">
+  <h2><span class="n">17</span>Risks</h2>
+  <div class="tw"><table>
+    <tr><th>Risk</th><th>What we do</th></tr>
+    <tr><td>Rules drift between web and app</td><td>One <code>packages/core</code>; no logic in screens or route handlers; the permission matrix is tested.</td></tr>
+    <tr><td>Duplicate rows from offline retries</td><td>Idempotency keys on the server; unique constraints on bills and attendance already exist.</td></tr>
+    <tr><td>Store review delays (iOS)</td><td>The crew uses internal builds from week 4; store review isn't on the critical path.</td></tr>
+    <tr><td>Expo + pnpm monorepo setup</td><td>Set up in week 0 and build on both platforms before writing features.</td></tr>
+    <tr><td>Telugu text on Android</td><td>Bundle Anek Telugu; check every screen in Telugu from R1.</td></tr>
+    <tr><td>Big videos on weak signal</td><td>Compress on the phone, 10 MB parts, background upload, resume.</td></tr>
+    <tr><td>AR measuring not accurate</td><td>Tape + photo is the main method; AR is shown as "approximate" or dropped.</td></tr>
+    <tr><td>Camera without ONVIF/RTSP</td><td>Check the model before buying; otherwise only the camera maker's app works.</td></tr>
+    <tr><td>Lost or shared phone</td><td>Per-device sessions the owner can revoke, app lock, money screens behind biometrics.</td></tr>
+    <tr><td>AI cost grows with more users and snapshots</td><td>Monthly cap and per-person limits; snapshot summary once a day, not per photo.</td></tr>
+    <tr><td>Privacy on site (camera, location)</td><td>CCTV sign, location only when saving, audio recording off, 90-day retention.</td></tr>
+  </table></div>
+</section>
+
+<!-- 18 -->
+<section id="open">
+  <h2><span class="n">18</span>Open questions for your review</h2>
+  <ol>
+    <li>Which ESP32 boards do you have: plain ESP32 or ESP32-CAM?</li>
+    <li>Does the site have Wi-Fi and steady power, or does the camera need a 4G SIM?</li>
+    <li>Vercel Hobby or Pro? (Affects how fast power and camera alerts arrive.)</li>
+    <li>Release to staff through the Play Store, or direct APK only?</li>
+    <li>Who gets which alerts by default? The table in section 10 is a proposal.</li>
+    <li>Is the order of releases right, or should anything move earlier (for example, the camera before money)?</li>
+  </ol>
+</section>
+
+<footer>Site Diary · full mobile + PWA plan · Dec 10, 2026 · replaces the earlier React Native plan · docs/mobile-native-plan.html</footer>
+</div>
+</body>
+</html>
