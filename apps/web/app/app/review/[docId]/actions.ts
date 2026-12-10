@@ -8,13 +8,16 @@ import { rows, num } from "@/lib/form";
 import { isYmd, today } from "@/lib/format";
 import { saveBill, savePermit, saveQuote, SaveError } from "@/lib/save";
 import { readDocument } from "@/lib/upload";
+import { canSeeFolder } from "@/lib/folders";
 import { audit } from "@/lib/audit";
 
 const date = (s: string | null) => (s && isYmd(s) ? s : null);
 
 async function doc(fd: FormData) {
+  const user = await requireUser("review");
   const d = await db.select().from(documents).where(eq(documents.id, Number(fd.get("docId")))).get();
   if (!d) redirect("/app/inbox");
+  if (!canSeeFolder(user, d.folder)) redirect("/app/denied"); // Hide money: no bill review
   return d;
 }
 

@@ -18,7 +18,7 @@ export default async function Plan() {
   const { t, both } = houseText(locale);
   const sum = (f: (r: (typeof rooms)[number]) => boolean) => Math.round(rooms.filter(f).reduce((s, r) => s + (r.area ?? 0), 0));
   return (<>
-    <AppBar title={t("House plan")} locale={locale}>{can("quotes.view") && <a className="pill" href="/api/house/excel">Excel</a>}</AppBar>
+    <AppBar title={t("House plan")} locale={locale}>{can("quotes.view") && can("money") && <a className="pill" href="/api/house/excel">Excel</a>}</AppBar>
     <main className="stack">
       <section className="hero" style={{ paddingBottom: 18 }}>
         <div className="stage" style={{ marginTop: 0 }}>{t(meta.title)}</div>

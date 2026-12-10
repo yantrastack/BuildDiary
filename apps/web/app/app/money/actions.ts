@@ -1,35 +1,26 @@
 "use server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { db, ledger, bills, contacts, eq, sql } from "@site/db";
+import { db, contacts, eq } from "@site/db";
 import { requireUser } from "@/lib/auth";
 import { str, opt } from "@/lib/ctx";
 import { num } from "@/lib/form";
 import { isYmd, today } from "@/lib/format";
-import { LEDGER_KINDS, type LedgerKind } from "@/lib/money";
-import { audit } from "@/lib/audit";
-import { upsertContact, SaveError } from "@/lib/save";
+import type { LedgerKind } from "@/lib/money";
+import { upsertContact, addLedgerEntry, SaveError } from "@/lib/save";
 
 /** Payment, return (paint, wires…), credit note, or a credit purchase with no bill yet. */
 export async function addEntry(fd: FormData) {
   const user = await requireUser("money.write");
   const contactId = Number(fd.get("contactId"));
   const kind = str(fd, "kind") as LedgerKind;
-  const amount = Math.round(num(str(fd, "amount")));
-  const back = (e: string) => redirect(`/app/money/${contactId}?error=${encodeURIComponent(e)}#pay`);
-  if (!LEDGER_KINDS.includes(kind)) back("Pick what this is.");
-  if (amount <= 0) back("Enter an amount more than zero.");
-  const billId = Number(fd.get("billId")) || null;
-  const date = isYmd(str(fd, "date")) ? str(fd, "date") : today();
-  if (billId && kind === "payment") {
-    const b = await db.select().from(bills).where(eq(bills.id, billId)).get();
-    if (!b || b.contactId !== contactId) back("That bill is not from this dealer.");
-    if (b!.paid + amount > b!.total) back(`Only ${b!.total - b!.paid} is due on that bill.`);
+  try {
+    await addLedgerEntry(user, { contactId, kind, amount: Math.round(num(str(fd, "amount"))), billId: Number(fd.get("billId")) || null,
+      date: isYmd(str(fd, "date")) ? str(fd, "date") : today(), mode: opt(fd, "mode"), source: str(fd, "source") || "own", note: opt(fd, "note") });
+  } catch (e) {
+    if (e instanceof SaveError) redirect(`/app/money/${contactId}?error=${encodeURIComponent(e.message)}#pay`);
+    throw e;
   }
-  const [e] = await db.insert(ledger).values({ contactId, date, kind, amount, billId, mode: kind === "payment" ? opt(fd, "mode") : null,
-    source: kind === "payment" ? str(fd, "source") || "own" : null, note: opt(fd, "note"), createdBy: user.id }).returning();
-  if (billId && kind === "payment") await db.update(bills).set({ paid: sql`${bills.paid} + ${amount}` }).where(eq(bills.id, billId));
-  await audit(user.id, "create", "ledger", e.id, { kind, amount });
   revalidatePath("/app", "layout");
   redirect(`/app/money/${contactId}?ok=${kind}`);
 }

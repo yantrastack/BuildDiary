@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/icons";
-import type { Perm } from "./permissions";
+import { can, type Perm, type Who } from "./permissions";
 
 /** Document folders. `read` = which AI reader fills in the database from the upload. */
 export const FOLDERS = [
@@ -16,4 +16,6 @@ export const FOLDERS = [
 export type FolderId = (typeof FOLDERS)[number]["id"];
 export const folder = (id: string) => FOLDERS.find((f) => f.id === id);
 export const folderPerm = (id: string): Perm | undefined => (folder(id) as { perm?: Perm } | undefined)?.perm;
+/** Bills need money, loan papers need loan.view; other folders are open to anyone who can see docs. */
+export const canSeeFolder = (user: Who, id: string) => { const p = folderPerm(id); return !p || can(user, p); };
 export const readerFor = (id: string) => (folder(id) as { read?: "bill" | "permit" | "quote" } | undefined)?.read;

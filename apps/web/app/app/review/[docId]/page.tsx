@@ -1,8 +1,8 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { db, documents, contacts, permits, bills, users, eq, and, sql, asc } from "@site/db";
 import type { BillData, PermitData, QuoteData } from "@site/ai";
 import { ctx } from "@/lib/ctx";
-import { readerFor, folder } from "@/lib/folders";
+import { readerFor, folder, canSeeFolder } from "@/lib/folders";
 import { getStages } from "@/lib/queries";
 import { inr, today, fmtWhen } from "@/lib/format";
 import { itemsTotal } from "@/lib/money";
@@ -15,11 +15,12 @@ const Low = ({ on }: { on?: boolean }) => (on ? <span className="chip c-wait con
 const parse = <T,>(s: string | null): T | null => { try { return s ? (JSON.parse(s) as T) : null; } catch { return null; } };
 
 export default async function Review({ params, searchParams }: { params: Promise<{ docId: string }>; searchParams: Promise<{ error?: string }> }) {
-  const { t, locale } = await ctx("review");
+  const { t, locale, user } = await ctx("review");
   const id = Number((await params).docId);
   const { error } = await searchParams;
   const doc = await db.select().from(documents).where(eq(documents.id, id)).get();
   if (!doc) notFound();
+  if (!canSeeFolder(user, doc.folder)) redirect("/app/denied");
   const by = doc.uploadedBy ? (await db.select({ name: users.name }).from(users).where(eq(users.id, doc.uploadedBy)).get())?.name : null;
   const kind = readerFor(doc.folder);
   const hidden = <input type="hidden" name="docId" value={doc.id} />;

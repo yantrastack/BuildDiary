@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { db, documents, users, eq, desc } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { folder, readerFor } from "@/lib/folders";
+import { folder, readerFor, canSeeFolder } from "@/lib/folders";
 import { fmtWhen } from "@/lib/format";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 
 export default async function Inbox() {
-  const { t, locale } = await ctx("review");
-  const list = await db.select({ d: documents, by: users.name }).from(documents).leftJoin(users, eq(users.id, documents.uploadedBy))
+  const { t, locale, user } = await ctx("review");
+  const all = await db.select({ d: documents, by: users.name }).from(documents).leftJoin(users, eq(users.id, documents.uploadedBy))
     .where(eq(documents.status, "review")).orderBy(desc(documents.id));
+  const list = all.filter(({ d }) => canSeeFolder(user, d.folder));
   return (<>
     <AppBar title={t("Inbox")} locale={locale} />
     <main>

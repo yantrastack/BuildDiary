@@ -22,3 +22,14 @@ describe("can", () => {
     expect(can(null, "docs.view")).toBe(false);
   });
 });
+
+import { canSeeFolder } from "./folders";
+describe("canSeeFolder", () => {
+  it("keeps bills and loan papers from people with Hide money", () => {
+    const fam = { role: "family", hideMoney: true };
+    expect(canSeeFolder(fam, "bills")).toBe(false);
+    expect(canSeeFolder(fam, "loan")).toBe(false);
+    expect(canSeeFolder(fam, "permits")).toBe(true);
+    expect(canSeeFolder({ role: "family", hideMoney: false }, "bills")).toBe(true);
+  });
+});

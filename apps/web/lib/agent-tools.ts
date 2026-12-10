@@ -47,8 +47,10 @@ function all(user: User): Def[] {
       parameters: obj({ code: { type: "string", description: "optional checklist code to filter" } }),
       run: async (a) => ({ quotes: (await db.select().from(quotes)).map((q) => ({ ...q, total: can(user, "money") ? q.total : undefined })),
         items: await db.select({ quoteId: quoteItems.quoteId, code: quoteItems.code, category: quoteItems.category, item: quoteItems.item, spec: quoteItems.spec, status: quoteItems.status }).from(quoteItems).where(a.code ? eq(quoteItems.code, a.code as string) : undefined) }) },
-    { name: "permits", description: "Permission / approval status (GWMC, TS-bPASS, TSNPDCL…).", parameters: obj(), perm: "permits.view", run: () => db.select().from(permits) },
-    { name: "purchases", description: "Material requests and orders with status and delivered quantity.", parameters: obj(), perm: "purchases.view", run: () => db.select().from(purchases).orderBy(desc(purchases.id)).limit(40) },
+    { name: "permits", description: "Permission / approval status (GWMC, TS-bPASS, TSNPDCL…).", parameters: obj(), perm: "permits.view",
+      run: async () => (await db.select().from(permits)).map((p) => ({ ...p, fee: can(user, "money") ? p.fee : undefined })) },
+    { name: "purchases", description: "Material requests and orders with status and delivered quantity.", parameters: obj(), perm: "purchases.view",
+      run: async () => (await db.select().from(purchases).orderBy(desc(purchases.id)).limit(40)).map((p) => ({ ...p, rate: can(user, "money") ? p.rate : undefined })) },
     { name: "attendance", description: "Attendance between dates: worker, day, in/out time (and wage when allowed).", parameters: obj({ from: date, to: date }), perm: "attendance.view",
       run: async (a) => (await db.select({ name: workers.name, trade: workers.trade, date: attendance.date, inTime: attendance.inTime, outTime: attendance.outTime, wage: attendance.wage })
         .from(attendance).innerJoin(workers, eq(workers.id, attendance.workerId)).where(and(gte(attendance.date, (a.from as string) || addDays(today(), -6)), lte(attendance.date, (a.to as string) || today()))))

@@ -1,5 +1,8 @@
 import { db, contacts, bills, billItems, ledger, permits, quotes, quoteItems, documents, eq, and, sql, type User } from "@site/db";
 import { audit } from "./audit";
+import { LEDGER_KINDS, type LedgerKind } from "./money";
+
+type DB = typeof db;
 
 export class SaveError extends Error {}
 
@@ -71,4 +74,36 @@ export async function saveQuote(user: User, q: QuoteInput) {
   });
   await audit(user.id, "create", "quote", row.id, { total: q.total });
   return row;
+}
+
+export type EntryInput = { contactId: number; kind: LedgerKind; amount: number; billId: number | null; date: string; mode: string | null; source: string | null; note: string | null };
+
+/** A payment, return, credit note or credit purchase on a dealer's khata. A payment against a bill can never take it past its total, even when two people pay at once. */
+export async function addLedgerEntry(user: User, e: EntryInput, d: DB = db) {
+  if (!LEDGER_KINDS.includes(e.kind)) throw new SaveError("Pick what this is.");
+  if (!Number.isInteger(e.amount) || e.amount <= 0) throw new SaveError("Enter an amount more than zero.");
+  if (!(await d.select({ id: contacts.id }).from(contacts).where(eq(contacts.id, e.contactId)).get())) throw new SaveError("That dealer was not found.");
+  const payment = e.kind === "payment";
+  const row = { contactId: e.contactId, date: e.date, kind: e.kind, amount: e.amount, billId: e.billId, mode: payment ? e.mode : null, source: payment ? e.source || "own" : null, note: e.note, createdBy: user.id };
+  let id: number;
+  if (e.billId && payment) {
+    const b = await d.select().from(bills).where(eq(bills.id, e.billId)).get();
+    if (!b || b.contactId !== e.contactId) throw new SaveError("That bill is not from this dealer.");
+    // Both statements re-check "still enough due" and run as one batch (one transaction), so they succeed or fail together.
+    const fits = sql`exists (select 1 from ${bills} where ${bills.id} = ${e.billId} and ${bills.paid} + ${e.amount} <= ${bills.total})`;
+    const [ins, upd] = await d.batch([
+      d.run(sql`insert into ${ledger} (contact_id, date, kind, amount, bill_id, mode, source, note, created_by, created_at)
+        select ${row.contactId}, ${row.date}, ${row.kind}, ${row.amount}, ${row.billId}, ${row.mode}, ${row.source}, ${row.note}, ${row.createdBy}, ${Math.floor(Date.now() / 1000)} where ${fits}`),
+      d.update(bills).set({ paid: sql`${bills.paid} + ${e.amount}` }).where(and(eq(bills.id, e.billId), sql`${bills.paid} + ${e.amount} <= ${bills.total}`)).returning({ id: bills.id }),
+    ]);
+    if (!upd.length) {
+      const now = await d.select({ total: bills.total, paid: bills.paid }).from(bills).where(eq(bills.id, e.billId)).get();
+      throw new SaveError(`Only ${Math.max(0, (now?.total ?? 0) - (now?.paid ?? 0))} is due on that bill.`);
+    }
+    id = Number(ins.lastInsertRowid);
+  } else {
+    [{ id }] = await d.insert(ledger).values(row).returning({ id: ledger.id });
+  }
+  await audit(user.id, "create", "ledger", id, { kind: e.kind, amount: e.amount }, d);
+  return id;
 }
