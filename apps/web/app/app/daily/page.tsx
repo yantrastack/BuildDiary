@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db, dailyLogs, documents, stages, users, eq, desc, and, inArray, ne } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { fmtDate } from "@/lib/format";
+import { fmtDate } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 

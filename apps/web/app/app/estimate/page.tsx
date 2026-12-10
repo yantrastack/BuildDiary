@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ctx } from "@/lib/ctx";
 import { house, byCategory } from "@/lib/house";
-import { inr, lakh } from "@/lib/format";
+import { inr, lakh } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 import { houseText } from "@/lib/house/te";

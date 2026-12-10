@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { can } from "./permissions";
+import { can } from "@site/shared";
 
 describe("can", () => {
   it("gives the owner everything, including settings", () => {

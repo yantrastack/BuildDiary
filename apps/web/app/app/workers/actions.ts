@@ -3,10 +3,10 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db, workers, attendance, eq, and } from "@site/db";
 import { requireUser } from "@/lib/auth";
-import { can } from "@/lib/permissions";
+import { can } from "@site/shared";
 import { str, opt } from "@/lib/ctx";
-import { num } from "@/lib/form";
-import { isYmd, today, nowTime } from "@/lib/format";
+import { num } from "@site/shared";
+import { isYmd, today, nowTime } from "@site/shared";
 
 const time = (s: string | null) => (s && /^\d{2}:\d{2}$/.test(s) ? s : null);
 

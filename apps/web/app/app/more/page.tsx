@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { ctx } from "@/lib/ctx";
 import { NAV, GROUPS } from "@/lib/nav";
-import { ROLES, type Role } from "@/lib/permissions";
+import { ROLES, type Role } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 import { setLocale, setTheme, signOut, telegramCode, telegramUnlink } from "../actions";

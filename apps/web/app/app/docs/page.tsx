@@ -2,8 +2,8 @@ import Link from "next/link";
 import { db, documents, ne, desc, sql, like, or, and } from "@site/db";
 import { ctx } from "@/lib/ctx";
 import { FOLDERS, folder } from "@/lib/folders";
-import type { Perm } from "@/lib/permissions";
-import { fmtWhen } from "@/lib/format";
+import type { Perm } from "@site/shared";
+import { fmtWhen } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 

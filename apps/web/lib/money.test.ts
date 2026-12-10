@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { balance, billState, itemsTotal } from "./money";
-import { rupees, fmtDate, addDays } from "./format";
+import { balance, billState, itemsTotal } from "@site/shared";
+import { rupees, fmtDate, addDays } from "@site/shared";
 
 describe("money", () => {
   it("balance = purchases − payments − returns − credit notes", () => {
@@ -27,7 +27,7 @@ describe("money", () => {
   });
 });
 
-import { emi, preEmi } from "./money";
+import { emi, preEmi } from "@site/shared";
 describe("loan", () => {
   it("matches a known EMI: ₹40L at 8.5% for 20 years ≈ ₹34,713", () => {
     expect(emi(4000000, 8.5, 20)).toBe(34713);

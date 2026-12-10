@@ -6,9 +6,9 @@ import { revalidatePath } from "next/cache";
 import { db, users, sessions, eq, and, ne } from "@site/db";
 import { requireUser, hashPassword, normalisePhone } from "@/lib/auth";
 import { setSetting } from "@/lib/settings";
-import { isRole, ROLE_DEFAULTS } from "@/lib/permissions";
+import { isRole, ROLE_DEFAULTS } from "@site/shared";
 import { str, opt } from "@/lib/ctx";
-import { isYmd } from "@/lib/format";
+import { isYmd } from "@site/shared";
 import { tg } from "@/lib/telegram";
 import { audit } from "@/lib/audit";
 

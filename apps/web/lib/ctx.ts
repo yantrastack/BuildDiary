@@ -1,6 +1,6 @@
 import { requireUser } from "./auth";
-import { can as canDo, type Perm } from "./permissions";
-import { tr } from "./i18n";
+import { can as canDo, type Perm } from "@site/shared";
+import { tr } from "@site/i18n";
 
 /** Everything a private page needs: the person, their language, and a permission check. */
 export async function ctx(perm?: Perm) {

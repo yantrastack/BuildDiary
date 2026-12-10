@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { House } from "@/components/house";
 import { getStages, getToday, getDues, pendingPermits, inboxCount, purchasesWaiting, dayNumber } from "@/lib/queries";
 import { getWeather } from "@/lib/weather";
-import { inr, fmtDate, initials } from "@/lib/format";
+import { inr, fmtDate, initials } from "@site/shared";
 
 export default async function Home() {
   const { t, can, locale } = await ctx();

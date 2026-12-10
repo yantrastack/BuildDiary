@@ -13,7 +13,9 @@
   "dependencies": {
     "@site/ai": "workspace:*",
     "@site/db": "workspace:*",
+    "@site/i18n": "workspace:*",
     "@site/planner": "workspace:*",
+    "@site/shared": "workspace:*",
     "aws4fetch": "^1.0.20",
     "next": "^16.5.0",
     "react": "^19.3.1",

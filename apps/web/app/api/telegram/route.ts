@@ -7,7 +7,7 @@ import { send, download, tg } from "@/lib/telegram";
 import { ask } from "@/lib/agent";
 import { daySummary, duesText } from "@/lib/summary";
 import { saveUpload, readDocument } from "@/lib/upload";
-import { can } from "@/lib/permissions";
+import { can } from "@site/shared";
 
 type Msg = { chat: { id: number }; text?: string; caption?: string; photo?: { file_id: string; file_size?: number }[]; voice?: { file_id: string; mime_type?: string };
   document?: { file_id: string; file_name?: string; mime_type?: string } };

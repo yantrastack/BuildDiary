@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { ctx, str, opt } from "@/lib/ctx";
 import { folder, readerFor } from "@/lib/folders";
 import { saveUpload, readDocument, UploadError } from "@/lib/upload";
-import { can } from "@/lib/permissions";
+import { can } from "@site/shared";
 import { requireUser } from "@/lib/auth";
 import { AppBar } from "@/components/appbar";
 import { FileInput } from "@/components/file-input";

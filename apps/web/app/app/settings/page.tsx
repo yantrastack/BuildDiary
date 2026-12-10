@@ -3,7 +3,7 @@ import { db, users, agentRuns, asc, gte, sql } from "@site/db";
 import { listModels } from "@site/ai";
 import { ctx } from "@/lib/ctx";
 import { getAI, getSetting, mask, DEFAULT_MODELS } from "@/lib/settings";
-import { ROLES } from "@/lib/permissions";
+import { ROLES } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Submit } from "@/components/submit";
 import { saveAI, saveTelegram, saveProject, addUser, updateUser } from "./actions";

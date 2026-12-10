@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ctx } from "@/lib/ctx";
 import { AppBar } from "@/components/appbar";
 import { Icon, type IconName } from "@/components/icons";
-import type { Perm } from "@/lib/permissions";
+import type { Perm } from "@site/shared";
 
 const CHOICES: { href: string; icon: IconName; label: string; hint?: string; perm: Perm }[] = [
   { href: "/app/add/bills", icon: "bill", label: "Bill or receipt", hint: "AI reads dealer, items and total", perm: "docs.upload" },

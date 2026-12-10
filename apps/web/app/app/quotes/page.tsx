@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db, quotes, quoteItems, asc } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { inr, lakh, fmtDate } from "@/lib/format";
+import { inr, lakh, fmtDate } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { house, MATERIAL_IDS } from "@/lib/house";
 import { Icon } from "@/components/icons";

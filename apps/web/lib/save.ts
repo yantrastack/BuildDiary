@@ -1,6 +1,6 @@
 import { db, contacts, bills, billItems, ledger, permits, quotes, quoteItems, documents, eq, and, sql, type User } from "@site/db";
 import { audit } from "./audit";
-import { LEDGER_KINDS, type LedgerKind } from "./money";
+import { LEDGER_KINDS, type LedgerKind } from "@site/shared";
 
 type DB = typeof db;
 

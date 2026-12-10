@@ -1,8 +1,8 @@
 import type { User } from "@site/db";
-import { can } from "./permissions";
+import { can } from "@site/shared";
 import { getToday, getStages, getDues, dayNumber, purchasesWaiting, inboxCount } from "./queries";
 import { getWeather } from "./weather";
-import { inr, fmtDate } from "./format";
+import { inr, fmtDate } from "@site/shared";
 
 /** The day in a few lines, for /today on Telegram and the evening message. Money lines only for people who may see money. */
 export async function daySummary(user: User) {

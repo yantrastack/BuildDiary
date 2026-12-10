@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { rows, num } from "./form";
+import { rows, num } from "@site/shared";
 
 describe("rows", () => {
   it("collects numbered rows and skips blank ones", () => {

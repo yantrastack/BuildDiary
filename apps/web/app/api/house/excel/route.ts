@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getUser } from "@/lib/auth";
-import { can } from "@/lib/permissions";
+import { can } from "@site/shared";
 
 export async function GET() {
   const user = await getUser();

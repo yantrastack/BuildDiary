@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  transpilePackages: ["@site/db", "@site/ai", "@site/planner", "@pascal-app/editor"],
+  transpilePackages: ["@site/db", "@site/ai", "@site/shared", "@site/i18n", "@site/planner", "@pascal-app/editor"],
   // Pascal's scene store must run as plain Node, not bundled for React Server Components.
   serverExternalPackages: ["@libsql/client", "libsql", "@pascal-app/mcp", "@pascal-app/core", "@modelcontextprotocol/client", "@modelcontextprotocol/server"],
   experimental: { serverActions: { bodySizeLimit: "12mb" } },

@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/icons";
-import { can, type Perm, type Who } from "./permissions";
+import { can, type Perm, type Who } from "@site/shared";
 
 /** Document folders. `read` = which AI reader fills in the database from the upload. */
 export const FOLDERS = [

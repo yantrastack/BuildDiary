@@ -5,7 +5,7 @@ import { ctx, str, opt } from "@/lib/ctx";
 import { requireUser } from "@/lib/auth";
 import { saveUpload } from "@/lib/upload";
 import { audit } from "@/lib/audit";
-import { fmtWhen } from "@/lib/format";
+import { fmtWhen } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 import { Submit } from "@/components/submit";

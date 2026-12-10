@@ -2,7 +2,7 @@ import Link from "next/link";
 import { db, ledger, funding, eq, sql } from "@site/db";
 import { ctx } from "@/lib/ctx";
 import { getDues } from "@/lib/queries";
-import { inr, fmtDate, lakh } from "@/lib/format";
+import { inr, fmtDate, lakh } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 import { Submit } from "@/components/submit";

@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { db, documents, bills, contacts, permits, eq, ne, and, desc } from "@site/db";
 import { ctx } from "@/lib/ctx";
 import { folder, folderPerm, readerFor } from "@/lib/folders";
-import { fmtWhen, fmtDate, inr } from "@/lib/format";
-import { billState } from "@/lib/money";
+import { fmtWhen, fmtDate, inr } from "@site/shared";
+import { billState } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 

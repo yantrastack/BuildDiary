@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { db, dailyLogs, stages, eq } from "@site/db";
 import { requireUser } from "@/lib/auth";
 import { str, opt } from "@/lib/ctx";
-import { isYmd, today } from "@/lib/format";
+import { isYmd, today } from "@site/shared";
 import { saveUpload, UploadError } from "@/lib/upload";
 import { getWeather } from "@/lib/weather";
 import { audit } from "@/lib/audit";

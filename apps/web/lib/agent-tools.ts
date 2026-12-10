@@ -1,10 +1,10 @@
 import type { Tool } from "@site/ai";
 import { db, bills, billItems, contacts, quotes, quoteItems, permits, dailyLogs, purchases, workers, attendance, issues, loan, tranches, ledger, eq, desc, and, gte, lte, like, or, sql } from "@site/db";
 import type { User } from "@site/db";
-import { can, type Perm } from "./permissions";
+import { can, type Perm } from "@site/shared";
 import { getDues, getStages, getToday, dayNumber } from "./queries";
 import { getWeather } from "./weather";
-import { today, addDays } from "./format";
+import { today, addDays } from "@site/shared";
 
 type Def = Tool & { perm?: Perm };
 const obj = (properties: Record<string, unknown> = {}, required: string[] = []) => ({ type: "object", properties, required });

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db, bills, billItems, contacts, ledger, documents, stages, eq, asc } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { inr, fmtDate } from "@/lib/format";
-import { billState } from "@/lib/money";
+import { inr, fmtDate } from "@site/shared";
+import { billState } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { DocPreview } from "@/components/doc-preview";
 

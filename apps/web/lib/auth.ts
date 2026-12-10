@@ -4,7 +4,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db, users, sessions, eq, or, type User } from "@site/db";
-import { can, type Perm } from "./permissions";
+import { can, type Perm } from "@site/shared";
 
 const scrypt = promisify(crypto.scrypt) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
 export const COOKIE = "sd_session";

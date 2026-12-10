@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { db, bills, contacts, eq, desc, like, or, and, gte, lte } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { inr, fmtDate } from "@/lib/format";
-import { billState } from "@/lib/money";
+import { inr, fmtDate } from "@site/shared";
+import { billState } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Icon } from "@/components/icons";
 

@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { db, users, isNotNull, and, eq } from "@site/db";
 import { daySummary } from "@/lib/summary";
 import { send } from "@/lib/telegram";
-import { can } from "@/lib/permissions";
+import { can } from "@site/shared";
 
 /** Vercel Cron calls this with "Authorization: Bearer $CRON_SECRET". evening = day summary to everyone linked on Telegram who follows daily updates. */
 export async function GET(req: Request, { params }: { params: Promise<{ job: string }> }) {

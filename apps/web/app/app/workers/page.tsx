@@ -1,6 +1,6 @@
 import { db, workers, attendance, eq, asc, and, gte, lte, sql } from "@site/db";
 import { ctx } from "@/lib/ctx";
-import { today, addDays, fmtDate, inr, isYmd, initials } from "@/lib/format";
+import { today, addDays, fmtDate, inr, isYmd, initials } from "@site/shared";
 import { AppBar } from "@/components/appbar";
 import { Submit } from "@/components/submit";
 import { mark, addWorker, updateWorker } from "./actions";

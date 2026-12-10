@@ -2,7 +2,7 @@
 
 Our G+1 house build in Warangal, in one app for phone and desktop: daily updates with photos, workers' in/out times, bills read by AI, dealer accounts (khata) with credit, part payments and returns, permissions, builder quotes compared line by line, purchases, the home loan, and an AI helper on the web and on Telegram. Telugu and English.
 
-Plan and UI prototype: [docs/plan.html](docs/plan.html), [docs/mobile-app.html](docs/mobile-app.html).
+Plan and UI prototype: [docs/plan.html](docs/plan.html), [docs/mobile-app.html](docs/mobile-app.html). Android + iOS app and PWA plan: [docs/mobile-native-plan.html](docs/mobile-native-plan.html).
 
 ## Run it on your computer
 
@@ -21,16 +21,20 @@ To try the app with sample data, run `pnpm --filter @site/db exec tsx src/seed.t
 
 Checks: `pnpm typecheck`, `pnpm test`, `pnpm build`.
 
+**Mobile app** (`apps/mobile`, Expo): `cd apps/mobile && pnpm exec expo run:ios` (or `run:android`) builds and installs a development build, then `pnpm start` serves it. On macOS, set `LANG=en_US.UTF-8` first or CocoaPods fails. Expo Go from the store only works when its SDK matches `expo` in `apps/mobile/package.json`.
+
 ## How it is organised
 
 ```
 apps/web            Next.js 16 app (UI + server actions + API routes)
   app/app/*         one folder per screen: daily, workers, money, bills, docs, permits, quotes, purchases, loan, agent, settings…
   app/api/          files (signed-in only), telegram (webhook), cron/[job] (evening summary)
-  lib/permissions   roles → permissions, plus per-person "hide money" and "needs review"
   lib/nav.ts        every screen, once: adding a screen = one line here + its folder
   lib/agent-tools   the AI helper's tools; each has a permission, so the helper only sees what the person may see
   proxy.ts          sends signed-out visitors to /login (every page still checks on the server)
+apps/mobile         Expo (React Native) app for Android and iOS; screens in src/app (Expo Router)
+packages/shared     pure TypeScript used by web and app: permissions (roles, "hide money"), money maths, formatting, form parsing
+packages/i18n       English/Telugu dictionary
 packages/db         Drizzle schema, migrations, seed (SQLite locally, Turso on Vercel)
 packages/ai         OpenRouter client, agent loop with tools, document reader (bills, permits, handwritten quotes), voice transcription
 ```
@@ -58,7 +62,7 @@ packages/ai         OpenRouter client, agent loop with tools, document reader (b
    DATABASE_URL=libsql://… DATABASE_AUTH_TOKEN=… pnpm db:migrate
    DATABASE_URL=libsql://… DATABASE_AUTH_TOKEN=… pnpm db:seed
    ```
-6. Open the site, create the owner account, then connect the Telegram bot in Settings.
+6. Set `SETUP_CODE` in Vercel (any long random text). Open the site, enter that code to create the owner account, then connect the Telegram bot in Settings.
 
 ## Built without extra frameworks (on purpose)
 

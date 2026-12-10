@@ -2,8 +2,8 @@ import { runAgent, AIError, type Message } from "@site/ai";
 import { db, agentRuns, type User } from "@site/db";
 import { getAI, getSetting } from "./settings";
 import { toolsFor } from "./agent-tools";
-import { can } from "./permissions";
-import { today } from "./format";
+import { can } from "@site/shared";
+import { today } from "@site/shared";
 
 function instructions(user: User) {
   return `You are the site helper for a family building a G+1 house in Warangal, Telangana. Owner buys all material; builders/mastris work on labour contract.

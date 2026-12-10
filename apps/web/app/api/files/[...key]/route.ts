@@ -1,6 +1,6 @@
 import { db, documents, eq } from "@site/db";
 import { getUser } from "@/lib/auth";
-import { can } from "@/lib/permissions";
+import { can } from "@site/shared";
 import { folderPerm } from "@/lib/folders";
 import { getFile, validKey } from "@/lib/storage";
 

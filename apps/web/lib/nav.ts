@@ -1,4 +1,4 @@
-import type { Perm } from "./permissions";
+import type { Perm } from "@site/shared";
 import type { IconName } from "@/components/icons";
 
 /** Every screen, once. Adding a feature = one line here + its folder under app/app. */

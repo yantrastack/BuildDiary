@@ -1,7 +1,7 @@
 import { runAgent, AIError, type Message, type Tool } from "@site/ai";
 import { db, designMessages, agentRuns, designAssets, eq, and, gte, ne, desc, sql } from "@site/db";
 import { getAI } from "../settings";
-import { today } from "../format";
+import { today } from "@site/shared";
 import { ROOMS, room as findRoom, area, size, roomNeeds, roomItems, L } from "./layout";
 import { describe, PALETTES, TILE_SIZES, FINISHES, PATTERNS, SpecError } from "./spec";
 import { checkRoom, OPEN_PLAN } from "./checks";
