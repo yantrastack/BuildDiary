@@ -8,12 +8,12 @@ import "./globals.css";
 const anek = Anek_Telugu({ subsets: ["latin", "telugu"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Site Diary", template: "%s · Site Diary" },
+  title: { default: "BuildDiary", template: "%s · BuildDiary" },
   description: "Our house build: daily updates, bills, quotes, permissions and money.",
   manifest: "/manifest.webmanifest",
   robots: { index: false, follow: false },
   icons: { apple: "/apple-touch-icon.png" },
-  appleWebApp: { capable: true, title: "Site Diary", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "BuildDiary", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#1F3A93" };
 

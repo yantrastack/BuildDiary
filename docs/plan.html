@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site Diary Plan</title>
+<title>BuildDiary Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
@@ -281,7 +281,7 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
 <body>
 
 <header class="top">
-  <div class="brand"><div class="mark">G+1</div><div>Site Diary<small>Our home build · Warangal</small></div></div>
+  <div class="brand"><div class="mark">G+1</div><div>BuildDiary<small>Our home build · Warangal</small></div></div>
   <div class="seg" role="group" aria-label="View">
     <button id="btn-plan" aria-pressed="true">Plan</button>
     <button id="btn-proto" aria-pressed="false">Prototype</button>
@@ -334,7 +334,7 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
     <div class="changes">
       <b>What changed in v4</b>
       <ul>
-        <li><b>The plan now matches the app.</b> <code>site-diary/</code> went simpler than v3: small files we own instead of Better Auth, next-intl, grammY, the AI SDK and registries. That is the right size for one family's house, so the plan follows the code.</li>
+        <li><b>The plan now matches the app.</b> <code>build-diary/</code> went simpler than v3: small files we own instead of Better Auth, next-intl, grammY, the AI SDK and registries. That is the right size for one family's house, so the plan follows the code.</li>
         <li><b>AI cut to 3 agents</b> (assistant, document reader, evening summary), all built. Reminders and stock checks become plain database jobs: cheaper, and they never guess about money.</li>
         <li><b>Must-do before real data:</b> weekly backups, direct-to-R2 uploads (Vercel rejects requests over about 4.5 MB, so large PDFs fail), and a decision on offline uploads (Telegram already holds messages until there is signal).</li>
         <li><b>Roadmap by construction dates</b> (before groundbreaking, before plinth, during build, handover) instead of week numbers. Each item shows whether it is built.</li>
@@ -756,7 +756,7 @@ pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(-
 
     <section class="s" id="folders">
       <h2><span class="n"></span>Project structure</h2>
-<pre>site-diary/                       Turborepo + pnpm
+<pre>build-diary/                       Turborepo + pnpm
 ├─ apps/web/                       Next.js 16 app (UI + server actions + API routes)
 │  ├─ app/app/*                    one folder per screen: daily, workers, money, bills, docs, permits,
 │  │                               quotes, purchases, loan, stages, issues, inbox, plan, estimate, agent, settings

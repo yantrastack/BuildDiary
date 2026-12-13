@@ -45,7 +45,7 @@ export function PwaCard() {
   if (!install && !ios && push === "none") return null;
   return (
     <div className="card stack">
-      {install && <><p style={{ margin: 0 }}>Install Site Diary on this phone or computer: opens like an app, works with a weak signal.</p>
+      {install && <><p style={{ margin: 0 }}>Install BuildDiary on this phone or computer: opens like an app, works with a weak signal.</p>
         <button className="btn blue" onClick={async () => { await install.prompt(); setInstall(null); }}>Install app</button></>}
       {ios && <p className="note" style={{ margin: 0 }}>iPhone: tap Share, then “Add to Home Screen”. Alerts work after that.</p>}
       {push === "off" && <button className="btn" onClick={enable}>Turn on alerts in this browser</button>}

@@ -17,7 +17,7 @@ export async function registerPush(): Promise<string | null> {
   if (!projectId) return "Alerts are not set up yet: the owner must run `eas init` for the app.";
   if (Platform.OS === "android") await Notifications.setNotificationChannelAsync("default", { name: "Site alerts", importance: Notifications.AndroidImportance.HIGH });
   const { granted } = await Notifications.requestPermissionsAsync();
-  if (!granted) return "Alerts are off. Allow notifications for Site Diary in phone settings.";
+  if (!granted) return "Alerts are off. Allow notifications for BuildDiary in phone settings.";
   const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
   await api("/push/subscribe", { method: "POST", body: { kind: "expo", token, deviceName: Device.deviceName ?? Device.modelName ?? null } });
   return null;

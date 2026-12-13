@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildDiary — Plan: realistic house walkthrough (Unreal Engine)</title>
+<style>
+  :root {
+    --ink: #14213D; --muted: #5B6478; --line: #DCE1EA; --bg: #EEF1F6;
+    --surface: #FFFFFF; --surface-2: #F4F6FA;
+    --blue: #1F3A93; --blue-2: #2B4BB5; --blue-soft: #E6ECFA;
+    --hivis: #FFC21A; --done: #1E8E5A; --done-soft: #E3F4EB;
+    --alert: #D23C3C; --alert-soft: #FBE7E7; --wait: #B86E00; --wait-soft: #FFF2D9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #E8ECF6; --muted: #9AA4BD; --line: #2A3558; --bg: #0B1126;
+      --surface: #131B38; --surface-2: #1A2447; --blue: #1A2C6E; --blue-2: #6E8DF0;
+      --blue-soft: #1C2A5C; --done: #4CC488; --done-soft: #14342A;
+      --alert: #FF6B6B; --alert-soft: #3A1A22; --wait: #F0B343; --wait-soft: #3A2D12;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--bg);
+    font: 400 16px/1.55 "Anek Telugu", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1rem 4rem; }
+  .hero { background:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0/16px 16px,
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0/16px 16px, var(--blue);
+    color: #fff; border-radius: 0 0 22px 22px; padding: 2.25rem 1.5rem 1.75rem; margin-bottom: 1rem; }
+  .eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hivis); margin: 0 0 .4rem; font-weight: 700; }
+  h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: 0 0 .6rem; line-height: 1.1; letter-spacing: -.02em; }
+  .hero p { margin: 0; opacity: .9; max-width: 46rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .stats span { background: rgba(255,255,255,.12); border-radius: 99px; padding: .25rem .75rem; font-size: .85rem; }
+  .stats b { color: var(--hivis); }
+  nav.toc { background: var(--surface); border-radius: 14px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .88rem; }
+  nav.toc a { color: var(--blue-2); text-decoration: none; margin-right: .9rem; white-space: nowrap; line-height: 2; }
+  section { background: var(--surface); border-radius: 18px; padding: 1.35rem 1.4rem 1.5rem; margin-bottom: 1rem; scroll-margin-top: 1rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 .8rem; letter-spacing: -.01em; }
+  h2 .n { color: var(--muted); font-weight: 500; margin-right: .35rem; }
+  h3 { font-size: 1.02rem; margin: 1.2rem 0 .45rem; }
+  p { margin: 0 0 .8rem; } p:last-child { margin-bottom: 0; }
+  ul, ol { margin: .3rem 0 .8rem; padding-left: 1.25rem; } li { margin: .3rem 0; }
+  code { font: .85em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--surface-2); padding: .08rem .3rem; border-radius: 4px; }
+  pre { background: var(--surface-2); padding: .9rem 1rem; border-radius: 12px; overflow-x: auto; font: .8rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; margin: .5rem 0 .9rem; }
+  .tw { overflow-x: auto; margin: .4rem 0 .7rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: .5rem .55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  tr.grp td { background: var(--surface-2); font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .callout { border-left: 4px solid var(--hivis); background: var(--wait-soft); padding: .8rem 1rem; border-radius: 0 12px 12px 0; margin: .4rem 0 .9rem; }
+  .callout.ok { border-color: var(--done); background: var(--done-soft); }
+  .callout.bad { border-color: var(--alert); background: var(--alert-soft); }
+  .chip { display: inline-block; font-size: .7rem; font-weight: 700; padding: .1rem .48rem; border-radius: 99px; white-space: nowrap; }
+  .c-ok { background: var(--done-soft); color: var(--done); }
+  .c-wait { background: var(--wait-soft); color: var(--wait); }
+  .c-bad { background: var(--alert-soft); color: var(--alert); }
+  .c-info { background: var(--blue-soft); color: var(--blue-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem; }
+  .card { background: var(--surface-2); border-radius: 12px; padding: .85rem 1rem; }
+  .card b { display: block; margin-bottom: .25rem; }
+  .card p, .card ul { font-size: .9rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  /* architecture diagram */
+  .arch { display: grid; gap: .6rem; margin: .5rem 0 1rem; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
+  .box { border: 1.5px solid var(--line); border-radius: 12px; padding: .65rem .8rem; background: var(--surface-2); font-size: .86rem; }
+  .box b { display: block; font-size: .92rem; }
+  .box.client { border-color: var(--blue-2); }
+  .box.server { border-color: var(--hivis); background: var(--wait-soft); }
+  .box.store { border-color: var(--done); }
+  .box.hw { border-style: dashed; }
+  .arrow { text-align: center; color: var(--muted); font-size: .8rem; }
+  .layer { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: .3rem; }
+  /* flow steps */
+  ol.flow { list-style: none; padding: 0; counter-reset: f; }
+  ol.flow li { counter-increment: f; position: relative; padding-left: 2.1rem; margin: .5rem 0; }
+  ol.flow li::before { content: counter(f); position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    background: var(--blue-2); color: #fff; font-size: .78rem; font-weight: 700; display: grid; place-items: center; }
+  /* timeline */
+  .phase { border: 1.5px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; margin: .7rem 0; }
+  .phase.rel { border-color: var(--done); }
+  .phase-h { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .3rem; }
+  .phase-h strong { font-size: 1.05rem; }
+  .phase .use { margin-top: .5rem; font-size: .9rem; background: var(--done-soft); color: var(--ink); border-radius: 8px; padding: .45rem .7rem; }
+  .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: .6rem 0 .2rem; }
+  .bar i { height: 8px; border-radius: 3px; background: var(--line); }
+  .bar i.on { background: var(--blue-2); }
+  .bar i.rel { background: var(--done); }
+  .yes { color: var(--done); font-weight: 700; }
+  .no { color: var(--muted); }
+  .part { color: var(--wait); font-weight: 700; }
+  .check li { list-style: none; margin-left: -1.25rem; }
+  .check li::before { content: "☐ "; color: var(--blue-2); }
+  footer { color: var(--muted); font-size: .82rem; text-align: center; margin-top: 1.5rem; }
+  @media print { body { background: #fff; } section, .phase, .card { break-inside: avoid; } nav.toc { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap" style="padding-bottom:0">
+  <p class="eyebrow">Plan · realistic 3D walkthrough</p>
+  <h1>Walk through our finished house before it is built</h1>
+  <p>A private Mac + Windows app, like a game: walk room to room, change tiles, paint, marble and lights, turn on X-ray to see every pipe and wire, and see the house in real sunlight at any time of day. Built from the house data we already have, so it always matches the plan.</p>
+  <div class="stats"><span><b>25</b> rooms</span><span><b>33</b> doors &amp; windows</span><span><b>150</b> electrical points</span><span><b>70</b> pipe runs</span><span><b>52</b> furniture pieces</span><span><b>₹0</b> software</span></div>
+</div></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a href="#answer">Short answer</a><a href="#have">What we already have</a><a href="#exists">Already out there</a><a href="#tools">Which tool</a><a href="#pipe">How it works</a><a href="#features">Features</a><a href="#phases">Phases</a><a href="#pcs">Our PCs</a><a href="#limits">Honest limits</a><a href="#who">Who does what</a>
+</nav>
+
+<section id="answer">
+  <h2><span class="n">1</span>Short answer: yes, very possible</h2>
+  <p>Near-photo-real interiors are normal today for a house this size. The hard part (an accurate model of our house) is already done: every room, wall, door, window, light, socket and pipe sits in <code>apps/web/lib/design/layout.json</code> with real feet-and-inches coordinates. We only need to send that into a real-time engine and give it good materials.</p>
+  <div class="callout ok"><b>Recommendation:</b> start with <b>Twinmotion</b> (no code, days). Move to a custom <b>Unreal Engine 5</b> app only if we want tile choices linked to BuildDiary and costs. Both are from Epic, both are free for us, both run on Mac and Windows, and the same model file works in both.</div>
+</section>
+
+<section id="have">
+  <h2><span class="n">2</span>What we already have</h2>
+  <div class="tw"><table>
+    <tr><th>Data</th><th>Where</th><th>Use in the walkthrough</th></tr>
+    <tr><td>Rooms, walls, floor heights</td><td><code>layout.json</code> → <code>rooms</code>, <code>walls</code>, <code>wallZ</code></td><td>The house shell, both floors and the terrace</td></tr>
+    <tr><td>Doors &amp; windows</td><td><code>openings</code> (size, sill, spec, colour)</td><td>Real openings, teak doors, glass, sunlight through windows</td></tr>
+    <tr><td>Tiles, paint, dado, ceiling per room</td><td>Design studio (<code>lib/design/spec.ts</code> + saved versions)</td><td>Starting materials; changes we make can go back as a new version</td></tr>
+    <tr><td>Furniture &amp; bath fittings</td><td><code>furniture</code>, <code>fixtures</code> (boxes with size)</td><td>Placeholders swapped for real 3D models of the same size</td></tr>
+    <tr><td>Electrical points</td><td><code>points</code> (19 types, height, room, circuit colour)</td><td>Real switches, sockets, lights and fans in the right place; lights you can switch on</td></tr>
+    <tr><td>Plumbing</td><td><code>pipes</code> (cold, hot, pump main, soil, waste, underground, rainwater)</td><td>X-ray view of pipes inside the walls and floor</td></tr>
+    <tr><td>Columns &amp; cladding</td><td><code>columns</code></td><td>Structure with granite cladding</td></tr>
+    <tr><td>3D scene code</td><td>three.js in <code>/design</code>, <code>/planner</code>, <code>docs/house-design.html</code></td><td>Already builds the house in 3D; we add one “Download 3D model” button</td></tr>
+  </table></div>
+</section>
+
+<section id="exists">
+  <h2><span class="n">3</span>Already out there (checked Dec 2026)</h2>
+  <p>No single app, game or repo does all of it: <b>real photo look + Mac &amp; Windows + our exact house + tile/paint changes + pipes and wires</b>. Each one covers a part:</p>
+  <div class="tw"><table>
+    <tr><th>What</th><th>Type</th><th>Good at</th><th>Missing for us</th></tr>
+    <tr class="grp"><td colspan="4">Ready apps (no code)</td></tr>
+    <tr><td><b>Twinmotion</b> (Epic)</td><td>Free app, Mac + Win</td><td>Photo-real, drag materials, sun, tours, 360°</td><td>No link to our data; pipes only as plain shapes</td></tr>
+    <tr><td>Live Home 3D</td><td>Paid app (~$30), Mac + Win</td><td>Easy floor plans, walkthrough videos</td><td>Less real; house redrawn by hand; no MEP</td></tr>
+    <tr><td>Sweet Home 3D</td><td>Free, open source (GPL)</td><td>Floor plan + furniture, all platforms</td><td>Weak rendering; no plumbing or electrical</td></tr>
+    <tr><td>Planner 5D, Coohom, Homestyler</td><td>Web/cloud, subscription</td><td>Big furniture libraries, quick renders</td><td>Redraw by hand, cloud only, no MEP</td></tr>
+    <tr><td>Bonsai (BlenderBIM)</td><td>Free Blender add-on</td><td>Real building model (IFC) incl. pipes, cables; Cycles photo renders</td><td>Not a walkable game; steep to learn</td></tr>
+    <tr class="grp"><td colspan="4">Games</td></tr>
+    <tr><td>The Sims, House Flipper 2</td><td>Games</td><td>Fun building and decorating</td><td>Can't load our real plan or sizes; no pipes or wires; not accurate</td></tr>
+    <tr class="grp"><td colspan="4">Unreal starting points</td></tr>
+    <tr><td><b>Product Configurator template</b> (Epic, in Unreal)</td><td>Free, maintained</td><td>Variant switching (tile A/B/C, paint sets) with a ready menu</td><td>Needs our house imported (phase 0 file)</td></tr>
+    <tr><td>Paid Fab plugins (ArchViz Experience, ProArchVizTool)</td><td>Paid</td><td>Walk + material menus ready-made, UE 5.8</td><td>Cost; still no MEP or BuildDiary link</td></tr>
+    <tr><td>GitHub UE5_ArchVis_Configurator, Interactive_Interiors_Code</td><td>Repos</td><td>Ideas only</td><td>4★ / 0★, last change 2021–23, one has no licence (can't reuse its code)</td></tr>
+    <tr class="grp"><td colspan="4">Web (three.js) repos</td></tr>
+    <tr><td>Pascal editor (<code>@pascal-app/*</code>)</td><td><b>Already in our /planner</b></td><td>Edit the house in the browser</td><td>Browser-level realism</td></tr>
+    <tr><td>threejs-sims-house-builder (MIT, 133★, active), blueprint-js (MIT, 591★), blueprint3d-modern (MIT)</td><td>Repos</td><td>Floor planner, walk mode, .glb export</td><td>Same realism as what we have; nothing to gain by switching</td></tr>
+    <tr><td>IfcOpenShell (LGPL, 3k★)</td><td>Library</td><td>Write our house as IFC with proper pipe and cable systems</td><td>Only needed if we want BIM/IFC</td></tr>
+  </table></div>
+  <div class="callout ok"><b>What this changes:</b> phase 1 stays Twinmotion. Phase 2 starts from Epic's free <b>Product Configurator</b> template instead of building menus from zero: less work. Our own part is the bit nobody has: turning <code>layout.json</code> (with pipes and points) into the model, and the BuildDiary link.</div>
+</section>
+
+<section id="tools">
+  <h2><span class="n">4</span>Which tool</h2>
+  <div class="tw"><table>
+    <tr><th>Tool</th><th>Realism</th><th>Mac + Win</th><th>Change tiles live</th><th>Code needed</th><th>Verdict</th></tr>
+    <tr><td><b>Twinmotion</b></td><td>Very high</td><td>Yes (path tracer Windows only)</td><td>Yes, drag a material on</td><td>None</td><td><span class="chip c-ok">Start here</span></td></tr>
+    <tr><td><b>Unreal Engine 5</b></td><td>Highest real-time (Lumen)</td><td>Yes (build Mac version on a Mac)</td><td>Yes, our own menus</td><td>Blueprints + some C++/Python</td><td><span class="chip c-ok">Our own app</span></td></tr>
+    <tr><td>Blender (Cycles)</td><td>Highest for still pictures</td><td>Yes</td><td>Slow, not a game</td><td>Python script</td><td><span class="chip c-info">For posters only</span></td></tr>
+    <tr><td>Our three.js web view</td><td>Medium</td><td>Any browser, phones too</td><td>Yes (already)</td><td>Already built</td><td><span class="chip c-info">Keep for phones</span></td></tr>
+    <tr><td>Lumion, D5 Render</td><td>High</td><td>Windows only</td><td>Yes</td><td>None</td><td><span class="chip c-bad">No Mac</span></td></tr>
+    <tr><td>Unity, Godot</td><td>Medium–high</td><td>Yes</td><td>With code</td><td>A lot</td><td><span class="chip c-bad">More work, less real</span></td></tr>
+  </table></div>
+  <p>Licences (checked Dec 2026): Twinmotion and Unreal are free for individuals and companies under US $1M yearly revenue. Unreal 5.8 supports Apple Silicon M1+ with Lumen; hardware ray tracing on M2+ is still marked experimental. Check Epic’s licence page before we start.</p>
+</section>
+
+<section id="pipe">
+  <h2><span class="n">5</span>How it works</h2>
+  <pre>layout.json + room specs (BuildDiary)
+        │  ① "Download 3D model" button in /planner (three.js GLTFExporter, already installed)
+        ▼
+   house.glb   ← every surface named: floor_bed1, wall_bed1_N, dado_bath1, door_D1, pipe_HW_12, point_S6_44 …
+        │  ② import (Twinmotion: drag in · Unreal: Interchange glTF importer)
+        ▼
+   Unreal / Twinmotion  ── ③ name → real material (Fab / Poly Haven / ambientCG tiles, wood, granite, paint)
+        │                    ④ box → real model (sofa, bed, WC, basin) of the same size
+        ▼
+   Walkthrough app (Mac .app + Windows .exe)
+        │  ⑤ (phase 3) GET /api/v1/design → latest tiles &amp; paint; POST a chosen look back as a new version
+        ▼
+   BuildDiary design studio history</pre>
+  <p>Because every surface carries our room id in its name, a re-export after the plan changes updates the shell without losing the materials we set up. The model is never drawn by hand.</p>
+</section>
+
+<section id="features">
+  <h2><span class="n">6</span>Features</h2>
+  <div class="tw"><table>
+    <tr><th>Feature</th><th>Twinmotion</th><th>Own Unreal app</th></tr>
+    <tr class="grp"><td colspan="3">Look &amp; walk</td></tr>
+    <tr><td>Walk like a game (WASD + mouse, gamepad), stairs, both floors, terrace</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Real sun for our site (latitude, road on the west, any date and hour)</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Night view with our actual lights on (warm/cool, per switch board)</td><td>Manual</td><td>Click a switch to turn on its circuit</td></tr>
+    <tr><td>Photos, 360° panoramas, video tour to send on WhatsApp</td><td>Yes</td><td>Yes</td></tr>
+    <tr class="grp"><td colspan="3">Change finishes</td></tr>
+    <tr><td>Floor tiles: size, colour, finish (gloss/matt), pattern, grout, laying direction</td><td>Drag &amp; drop</td><td>Click floor → menu of our options</td></tr>
+    <tr><td>Wall paint, feature wall, bathroom dado height, ceiling, false ceiling</td><td>Drag &amp; drop</td><td>Menu</td></tr>
+    <tr><td>Granite / marble for kitchen top, stairs, pooja, columns</td><td>Yes</td><td>Menu</td></tr>
+    <tr><td>Doors, windows, grills, railings, kitchen cabinets</td><td>Swap models</td><td>Menu</td></tr>
+    <tr><td>Photo of a real tile from the shop → used as the texture</td><td>Yes</td><td>Yes (reuse design-studio uploads)</td></tr>
+    <tr><td>Compare A/B looks side by side, save named looks</td><td>Scenes</td><td>Yes, saved to BuildDiary</td></tr>
+    <tr><td>Show cost change of a tile choice (from estimate)</td><td>No</td><td>Yes</td></tr>
+    <tr class="grp"><td colspan="3">Plumbing &amp; electrical</td></tr>
+    <tr><td>X-ray: walls turn see-through, pipes in their colours (cold blue, hot red, soil brown…)</td><td>Layers</td><td>One key, labels on hover</td></tr>
+    <tr><td>Every switch, socket, AC, geyser, TV, CCTV point at real height</td><td>Yes</td><td>Yes, with circuit and wire size</td></tr>
+    <tr><td>“Before plaster” mode: only bricks + conduits + pipes, for checking with the mason/electrician</td><td>Layers</td><td>Yes</td></tr>
+    <tr><td>Check clashes: pipe through a beam, socket behind a wardrobe</td><td>By eye</td><td>Automatic list</td></tr>
+  </table></div>
+</section>
+
+<section id="phases">
+  <h2><span class="n">7</span>Phases</h2>
+  <div class="tw"><table>
+    <tr><th>#</th><th>What</th><th>Time</th><th>Result</th></tr>
+    <tr><td>0</td><td>“Download 3D model (.glb)” button in <code>/planner</code>: walls with door/window holes, floors, slabs, openings, fixtures, furniture boxes, points, pipes, each named by id. Small test that names are unique.</td><td>1–2 days</td><td>One file that opens in Twinmotion, Unreal, Blender</td></tr>
+    <tr><td>1</td><td>Twinmotion: import, set sun to our site, apply tile/paint/wood materials, swap furniture from its library, save 3–4 camera tours</td><td>1 week (evenings)</td><td>Photo-real walk on both PCs, pictures and video for family and the mason</td></tr>
+    <tr><td>2</td><td>Unreal app from Epic's Product Configurator template: first-person walk, floor switch, sun-time slider, X-ray toggle, click-a-surface material menu, packaged .exe and .app</td><td>3–4 weeks</td><td>Our own game-like app</td></tr>
+    <tr><td>3</td><td>Link to BuildDiary: read room specs and tile catalog from <code>/api/v1</code>, save a look back as a design version, show cost difference, clash list</td><td>2 weeks</td><td>Choices in the app = the plan the workers follow</td></tr>
+    <tr><td>4 <span class="chip c-info">optional</span></td><td>VR with a Quest headset on the Windows PC; Blender Cycles posters of each room</td><td>1 week</td><td>Stand inside the house at real size</td></tr>
+  </table></div>
+  <div class="callout">Do phase 0 + 1 first and decide after. If Twinmotion already answers “how will it look?”, phases 2–3 are only worth it for the BuildDiary link and the cost view.</div>
+</section>
+
+<section id="pcs">
+  <h2><span class="n">8</span>Our PCs</h2>
+  <ul>
+    <li><b>Windows PC</b> is the main build machine: NVIDIA RTX 3060 (8 GB) or better, 32 GB RAM, SSD with ~150 GB free for Unreal. Gets the path tracer (best stills) and VR.</li>
+    <li><b>Mac</b> (Apple Silicon M1 Pro or better, 16 GB+): runs Twinmotion and the packaged app well with Lumen (software). The Mac version of our app must be packaged on the Mac with Xcode installed.</li>
+    <li>Share the project between PCs with git + Git LFS (big files), or simply copy the packaged app.</li>
+  </ul>
+</section>
+
+<section id="limits">
+  <h2><span class="n">9</span>Honest limits</h2>
+  <ul>
+    <li><b>Colours on screen are not the real tile.</b> Screens differ; always confirm with a sample in daylight. Using a photo of the actual tile helps a lot.</li>
+    <li><b>Only as right as the data.</b> Wrong sizes in <code>layout.json</code> show up wrong in 3D. Items marked ⚠ in <code>house-design.html</code> (e.g. the rented-flat bath) must be settled first.</li>
+    <li><b>Pipes and wires are our plan, not as-built.</b> After work starts, mark changes in BuildDiary or the X-ray view lies. Take wall photos before plastering.</li>
+    <li><b>Furniture is ours to choose.</b> Phase 0 gives boxes of the right size; real-looking sofas and beds come from free libraries and may not match the exact shop model.</li>
+    <li><b>Unreal has a learning curve</b> for the editor work (lighting, menus). Twinmotion does not.</li>
+    <li>Structure is not checked: this is a look-and-plan tool, not structural design.</li>
+  </ul>
+</section>
+
+<section id="who">
+  <h2><span class="n">10</span>Who does what</h2>
+  <div class="tw"><table>
+    <tr><th>Claude (code)</th><th>Us (editor &amp; choices)</th></tr>
+    <tr><td>
+      <ul>
+        <li>.glb export button and its test</li>
+        <li>Unreal Python script: import, assign materials by name, place real models in fixture boxes, set sun</li>
+        <li>C++/Blueprint logic: walk, X-ray, material menu, BuildDiary API calls</li>
+        <li><code>/api/v1/design</code> endpoint for specs and catalog</li>
+      </ul></td><td>
+      <ul>
+        <li>Install Twinmotion / Unreal, Xcode on the Mac</li>
+        <li>Pick materials and furniture, tune lighting by eye</li>
+        <li>Arrange menus in the editor</li>
+        <li>Photograph real tiles at the shop</li>
+        <li>Package the Mac and Windows builds</li>
+      </ul></td></tr>
+  </table></div>
+</section>
+</div>
+</body>
+</html>

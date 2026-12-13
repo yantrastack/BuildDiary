@@ -59,5 +59,5 @@ async function sendExpo(token: string, msg: Msg) {
 async function sendWeb(s: typeof pushSubscriptions.$inferSelect, msg: Msg) {
   const k = await vapid();
   await sendNotification({ endpoint: s.endpoint, keys: JSON.parse(s.keys ?? "{}") }, JSON.stringify(msg),
-    { vapidDetails: { subject: process.env.APP_URL?.startsWith("https://") ? process.env.APP_URL : "mailto:owner@site-diary.app", ...k }, TTL: 3600 * 12 });
+    { vapidDetails: { subject: process.env.APP_URL?.startsWith("https://") ? process.env.APP_URL : "mailto:owner@builddiary.app", ...k }, TTL: 3600 * 12 });
 }

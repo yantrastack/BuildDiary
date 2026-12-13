@@ -1,4 +1,4 @@
-# Site Diary
+# BuildDiary
 
 Our G+1 house build in Warangal, in one app for phone and desktop: daily updates with photos, workers' in/out times, bills read by AI, dealer accounts (khata) with credit, part payments and returns, permissions, builder quotes compared line by line, purchases, the home loan, and an AI helper on the web and on Telegram. Telugu and English.
 
@@ -62,7 +62,7 @@ packages/ai         OpenRouter client, agent loop with tools, document reader (b
 
 ## Deploy on Vercel
 
-1. Create a Turso database: `turso db create site-diary`. Get its URL and a **database** token (`turso db tokens create site-diary`), not a platform API token.
+1. Create a Turso database: `turso db create build-diary`. Get its URL and a **database** token (`turso db tokens create build-diary`), not a platform API token.
 2. Create a private Backblaze B2 bucket and an application key restricted to it (Read and Write). The master key does not work with the S3 API.
 3. Import this repo in Vercel and set **Root Directory = `apps/web`**. Vercel detects Turborepo and pnpm.
 4. Add the environment variables from [.env.example](.env.example).

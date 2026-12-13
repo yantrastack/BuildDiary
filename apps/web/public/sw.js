@@ -1,4 +1,4 @@
-// Site Diary service worker: app shell cache, an offline page, and Web Push.
+// BuildDiary service worker: app shell cache, an offline page, and Web Push.
 // Pages are network-first (data must be fresh); static files are cache-first. API calls and uploads are never cached.
 const V = "sd-v1";
 const SHELL = ["/offline.html", "/icon-192.png", "/icon.svg"];
@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
 });
 
 self.addEventListener("push", (e) => {
-  let m = { title: "Site Diary", body: "", url: "/app" };
+  let m = { title: "BuildDiary", body: "", url: "/app" };
   try { m = { ...m, ...e.data.json() }; } catch {}
   e.waitUntil(self.registration.showNotification(m.title, { body: m.body, icon: "/icon-192.png", badge: "/icon-192.png", data: { url: m.url } }));
 });

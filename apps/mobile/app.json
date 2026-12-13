@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Site Diary",
-    "slug": "site-diary",
+    "name": "BuildDiary",
+    "slug": "build-diary",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.sitediary.app",
+      "bundleIdentifier": "com.builddiary.app",
       "infoPlist": {
         "NSCameraUsageDescription": "Take site photos and videos.",
         "NSMicrophoneUsageDescription": "Record sound with site videos.",
@@ -25,7 +25,7 @@
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.sitediary.app",
+      "package": "com.builddiary.app",
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.ACCESS_FINE_LOCATION",
@@ -33,7 +33,7 @@
         "android.permission.BLUETOOTH_CONNECT"
       ]
     },
-    "scheme": "sitediary",
+    "scheme": "builddiary",
     "plugins": [
       "expo-router",
       "expo-secure-store",

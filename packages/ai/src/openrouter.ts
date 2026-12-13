@@ -21,7 +21,7 @@ export async function chat(apiKey: string, body: Record<string, unknown>, fetchI
   if (!apiKey) throw new AIError("No OpenRouter API key. Add one in Settings → AI.");
   const res = await fetchImpl(`${URL_BASE}/chat/completions`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "X-Title": "Site Diary" },
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "X-Title": "BuildDiary" },
     body: JSON.stringify({ ...body, usage: { include: true } }),
   });
   if (!res.ok) throw new AIError(`OpenRouter ${res.status}: ${(await res.text()).slice(0, 300)}`);

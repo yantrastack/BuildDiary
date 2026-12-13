@@ -22,7 +22,7 @@ export default function Login() {
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <Screen bg={C.blue}>
           <View style={{ paddingVertical: 32, gap: 6 }}>
-            <Text style={{ color: "#fff", fontSize: 30, fontWeight: "800" }}>Site Diary</Text>
+            <Text style={{ color: "#fff", fontSize: 30, fontWeight: "800" }}>BuildDiary</Text>
             <Text style={{ color: "#DDE6FF", fontSize: 16 }}>{t("Sign in")} · Sign in</Text>
           </View>
           <Card>

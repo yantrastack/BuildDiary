@@ -12,7 +12,7 @@ import { can } from "@site/shared";
 type Msg = { chat: { id: number }; text?: string; caption?: string; photo?: { file_id: string; file_size?: number }[]; voice?: { file_id: string; mime_type?: string };
   document?: { file_id: string; file_name?: string; mime_type?: string } };
 
-const HELP = `Site Diary bot
+const HELP = `BuildDiary bot
 /today: today's status
 /dues: what we owe dealers
 Send a photo: saved to site photos. Write "bill" in the caption to read it as a bill.
