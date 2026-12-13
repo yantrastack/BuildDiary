@@ -8,8 +8,8 @@ const R = (id: string) => room(id)!;
 describe("layout", () => {
   it("knows every designable room and their real area", () => {
     expect(ROOMS.map((r) => r.id)).toContain("bed1");
-    expect(area(R("bed1"))).toBe(Math.round(14.4 * 11.9 - 4.5 * 8.1)); // bath 1 is carved out of bedroom 1
-    expect(area(R("din"))).toBe(Math.round(14.4 * 13.3 - 10 * 4.9)); // the kitchen corner is not dining floor
+    expect(area(R("bed1"))).toBe(Math.round(18.8 * 12.95 - 4.5 * 8.1)); // bath 1 is carved out of bedroom 1
+    expect(area(R("din"))).toBe(Math.round(11.9 * 12.25 - 7.5 * 4.9)); // the kitchen corner is not drawing-room floor
   });
   it("finds walls on each edge with their doors and windows", () => {
     const sides = roomWalls(R("bed2")).map((w) => w.side).sort();

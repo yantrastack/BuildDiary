@@ -15,5 +15,7 @@ export declare const Editor: ComponentType<{
   navbarSlot?: ReactNode;
 }>;
 export declare function applySceneGraphToEditor(scene?: SceneGraph | null): void;
+/** Pascal's editor store; `modelExport` is set once the 3D view is up (null before). */
+export declare const useEditor: { getState(): { modelExport: ((format: "glb", options?: { download?: boolean }) => Promise<unknown>) | null } };
 export declare const builtinPlugin: unknown;
 export declare function loadPlugin(plugin: unknown): Promise<unknown>;

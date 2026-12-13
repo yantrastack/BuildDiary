@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { applySceneGraphToEditor, builtinPlugin, Editor, loadPlugin, type SceneGraph } from "./pascal-editor";
-import { History, MessageSquare } from "lucide-react";
+import { applySceneGraphToEditor, builtinPlugin, Editor, loadPlugin, useEditor, type SceneGraph } from "./pascal-editor";
+import { Download, History, MessageSquare } from "lucide-react";
 import type { Scene } from "./pascal";
 
 type Saved = { error?: string; version?: number; scene?: Scene };
@@ -74,6 +74,19 @@ export function PlannerEditor({ initial, version, signedIn, actions }: { initial
     ];
   }, [actions, signedIn]);
 
+  // Pascal's own exporter: every node keeps its id as its glTF name, with our label ("D1 · 2BHK main door") in extras.label.
+  const downloadModel = async () => {
+    const exportModel = useEditor.getState().modelExport;
+    if (!exportModel) return setStatus("The 3D view is still loading; try again in a moment.");
+    setStatus("Making the 3D model…");
+    try {
+      await exportModel("glb", { download: true });
+      setStatus(`Version ${base.current} · 3D model downloaded`);
+    } catch (e) {
+      setStatus(`3D model failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  };
+
   if (!ready) return <div className="pl-loading">Loading the 3D planner…</div>;
   return (
     <div className="dark pl-root" onPointerDownCapture={() => { touched.current = true; }} onKeyDownCapture={() => { touched.current = true; }}>
@@ -85,7 +98,12 @@ export function PlannerEditor({ initial, version, signedIn, actions }: { initial
         sidebarTabs={tabs}
         columnTabId="planner-ai"
         pluginsMenuSection="Project"
-        navbarSlot={<span className="pl-status">Our house · {status}</span>}
+        navbarSlot={<span className="pl-bar">
+          <span className="pl-status">Our house · {status}</span>
+          <button className="pl-btn pl-glb" onClick={downloadModel} title="The whole house as one .glb file, for Twinmotion, Unreal or Blender. Every part is named by its id.">
+            <Download size={14} /> 3D model
+          </button>
+        </span>}
       />
     </div>
   );
